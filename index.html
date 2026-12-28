@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Happy Birthday Harshii</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 1.05rem/1.7 Manrope,sans-serif;background:#fff;color:#1f2937;text-align:center;overflow-x:hidden}
+section{padding:4rem 1.2rem;max-width:860px;margin:auto}
+h1,h2{font-family:'Playfair Display',serif;color:#1d4e89;line-height:1.15}
+h1{font-size:clamp(2.6rem,9vw,4.6rem)}h2{font-size:2rem;margin-bottom:1.5rem}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;perspective:900px}
+.card{width:min(300px,76vw);aspect-ratio:3/4;transform-style:preserve-3d;transition:transform .15s;border:1px solid #1d4e89;padding:10px;border-radius:14px;box-shadow:0 30px 60px #1f293733}
+.card img{width:100%;height:100%;object-fit:cover;border-radius:8px;transform:translateZ(35px)}
+button{font:700 1rem Manrope,sans-serif;border:1px solid #1d4e89;background:none;color:#1d4e89;border-radius:8px;padding:.8rem 1.6rem;cursor:pointer}
+button:hover,.main{background:#1d4e89;color:#1f2937}
+button:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+.stage{height:380px;perspective:1100px;display:flex;justify-content:center;align-items:center}
+.ring{position:relative;width:200px;height:280px;transform-style:preserve-3d;transition:transform 1s}
+.ring img{position:absolute;width:100%;height:100%;object-fit:cover;border-radius:12px;border:3px solid #1d4e89}
+.box{background:#fff;border-radius:14px;padding:2rem 1.2rem;perspective:800px}
+.box.turn{animation:turn .6s}
+@keyframes turn{from{transform:rotateY(90deg)}}
+.opts{display:grid;gap:.7rem;margin-top:1.2rem}
+#reply{min-height:2em;margin:1rem 0;color:#1d4e89}
+.clips{display:flex;gap:10px;justify-content:center}
+.clips video{width:32%;aspect-ratio:3/4;object-fit:cover;border-radius:10px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+body{background:#f5f7fa}
+.hero{position:relative;max-width:none;overflow:hidden}
+.float{animation:float 4s ease-in-out infinite;perspective:900px}
+@keyframes float{50%{transform:translateY(-14px) rotateY(8deg)}}
+</style>
+</head>
+<body>
+<section class="hero">
+
+  <h1>Happy Birthday Harshii</h1>
+  <div class="float"><div class="card" id="card"><img src="assets/hero.jpg" alt="Portrait of Harshii"></div></div>
+  <p>Made for you by your best friend</p>
+  <button class="main" onclick="document.getElementById('mem').scrollIntoView({behavior:'smooth'})">See your surprise</button>
+</section>
+
+<section id="mem">
+  <h2>Moments worth keeping</h2>
+  <div class="stage"><div class="ring" id="ring">
+    <img src="assets/main.jpg" alt="Red outfit"><img src="assets/diya1.jpg" alt="Lighting lamps"><img src="assets/family.jpg" alt="At a birthday party"><img src="assets/diya2.jpg" alt="Arranging a lamp"><img src="assets/hearts.jpg" alt="Selfie with hearts"><img src="assets/photo2.jpg" alt="Selfie"><img src="assets/cake.jpg" alt="Birthday cake">
+  </div></div>
+  <button onclick="spin(1)">Previous</button> <button onclick="spin(-1)">Next</button>
+</section>
+
+<section>
+  <h2>A few questions for the birthday girl</h2>
+  <div class="box" id="box">
+    <p id="count"></p><h3 id="q"></h3>
+    <div class="opts" id="opts"></div>
+    <p id="reply" aria-live="polite"></p>
+    <button id="go" hidden>Next question</button>
+  </div>
+</section>
+
+<section>
+  <h2>Little clips</h2>
+  <div class="clips"><video src="assets/clip1.mp4" autoplay muted loop playsinline></video><video src="assets/clip2.mp4" autoplay muted loop playsinline></video><video src="assets/clip3.mp4" autoplay muted loop playsinline></video></div>
+</section>
+
+<section>
+  <h2>My wish for you</h2>
+  <p>Harshii thank you for every laugh and all the honest advice. I hope this year brings you good health and success and many reasons to smile. Your best friend is always on your side.</p>
+</section>
+
+<script>
+const ring=document.getElementById('ring'),pics=[...ring.children],step=360/pics.length;
+pics.forEach((p,k)=>p.style.transform=`rotateY(${k*step}deg) translateZ(240px)`);
+let turn=0;
+function spin(d){turn+=d*step;ring.style.transform=`translateZ(-240px) rotateY(${turn}deg)`}
+spin(0);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>spin(-1),3500);
+const card=document.getElementById('card');
+card.onpointermove=e=>{const r=card.getBoundingClientRect();card.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*24}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*24}deg)`};
+card.onpointerleave=()=>card.style.transform='';
+const quiz=[
+ ["What should this year bring you first?",["Big success","More travel","Peace of mind"],"Noted. Cheering for that all year."],
+ ["Which memory would you live again?",["A festival at home","A birthday party","A silly late-night chat"],"Good pick. Let's make more like it."],
+ ["What is one thing you're proud of this year?",["I kept going","I learned something new","I took care of my people"],"You should be proud. I am too."],
+ ["When you feel low what should your best friend do?",["Just listen","Make me laugh","Bring food"],"Done. That's a promise."],
+ ["Last one - who owes the birthday treat?",["Me as the birthday girl","My best friend","Let's split it"],"Great answer. We will discuss it over cake."]];
+let n=0;const $=id=>document.getElementById(id);
+function show(){const[q,o,a]=quiz[n];$('count').textContent=`Question ${n+1} of ${quiz.length}`;$('q').textContent=q;$('reply').textContent='';$('go').hidden=true;$('opts').replaceChildren(...o.map(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{$('reply').textContent=a;$('go').hidden=false;$('go').textContent=n<quiz.length-1?'Next question':'Start again'};return b}))}
+$('go').onclick=()=>{n=(n+1)%quiz.length;show();const b=$('box');b.classList.remove('turn');void b.offsetWidth;b.classList.add('turn')};
+show();
+</script>
+</body>
+</html>
