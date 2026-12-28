@@ -12,7 +12,7 @@
 body{font:400 1.05rem/1.7 Manrope,sans-serif;background:#fff;color:#1f2937;text-align:center;overflow-x:hidden}
 section{padding:4rem 1.2rem;max-width:860px;margin:auto}
 h1,h2{font-family:'Playfair Display',serif;color:#1d4e89;line-height:1.15}
-h1{font-size:clamp(2.6rem,9vw,4.6rem)}h2{font-size:2rem;margin-bottom:1.5rem}
+h1{font-size:clamp(2rem,5.5vw,3.4rem);animation:titleFloat 3.8s ease-in-out infinite}h2{font-size:2rem;margin-bottom:1.5rem}
 .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;perspective:900px}
 .card{width:min(300px,76vw);aspect-ratio:3/4;transform-style:preserve-3d;transition:transform .15s;border:1px solid #1d4e89;padding:10px;border-radius:14px;box-shadow:0 30px 60px #1f293733}
 .card img{width:100%;height:100%;object-fit:cover;border-radius:8px;transform:translateZ(35px)}
@@ -33,6 +33,7 @@ button:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
 body{background:#f5f7fa}
 .hero{position:relative;max-width:none;overflow:hidden}
 .float{animation:float 4s ease-in-out infinite;perspective:900px}
+@keyframes titleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes float{50%{transform:translateY(-14px) rotateY(8deg)}}
 </style>
 </head>
