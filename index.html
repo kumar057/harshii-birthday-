@@ -279,9 +279,9 @@ html.js .slide--cover.is-visible .cover-visual.reveal{opacity:1;transform:perspe
 @keyframes chapter-orb{0%,100%{transform:perspective(900px) translate3d(0,0,0) rotateY(-6deg) scale(.96)}50%{transform:perspective(900px) translate3d(5px,-20px,32px) rotateY(7deg) scale(1.04)}}
 @keyframes chapter-spark{0%,100%{transform:translateY(0) rotate(-14deg) scale(.84);opacity:.35}50%{transform:translateY(-11px) rotate(16deg) scale(1.12);opacity:.85}}
 /* Staggered text entrance on each chapter, without changing layout or reading order. */
-html.js .story-slide.motion-active .motion-title{animation:chapter-title-enter .8s cubic-bezier(.2,.8,.24,1) both;transform-origin:center 70%}
+html.js .story-slide.chapter-entered .motion-title{animation:chapter-title-enter .8s cubic-bezier(.2,.8,.24,1) both;transform-origin:center 70%}
 @keyframes chapter-title-enter{0%{opacity:.15;transform:perspective(1100px) translate3d(0,20px,-50px) rotateX(14deg)}100%{opacity:1;transform:perspective(1100px) translate3d(0,0,0) rotateX(0)}}
-html.js .story-slide.motion-active .journey-stage.reveal{animation:journey-stage-enter .9s var(--ease) both}
+html.js .story-slide.chapter-entered .journey-stage.reveal{animation:journey-stage-enter .9s var(--ease) both}
 @keyframes journey-stage-enter{0%{opacity:0;transform:perspective(1100px) translate3d(0,22px,-40px) rotateY(-12deg)}100%{opacity:1;transform:perspective(1100px) translate3d(0,0,0) rotateY(0deg)}}
 .journey-orbit{animation:memory-orbit-motion 5s ease-in-out infinite}
 @keyframes memory-orbit-motion{0%,100%{transform:rotateX(67deg) rotateZ(-7deg) scale(.97);opacity:.7}50%{transform:rotateX(73deg) rotateZ(8deg) scale(1.07);opacity:1}}
@@ -300,20 +300,20 @@ html.js .story-slide.motion-active .journey-stage.reveal{animation:journey-stage
 @keyframes movie-orbit-inner{0%,100%{transform:rotateZ(26deg) rotateY(34deg)}50%{transform:rotateZ(13deg) rotateY(48deg)}}
 .movie-beam{position:absolute;inset:4% 3%;border-radius:50%;background:radial-gradient(ellipse at center,#b390d75c 0,transparent 68%);animation:movie-beam-breathe 5.8s ease-in-out infinite;pointer-events:none}
 @keyframes movie-beam-breathe{0%,100%{transform:scale(.9);opacity:.5}50%{transform:scale(1.1);opacity:1}}
-html.js .story-slide.motion-active .movie-visual.reveal{animation:movie-entrance 1s var(--ease) both}
+html.js .story-slide.chapter-entered .movie-visual.reveal{animation:movie-entrance 1s var(--ease) both}
 @keyframes movie-entrance{0%{opacity:0;transform:perspective(1200px) translate3d(0,30px,-75px) rotateY(16deg)}100%{opacity:1;transform:perspective(1200px) translate3d(0,0,0) rotateY(0)}}
 .movie-note:before{animation:movie-line-pulse 3.3s ease-in-out infinite}
 @keyframes movie-line-pulse{0%,100%{opacity:.4;transform:scaleX(.75)}50%{opacity:1;transform:scaleX(1.12)}}
 /* Reels enter in sequence while keeping the existing full-width mobile swipe slots. */
-html.js .story-slide.motion-active .clip-slot{animation:reel-slot-arrive .72s var(--ease) both;transform-origin:center 75%}
-html.js .story-slide.motion-active .clip-slot:nth-child(2){animation-delay:.13s}
-html.js .story-slide.motion-active .clip-slot:nth-child(3){animation-delay:.26s}
+html.js .story-slide.chapter-entered .clip-slot{animation:reel-slot-arrive .72s var(--ease) both;transform-origin:center 75%}
+html.js .story-slide.chapter-entered .clip-slot:nth-child(2){animation-delay:.13s}
+html.js .story-slide.chapter-entered .clip-slot:nth-child(3){animation-delay:.26s}
 @keyframes reel-slot-arrive{0%{opacity:0;transform:perspective(1000px) translate3d(0,26px,-40px) rotateY(-9deg) rotateX(6deg)}100%{opacity:1;transform:perspective(1000px) translate3d(0,0,0) rotateY(0) rotateX(0)}}
 .clip-card{transition:transform .38s var(--ease),box-shadow .38s,border-color .38s}
 .clip-slot.is-current .clip-card{border-color:#c9afd8;box-shadow:0 16px 38px #88609d36,0 0 0 2px #fdf7ffb3}
 @media(min-width:821px){.clip-slot.is-current .clip-card{border-color:#fff;box-shadow:0 22px 48px #33283f20}}
 /* Quiz: preserve the current answer controls and animate new questions/answers. */
-html.js .story-slide.motion-active .quiz-card.reveal{animation:quiz-panel-enter .82s var(--ease) backwards}
+html.js .story-slide.chapter-entered .quiz-card.reveal{animation:quiz-panel-enter .82s var(--ease) backwards}
 @keyframes quiz-panel-enter{0%{opacity:0;transform:perspective(1100px) translate3d(0,22px,-40px) rotateY(11deg)}100%{opacity:1;transform:perspective(1100px) translate3d(0,0,0) rotateY(0)}}
 .answer-button{animation:answer-arrive .32s var(--ease) backwards}
 .answer-button:nth-child(2){animation-delay:.065s}
@@ -325,7 +325,7 @@ html.js .story-slide.motion-active .quiz-card.reveal{animation:quiz-panel-enter 
 /* Finale: a dimensional letter arrival and soft golden floating accents. */
 .ambience--wish .ambience-orb--a{top:21%;left:8%;width:clamp(45px,9vw,120px)}
 .ambience--wish .ambience-orb--b{right:10%;bottom:13%;width:clamp(30px,6vw,74px)}
-html.js .story-slide.motion-active .wish-paper.reveal{animation:wish-letter-arrive 1.04s var(--ease) backwards;transform-origin:center 80%}
+html.js .story-slide.chapter-entered .wish-paper.reveal{animation:wish-letter-arrive 1.04s var(--ease) backwards;transform-origin:center 80%}
 @keyframes wish-letter-arrive{0%{opacity:0;transform:perspective(1300px) translate3d(0,38px,-75px) rotateX(14deg) rotateY(-5deg)}100%{opacity:1;transform:perspective(1300px) translate3d(0,0,0) rotateX(0) rotateY(0)}}
 .wish-ornament{animation:wish-ornament-glow 4s ease-in-out infinite}
 @keyframes wish-ornament-glow{0%,100%{opacity:.5;transform:translateZ(18px) scaleX(.88)}50%{opacity:1;transform:translateZ(18px) scaleX(1.15)}}
@@ -342,8 +342,8 @@ html.js .story-slide:not(.motion-active) .movie-note:before{animation-play-state
  .movie-visual{width:min(100%,410px);padding:8px 0 12px}
  .movie-orbit{inset:10% 4%}.movie-orbit--inner{inset:8% 8%}
  .movie-visual .movie-frame{transform:rotateZ(.4deg)}
- html.js .story-slide.motion-active .clip-slot{animation:none}
- html.js .story-slide.motion-active .clip-slot.is-current .clip-card{animation:phone-reel-arrive .4s var(--ease) backwards}
+ html.js .story-slide.chapter-entered .clip-slot{animation:none}
+ html.js .story-slide.chapter-entered .clip-slot.is-current .clip-card{animation:phone-reel-arrive .4s var(--ease) backwards}
  @keyframes phone-reel-arrive{0%{opacity:.7;transform:scale(.97)}100%{opacity:1;transform:scale(1)}}
  .ambience--wish .ambience-orb--a{left:-4%}.ambience--wish .ambience-orb--b{right:-2%}
 }
@@ -370,9 +370,9 @@ html.js .story-slide:not(.motion-active) .movie-note:before{animation-play-state
 .cinema-sweep{position:absolute;inset:-35%;background:linear-gradient(118deg,transparent 29%,#ffeddc12 42%,#fff0d71a 48%,transparent 62%);transform:translateX(-26%) rotate(-8deg);animation:cinema-sweep-travel 12s ease-in-out infinite;pointer-events:none}
 .cinema-grain{position:absolute;inset:0;opacity:.14;background-image:radial-gradient(circle at 1px 1px,#f3e3ef75 .65px,transparent .8px);background-size:7px 7px;mask-image:radial-gradient(ellipse,#000 22%,transparent 75%);pointer-events:none}
 @keyframes cinema-sweep-travel{0%,100%{transform:translateX(-32%) rotate(-8deg);opacity:.3}50%{transform:translateX(25%) rotate(3deg);opacity:1}}
-html.js .slide--cover.motion-active .cover-copy .birthday-heading{animation:cinema-title-focus 1.12s var(--ease) backwards}
+html.js .slide--cover.chapter-entered .cover-copy .birthday-heading{animation:cinema-title-focus 1.12s var(--ease) backwards}
 @keyframes cinema-title-focus{0%{opacity:0;transform:perspective(1400px) translate3d(0,25px,-70px) rotateX(9deg)}100%{opacity:1;transform:perspective(1400px) translate3d(0,0,0) rotateX(0)}}
-html.js .slide--cover.motion-active .cover-visual.reveal{animation:cinema-camera-focus 1.25s cubic-bezier(.16,.8,.2,1) .12s backwards}
+html.js .slide--cover.chapter-entered .cover-visual.reveal{animation:cinema-camera-focus 1.25s cubic-bezier(.16,.8,.2,1) .12s backwards}
 @keyframes cinema-camera-focus{0%{opacity:0;transform:perspective(1300px) translate3d(0,16px,-160px) rotateY(-15deg) scale(.92)}100%{opacity:1;transform:perspective(1300px) translate3d(0,0,0) rotateY(0) scale(1)}}
 html.js .story-slide:not(.motion-active) .cinema-sweep{animation-play-state:paused}
 /* Spatial gallery with an atmospheric star field and an actual immersive viewer. */
@@ -456,7 +456,7 @@ html.magazine-turning{scroll-behavior:auto!important;scroll-snap-type:none!impor
 @media(prefers-reduced-motion:reduce){
  .cinema-sweep,.universe-stars,.universe-nebula,.theater-stage:before,.chapter-menu{animation:none!important}
  .magazine-turn{display:none!important}
- html.js .slide--cover.motion-active .cover-copy .birthday-heading,html.js .slide--cover.motion-active .cover-visual.reveal{animation:none!important;opacity:1;transform:none!important}
+ html.js .slide--cover.chapter-entered .cover-copy .birthday-heading,html.js .slide--cover.chapter-entered .cover-visual.reveal{animation:none!important;opacity:1;transform:none!important}
 }
 
 
@@ -660,6 +660,74 @@ html.js .story-slide:not(.motion-active) .universe-worlds span,html.js .story-sl
  .sky-lantern.is-flying{animation:none!important;opacity:1;bottom:46px;transform:translateX(-50%) scale(.8)}
 }
 
+
+/* Performance pass: free native scrolling, GPU-friendly motion, and adaptive effects. */
+html{scroll-behavior:smooth;scroll-snap-type:none!important;overflow-x:hidden}
+body{overscroll-behavior-y:auto}
+.story-slide{scroll-snap-align:none;scroll-margin-top:0}
+.sitebar{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fffaf5f7;box-shadow:0 6px 18px #2b233412}
+.landing-light,.ambience-glow,.universe-nebula{filter:none;will-change:auto}
+.ambience-orb,.landing-light,.birthday-name,.journey-rotor{will-change:auto}
+.slide-ambience,.landing-atmosphere{contain:paint;pointer-events:none}
+html.js .story-slide:not(.motion-active) :is(.slide-ambience,.landing-atmosphere,.universe-worlds,.gravity-floats,.time-tunnel){visibility:hidden}
+html.js .story-slide:not(.motion-active) :is(.cover-spark,.journey-card,.answer-button,.gallery-reflections,.wish-ornament){animation-play-state:paused}
+html.js .story-slide:not(.motion-active) .journey-card:after,html.js .story-slide:not(.motion-active) .movie-note:before{animation-play-state:paused}
+html.is-scrolling :is(.landing-light,.landing-star,.landing-halo,.landing-orbit,.landing-pearl,.cover-photo-wrap,.cover-spark,.birthday-name,.silk-fallback,.cinema-sweep,.ambience-glow,.ambience-orb,.ambience-spark,.universe-nebula,.universe-stars,.journey-orbit,.gallery-reflections,.journey-card,.universe-worlds span,.gravity-floats i,.movie-orbit,.movie-beam,.wish-ornament),
+html.page-hidden :is(.landing-light,.landing-star,.landing-halo,.landing-orbit,.landing-pearl,.cover-photo-wrap,.cover-spark,.birthday-name,.silk-fallback,.cinema-sweep,.ambience-glow,.ambience-orb,.ambience-spark,.universe-nebula,.universe-stars,.journey-orbit,.gallery-reflections,.journey-card,.universe-worlds span,.gravity-floats i,.movie-orbit,.movie-beam,.wish-ornament){animation-play-state:paused!important;will-change:auto}
+html.is-scrolling .journey-card:after,html.page-hidden .journey-card:after,html.is-scrolling .movie-note:before,html.page-hidden .movie-note:before{animation-play-state:paused!important}
+html.js .reveal{transform:translate3d(0,10px,0);transition:opacity .28s ease,transform .35s cubic-bezier(.2,.75,.2,1)}
+html.js .story-slide.is-visible .reveal{opacity:1;transform:translate3d(0,0,0);transition-delay:0s}
+html.js .story-slide.is-visible .reveal:is(:nth-child(2),:nth-child(3),:nth-child(4)){transition-delay:0s}
+html.js .slide--cover.chapter-entered .cover-copy .birthday-heading,html.js .slide--cover.chapter-entered .cover-visual.reveal,
+html.js .story-slide.chapter-entered :is(.motion-title,.journey-stage.reveal,.movie-visual.reveal,.clip-slot,.quiz-card.reveal,.wish-paper.reveal){animation:smooth-chapter-entrance .38s cubic-bezier(.2,.72,.22,1) backwards;animation-delay:0s;transform-origin:center}
+@keyframes smooth-chapter-entrance{from{opacity:.85;transform:translate3d(0,9px,0) rotateX(2deg)}to{opacity:1;transform:translate3d(0,0,0) rotateX(0)}}
+html.js .story-slide.chapter-entered .clip-slot:nth-child(2){animation-delay:.04s}
+html.js .story-slide.chapter-entered .clip-slot:nth-child(3){animation-delay:.08s}
+/* Avoid a low-opacity animation state being frozen on an incoming slide while swiping. */
+html.js .story-slide.chapter-settled :is(.motion-title,.journey-stage.reveal,.movie-visual.reveal,.clip-slot,.quiz-card.reveal,.wish-paper.reveal,.cover-visual.reveal,.birthday-heading){animation:none!important;opacity:1}
+html.js .story-slide.chapter-settled .reveal{transition-duration:.15s;transition-delay:0s}
+.journey-card[aria-current="true"]{animation:none}
+.journey-stage[data-gallery-mode="gravity"] .journey-card{animation:gravity-card 4s ease-in-out infinite alternate;animation-delay:var(--gravity-delay,0s)}
+.journey-rotor{transition:transform .42s cubic-bezier(.2,.7,.2,1)}
+.journey-card{transition:opacity .26s,border-color .2s}
+.journey-stage[data-gallery-mode="travel"] .journey-card{transition:transform .43s cubic-bezier(.2,.72,.2,1),opacity .3s}
+.journey-stage[data-gallery-mode="hologram"] .journey-card:after{animation-duration:5s}
+html.js .story-slide:not(.motion-active) .journey-stage[data-gallery-mode="gravity"] .journey-card{animation-play-state:paused}
+.movie-frame.is-playing,.clip-card.is-playing{transform:none!important;animation:none!important;will-change:auto}
+.movie-frame.is-playing video,.clip-card.is-playing video{transform:none;filter:none}
+.travel-scroll{touch-action:pan-x pan-y}
+.magazine-turn.is-turning .chapter-portal,.magazine-turn.is-turning .portal-tunnel{animation-duration:.52s}
+.magazine-turn.is-turning.turn-backward .portal-tunnel{animation-duration:.52s}
+.portal-ring{box-shadow:0 0 12px hsl(var(--portal-hue,279) 78% 70% / .28),inset 0 0 12px hsl(var(--portal-hue,279) 75% 66% / .16)}
+html.low-power .landing-light,html.low-power .ambience-glow{animation:none;opacity:.45}
+html.low-power .cinema-grain{display:none}
+html.low-power .cinema-sweep,html.low-power .landing-orbit--second,html.low-power .movie-orbit--inner,html.low-power .universe-nebula,html.low-power .universe-stars{animation:none}
+html.low-power .gravity-floats i:nth-child(n+8){display:none}
+html.low-power .portal-ring:nth-child(n+4){display:none}
+html.low-power .journey-card,html.low-power .journey-stage[data-gallery-mode="hologram"] .journey-card,
+html.low-power .journey-stage[data-gallery-mode="infinity"] .journey-card{box-shadow:0 8px 20px #130c2466,0 0 12px #c8a9ff40}
+html.low-power .gallery-reflections img{box-shadow:0 0 9px #c4a6f739}
+html.low-power .gallery-reflections img:nth-child(n+5){display:none}
+html.low-power .journey-stage{box-shadow:0 15px 38px #30214330,inset 0 0 0 1px #e2cff153}
+html.low-power .wish-paper{box-shadow:0 12px 28px #3f284326}
+html.low-power .silk-canvas{mask-image:none}
+@media(max-width:820px){
+ .sitebar{background:#fffaf6fa}
+ .story-slide{scroll-snap-align:none}
+ .gallery-mode{min-height:42px}
+ html.js .story-slide.chapter-entered .clip-slot,html.js .story-slide.chapter-entered .clip-slot.is-current .clip-card{animation:none!important}
+ .clip-card{box-shadow:0 10px 24px #33283f25}
+ .clip-slot.is-current .clip-card{box-shadow:0 8px 22px #88609d2b}
+ .clips-grid{scroll-snap-stop:normal}
+ .clip-slot{scroll-snap-stop:normal}
+ .wish-paper{box-shadow:0 12px 30px #3c28421a}
+ .landing-pearl--three,.ambience-spark--b{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ html.js .story-slide.chapter-entered :is(.motion-title,.journey-stage.reveal,.movie-visual.reveal,.clip-slot,.quiz-card.reveal,.wish-paper.reveal,.cover-visual.reveal,.birthday-heading){animation:none!important;opacity:1;transform:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -694,7 +762,7 @@ html.js .story-slide:not(.motion-active) .universe-worlds span,html.js .story-sl
       <div class="landing-pearl landing-pearl--one" aria-hidden="true"></div>
       <div class="landing-pearl landing-pearl--two" aria-hidden="true"></div>
       <div class="landing-pearl landing-pearl--three" aria-hidden="true"></div>
-      <div class="cover-photo-wrap" data-tilt><img class="cover-photo" src="assets/hero.jpg" alt="Portrait of Harshini"><canvas id="landing-particles" class="portrait-particles" aria-hidden="true"></canvas><span class="photo-stamp" aria-hidden="true">made for<br>your day</span><svg class="cover-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1.5 23.8 16.2 38.5 20 23.8 23.8 20 38.5 16.2 23.8 1.5 20 16.2 16.2Z" fill="currentColor"/></svg></div>
+      <div class="cover-photo-wrap" data-tilt><img class="cover-photo" src="assets/hero.jpg" alt="Portrait of Harshini" fetchpriority="high" decoding="async"><canvas id="landing-particles" class="portrait-particles" aria-hidden="true"></canvas><span class="photo-stamp" aria-hidden="true">made for<br>your day</span><svg class="cover-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1.5 23.8 16.2 38.5 20 23.8 23.8 20 38.5 16.2 23.8 1.5 20 16.2 16.2Z" fill="currentColor"/></svg></div>
     </div>
   </div></section>
 
@@ -703,7 +771,7 @@ html.js .story-slide:not(.motion-active) .universe-worlds span,html.js .story-sl
       <div class="universe-stars" aria-hidden="true"></div><div class="universe-nebula" aria-hidden="true"></div><div class="journey-orbit" aria-hidden="true"></div><div class="universe-orbit" aria-hidden="true"></div>
       <div class="spatial-room" aria-hidden="true"><div class="room-world"><div class="room-back"></div><div class="room-side room-side--left"></div><div class="room-side room-side--right"></div><div class="room-ceiling"></div><div class="room-floor"></div><div class="room-pedestal"></div></div></div><div class="gallery-reflections" id="gallery-reflections" aria-hidden="true"></div><div class="universe-worlds" aria-hidden="true"><span style="--planet-size:76px;--planet-x:8%;--planet-y:13%;--planet-delay:-2s"></span><span style="--planet-size:64px;--planet-x:82%;--planet-y:12%;--planet-delay:-4s"></span><span style="--planet-size:49px;--planet-x:79%;--planet-y:65%;--planet-delay:-1s"></span><span style="--planet-size:32px;--planet-x:16%;--planet-y:70%;--planet-delay:-3s"></span></div><div class="time-tunnel" aria-hidden="true"><i style="--tunnel-depth:-160px"></i><i style="--tunnel-depth:-320px"></i><i style="--tunnel-depth:-480px"></i><i style="--tunnel-depth:-640px"></i><i style="--tunnel-depth:-800px"></i></div><div class="gravity-floats" aria-hidden="true"><i style="--float-x:8%;--float-y:11%;--float-size:6px;--float-delay:-0s"></i><i style="--float-x:45%;--float-y:34%;--float-size:8px;--float-delay:-1s"></i><i style="--float-x:82%;--float-y:57%;--float-size:10px;--float-delay:-2s"></i><i style="--float-x:26%;--float-y:80%;--float-size:12px;--float-delay:-3s"></i><i style="--float-x:63%;--float-y:18%;--float-size:6px;--float-delay:-4s"></i><i style="--float-x:7%;--float-y:41%;--float-size:8px;--float-delay:-0s"></i><i style="--float-x:44%;--float-y:64%;--float-size:10px;--float-delay:-1s"></i><i style="--float-x:81%;--float-y:2%;--float-size:12px;--float-delay:-2s"></i><i style="--float-x:25%;--float-y:25%;--float-size:6px;--float-delay:-3s"></i><i style="--float-x:62%;--float-y:48%;--float-size:8px;--float-delay:-4s"></i><i style="--float-x:6%;--float-y:71%;--float-size:10px;--float-delay:-0s"></i><i style="--float-x:43%;--float-y:9%;--float-size:12px;--float-delay:-1s"></i></div><div class="journey-viewport">
         <div class="journey-rotor" id="journey-rotor">
-          <div class="journey-card journey-card--fallback"><img src="assets/main.jpg" alt="Harshini in a red outfit"></div>
+          <div class="journey-card journey-card--fallback"><img src="assets/main.jpg" alt="Harshini in a red outfit" loading="lazy" decoding="async"></div>
         </div>
       </div>
       <figcaption class="journey-counter"><span id="memory-current">01</span><span class="journey-divider"></span><span>07</span></figcaption>
@@ -735,15 +803,15 @@ html.js .story-slide:not(.motion-active) .universe-worlds span,html.js .story-sl
 
   <section class="story-slide slide--movie" id="film" aria-labelledby="film-title"><div class="slide-ambience ambience--film" aria-hidden="true"><span class="ambience-glow"></span><span class="ambience-orb ambience-orb--a"></span><span class="ambience-orb ambience-orb--b"></span><span class="ambience-spark ambience-spark--a"></span><span class="ambience-spark ambience-spark--b"></span></div><div class="slide-inner movie-grid">
     <div class="movie-copy reveal"><p class="eyebrow">02 / Made just for you</p><h2 class="motion-title" id="film-title">A little movie for you</h2><p class="lead">Four favorite portraits, a song you chose, and a birthday wish tucked into every frame.</p><p class="movie-note">Press play when you are ready</p></div>
-    <div class="movie-visual reveal"><div class="movie-orbit movie-orbit--outer" aria-hidden="true"></div><div class="movie-orbit movie-orbit--inner" aria-hidden="true"></div><div class="movie-beam" aria-hidden="true"></div><div class="movie-frame" data-tilt><video class="feature-film" controls playsinline preload="metadata" poster="assets/harshii-mini-film-poster.jpg" aria-label="A little birthday movie for Harshini"><source src="assets/harshii-mini-film.mp4" type="video/mp4">Your browser does not support video playback.</video></div></div>
+    <div class="movie-visual reveal"><div class="movie-orbit movie-orbit--outer" aria-hidden="true"></div><div class="movie-orbit movie-orbit--inner" aria-hidden="true"></div><div class="movie-beam" aria-hidden="true"></div><div class="movie-frame" data-tilt><video class="feature-film" controls playsinline preload="none" poster="assets/harshii-mini-film-poster.jpg" aria-label="A little birthday movie for Harshini"><source src="assets/harshii-mini-film.mp4" type="video/mp4">Your browser does not support video playback.</video></div></div>
   </div></section>
 
   <section class="story-slide slide--clips" id="clips" aria-labelledby="clips-title"><div class="slide-ambience ambience--reels" aria-hidden="true"><span class="ambience-glow"></span><span class="ambience-orb ambience-orb--a"></span><span class="ambience-orb ambience-orb--b"></span><span class="ambience-spark ambience-spark--a"></span><span class="ambience-spark ambience-spark--b"></span></div><div class="slide-inner">
     <div class="clip-heading reveal"><div><p class="eyebrow">03 / Your favorite kind of joy</p><h2 class="motion-title" id="clips-title">Little moments in motion</h2></div><p class="lead">A few more smiles to keep close.</p></div>
     <div class="clips-grid reveal" id="clips-grid" aria-label="Birthday video clips" tabindex="0">
-      <div class="clip-slot"><article class="clip-card" data-tilt><video src="assets/clip1.mp4" muted loop playsinline controls preload="metadata" aria-label="Birthday video clip one"></video><p class="clip-caption">A little joy</p></article></div>
-      <div class="clip-slot"><article class="clip-card" data-tilt><video src="assets/clip2.mp4" muted loop playsinline controls preload="metadata" aria-label="Birthday video clip two"></video><p class="clip-caption">A day to remember</p></article></div>
-      <div class="clip-slot"><article class="clip-card" data-tilt><video src="assets/clip3.mp4" muted loop playsinline controls preload="metadata" aria-label="Birthday video clip three"></video><p class="clip-caption">Your birthday sparkle</p></article></div>
+      <div class="clip-slot"><article class="clip-card" data-tilt><video src="assets/clip1.mp4" muted loop playsinline controls preload="none" aria-label="Birthday video clip one"></video><p class="clip-caption">A little joy</p></article></div>
+      <div class="clip-slot"><article class="clip-card" data-tilt><video src="assets/clip2.mp4" muted loop playsinline controls preload="none" aria-label="Birthday video clip two"></video><p class="clip-caption">A day to remember</p></article></div>
+      <div class="clip-slot"><article class="clip-card" data-tilt><video src="assets/clip3.mp4" muted loop playsinline controls preload="none" aria-label="Birthday video clip three"></video><p class="clip-caption">Your birthday sparkle</p></article></div>
     </div>
     <div class="clip-navigation" aria-label="Choose a video">
       <button class="gallery-arrow" id="clip-prev" type="button" aria-label="Previous video" disabled>←</button>
@@ -764,7 +832,7 @@ html.js .story-slide:not(.motion-active) .universe-worlds span,html.js .story-sl
 </main>
 <dialog class="memory-theater" id="memory-theater" aria-labelledby="theater-title" aria-describedby="theater-description">
   <div class="theater-top"><span class="theater-number" id="theater-number">01 / 07</span><button class="theater-close" id="theater-close" aria-label="Close full-screen memory" type="button">×</button></div>
-  <div class="theater-stage" id="theater-stage"><div class="theater-orbit" aria-hidden="true"></div><div class="gallery-reflections" id="theater-reflections" aria-hidden="true"></div><div class="theater-image-frame"><img src="assets/main.jpg" alt="Harshini in a red outfit" id="theater-image"><canvas id="theater-particles" class="portrait-particles" aria-hidden="true"></canvas></div></div>
+  <div class="theater-stage" id="theater-stage"><div class="theater-orbit" aria-hidden="true"></div><div class="gallery-reflections" id="theater-reflections" aria-hidden="true"></div><div class="theater-image-frame"><img src="assets/main.jpg" alt="Harshini in a red outfit" id="theater-image" loading="lazy" decoding="async"><canvas id="theater-particles" class="portrait-particles" aria-hidden="true"></canvas></div></div>
   <div class="theater-bottom"><div class="theater-caption"><p class="theater-kicker" id="theater-kicker">A little color</p><h2 id="theater-title">Joy in every shade</h2><p id="theater-description">A favorite portrait, saved for a day worth celebrating.</p></div><div class="theater-controls"><button type="button" id="theater-prev" aria-label="Previous full-screen memory">←</button><button type="button" id="theater-next" aria-label="Next full-screen memory">→</button></div></div>
 </dialog>
 <div id="magazine-turn" class="magazine-turn" aria-hidden="true"><div class="magazine-leaf"></div><div class="chapter-portal"><div class="portal-tunnel"><span class="portal-ring" style="--ring-inset:4%;--ring-depth:0px"></span><span class="portal-ring" style="--ring-inset:13%;--ring-depth:-37px"></span><span class="portal-ring" style="--ring-inset:22%;--ring-depth:-74px"></span><span class="portal-ring" style="--ring-inset:31%;--ring-depth:-111px"></span><span class="portal-ring" style="--ring-inset:40%;--ring-depth:-148px"></span></div></div></div>
@@ -772,6 +840,18 @@ html.js .story-slide:not(.motion-active) .universe-worlds span,html.js .story-sl
 <script>
 document.documentElement.classList.add('js');
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const perfDevice=typeof navigator!=='undefined'?navigator:{};
+const lowPower=matchMedia('(max-width:820px)').matches||(typeof perfDevice.hardwareConcurrency==='number'&&perfDevice.hardwareConcurrency<=4)||(typeof perfDevice.deviceMemory==='number'&&perfDevice.deviceMemory<=4)||Boolean(perfDevice.connection&&perfDevice.connection.saveData);
+if(lowPower)document.documentElement.classList.add('low-power');
+let scrolling=false,scrollEndTimer=0;
+const scrollMotionListeners=[];
+function onScrollMotion(fn){scrollMotionListeners.push(fn)}
+function setScrolling(value){
+ if(scrolling===value)return;scrolling=value;
+ if(value)document.documentElement.classList.add('is-scrolling');else document.documentElement.classList.remove('is-scrolling');
+ scrollMotionListeners.forEach(fn=>fn());
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)document.documentElement.classList.add('page-hidden');else document.documentElement.classList.remove('page-hidden')});
 const slides=[...document.querySelectorAll('.story-slide')],slideDots=[...document.querySelectorAll('.slide-dot')];
 const currentSlide=document.getElementById('current-slide'),progressFill=document.getElementById('progress-fill');
 const previousSlideButton=document.getElementById('previous-slide'),nextSlideButton=document.getElementById('next-slide');
@@ -809,8 +889,8 @@ function goToSlide(index){
  turnInProgress=true;document.documentElement.classList.add('magazine-turning');
  if(next<activeSlide)magazineTurn.classList.add('turn-backward');else magazineTurn.classList.remove('turn-backward');
  magazineTurn.style.setProperty('--portal-hue',[283,267,315,223,46,298][next]);magazineTurn.classList.add('is-turning');
- window.setTimeout(jump,340);
- window.setTimeout(()=>{magazineTurn.classList.remove('is-turning','turn-backward');document.documentElement.classList.remove('magazine-turning');turnInProgress=false},780);
+ window.setTimeout(jump,233);
+ window.setTimeout(()=>{magazineTurn.classList.remove('is-turning','turn-backward');document.documentElement.classList.remove('magazine-turning');turnInProgress=false},540);
 }
 document.addEventListener('click',event=>{
  if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
@@ -819,14 +899,27 @@ document.addEventListener('click',event=>{
  if(index>=0){event.preventDefault();goToSlide(index)}
 });
 previousSlideButton.addEventListener('click',()=>goToSlide(activeSlide-1));nextSlideButton.addEventListener('click',()=>goToSlide(activeSlide+1));
-let scrollQueued=false;window.addEventListener('scroll',()=>{if(!scrollQueued){scrollQueued=true;requestAnimationFrame(()=>{updateActiveSlide();scrollQueued=false})}},{passive:true});
+window.addEventListener('scroll',()=>{
+ setScrolling(true);window.clearTimeout(scrollEndTimer);
+ scrollEndTimer=window.setTimeout(()=>{setScrolling(false);if(!turnInProgress)updateActiveSlide()},130);
+},{passive:true});
+const activeChapterObserver=new IntersectionObserver(entries=>{
+ if(turnInProgress)return;
+ const incoming=entries.find(entry=>entry.isIntersecting);
+ if(incoming){const index=slides.indexOf(incoming.target);if(index>=0&&index!==activeSlide)setActiveSlide(index)}
+},{rootMargin:'-37% 0px -61% 0px',threshold:0});slides.forEach(slide=>activeChapterObserver.observe(slide));
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('is-visible')}),{threshold:.08});slides.forEach(slide=>revealObserver.observe(slide));
 const chapterMotionObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
-  if(entry.isIntersecting)entry.target.classList.add('motion-active');
-  else entry.target.classList.remove('motion-active');
+  if(entry.isIntersecting){
+   entry.target.classList.add('motion-active');
+   if(!entry.target.classList.contains||!entry.target.classList.contains('chapter-entered')){
+    if(scrolling||turnInProgress)entry.target.classList.add('chapter-settled');
+    entry.target.classList.add('chapter-entered');
+   }
+  }else entry.target.classList.remove('motion-active');
 }),{threshold:.08});
 slides.forEach(slide=>chapterMotionObserver.observe(slide));
-window.addEventListener('keydown',event=>{if(theaterOpen||event.altKey||event.ctrlKey||event.metaKey||matchMedia('(max-width:820px)').matches||event.target.closest('button,a,video,input,textarea,select'))return;if(event.key==='ArrowDown'||event.key==='PageDown'){event.preventDefault();goToSlide(activeSlide+1)}if(event.key==='ArrowUp'||event.key==='PageUp'){event.preventDefault();goToSlide(activeSlide-1)}});
+// The browser handles ArrowUp/Down and PageUp/Down naturally; chapter buttons retain the portal.
 
 const memories=[
  {src:'assets/main.jpg',alt:'Harshini in a red outfit',kicker:'A little color',title:'Joy in every shade',text:'A favorite portrait, saved for a day worth celebrating.'},
@@ -843,7 +936,7 @@ let memoryIndex=0,rotationIndex=0,galleryTimer=0,galleryVisible=false,galleryPau
 const memoryCards=memories.map((memory,index)=>{
   const card=document.createElement('button'),image=document.createElement('img');
   card.type='button';card.className='journey-card';card.style.setProperty('--angle',index*memoryStep+'deg');card.style.setProperty('--gravity-delay',(-index*.48)+'s');
-  card.setAttribute('aria-label','View '+memory.title);image.src=memory.src;image.alt=memory.alt;image.decoding='async';image.draggable=false;card.append(image);
+  card.setAttribute('aria-label','View '+memory.title);image.loading='lazy';image.fetchPriority='low';image.src=memory.src;image.alt=memory.alt;image.decoding='async';image.draggable=false;card.append(image);
   card.addEventListener('click',()=>{if(dragMoved)return;if(index===memoryIndex)openMemoryTheater();else selectMemory(index,true)});
   return card;
 });
@@ -867,11 +960,12 @@ const travelPanel=document.getElementById('travel-panel'),travelScroll=document.
 let travelFromScroll=false,travelQueued=false,preTravelPause=false,gravitySensorEnabled=false;
 const travelStops=memories.map((memory,index)=>{
  const button=document.createElement('button'),image=document.createElement('img'),label=document.createElement('span');
- button.type='button';button.className='travel-stop';button.setAttribute('aria-label','Travel to '+memory.title);image.src=memory.src;image.alt='';image.loading='lazy';label.textContent=String(index+1).padStart(2,'0')+' · '+memory.kicker;button.append(image,label);
+ button.type='button';button.className='travel-stop';button.setAttribute('aria-label','Travel to '+memory.title);image.loading='lazy';image.decoding='async';image.fetchPriority='low';image.src=memory.src;image.alt='';label.textContent=String(index+1).padStart(2,'0')+' · '+memory.kicker;button.append(image,label);
  button.addEventListener('click',()=>selectMemory(index,true));return button;
 });
 travelScroll.replaceChildren(...travelStops);
 function syncTravel(){
+ if(galleryMode!=='travel')return;
  travelStops.forEach((stop,index)=>stop.setAttribute('aria-current',String(index===memoryIndex)));
  travelPosition.textContent=String(memoryIndex+1).padStart(2,'0')+' / '+String(memories.length).padStart(2,'0');
  if(galleryMode!=='travel'||travelFromScroll)return;
@@ -887,11 +981,13 @@ travelScroll.addEventListener('scroll',()=>{
  });
 },{passive:true});
 travelScroll.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();moveMemory(event.key==='ArrowLeft'?-1:1,true)}});
-travelScroll.addEventListener('wheel',event=>{if(Math.abs(event.deltaY)>Math.abs(event.deltaX)&&travelScroll.scrollWidth>travelScroll.clientWidth){const before=travelScroll.scrollLeft;travelScroll.scrollLeft+=event.deltaY;if(travelScroll.scrollLeft!==before)event.preventDefault()}},{passive:false});
+// Time travel uses horizontal touch/trackpad/keyboard only, never hijacking vertical page scroll.
+let gravityFrame=false,gravityX=0,gravityY=0;
 function setGravity(x,y){
- if(galleryMode!=='gravity'||reducedMotion.matches)return;
- const nx=Math.max(-1,Math.min(1,x)),ny=Math.max(-1,Math.min(1,y));
- stage.style.setProperty('--gravity-x',nx*18+'px');stage.style.setProperty('--gravity-y',ny*14+'px');stage.style.setProperty('--gravity-tilt',ny*8+'deg');
+ if(galleryMode!=='gravity'||reducedMotion.matches||scrolling||document.hidden)return;
+ gravityX=Math.max(-1,Math.min(1,x));gravityY=Math.max(-1,Math.min(1,y));if(gravityFrame)return;gravityFrame=true;
+ requestAnimationFrame(()=>{gravityFrame=false;if(galleryMode!=='gravity'||scrolling||document.hidden)return;
+ stage.style.setProperty('--gravity-x',gravityX*18+'px');stage.style.setProperty('--gravity-y',gravityY*14+'px');stage.style.setProperty('--gravity-tilt',gravityY*8+'deg')});
 }
 function enableGravitySensor(){
  if(gravitySensorEnabled||reducedMotion.matches||typeof window.DeviceOrientationEvent==='undefined')return;
@@ -934,7 +1030,7 @@ function setGalleryMode(mode){
 modeButtons.forEach((button,index)=>button.addEventListener('click',()=>setGalleryMode(galleryModes[index])));
 setGalleryMode('museum');
 stage.addEventListener('pointermove',event=>{
- if(reducedMotion.matches||event.pointerType==='touch')return;
+ if(reducedMotion.matches||scrolling||event.pointerType==='touch'||galleryMode==='gravity')return;
  const r=stage.getBoundingClientRect();
  stage.style.setProperty('--room-y',((event.clientX-r.left)/Math.max(1,r.width)-.5)*7+'deg');
  stage.style.setProperty('--room-x',(.5-(event.clientY-r.top)/Math.max(1,r.height))*5+'deg');
@@ -947,14 +1043,14 @@ function renderMemory(animate=true){
   memoryKicker.textContent=memory.kicker;memoryTitle.textContent=memory.title;memoryDescription.textContent=memory.text;memoryCurrent.textContent=String(memoryIndex+1).padStart(2,'0');
   memoryCards.forEach((card,index)=>{let distance=Math.abs(index-memoryIndex);distance=Math.min(distance,memories.length-distance);card.tabIndex=distance===0?0:-1;card.style.pointerEvents=distance<=1?'auto':'none';if(distance>1)card.setAttribute('aria-hidden','true');else card.removeAttribute('aria-hidden');card.setAttribute('aria-current',String(index===memoryIndex));let relative=(index-memoryIndex+memories.length)%memories.length;if(relative>memories.length/2)relative-=memories.length;card.style.setProperty('--relative',relative);card.style.setProperty('--relative-depth',Math.abs(relative))});
   memoryDots.forEach((dot,index)=>dot.setAttribute('aria-current',String(index===memoryIndex)));
-  if(animate&&!reducedMotion.matches)memoryCaption.animate([{opacity:.3,transform:'perspective(800px) translate3d(0,8px,-12px) rotateX(5deg)'},{opacity:1,transform:'perspective(800px) translate3d(0,0,0) rotateX(0)'}],{duration:320,easing:'ease-out'});
+  if(animate&&!reducedMotion.matches&&!scrolling)memoryCaption.animate([{opacity:.3,transform:'perspective(800px) translate3d(0,8px,-12px) rotateX(5deg)'},{opacity:1,transform:'perspective(800px) translate3d(0,0,0) rotateX(0)'}],{duration:320,easing:'ease-out'});
   syncTravel();updateReflections();if(theaterOpen)renderTheater(animate);
 }
 function syncGallery(){
   window.clearInterval(galleryTimer);
   galleryToggle.textContent=galleryPaused?'Play rotation':'Pause rotation';
   galleryToggle.setAttribute('aria-pressed',String(galleryPaused));memoryCaption.setAttribute('aria-live',galleryPaused?'polite':'off');
-  if(galleryVisible&&!galleryPaused&&!reducedMotion.matches&&!document.hidden)galleryTimer=window.setInterval(()=>{rotationIndex++;renderMemory()},2000);
+  if(galleryVisible&&!galleryPaused&&!reducedMotion.matches&&!document.hidden&&!scrolling)galleryTimer=window.setInterval(()=>{rotationIndex++;renderMemory()},2000);
 }
 function moveMemory(direction,manual=false){rotationIndex+=direction;renderMemory();if(manual)syncGallery()}
 function selectMemory(index,manual=false){let diff=((index-memoryIndex+memories.length)%memories.length);if(diff>memories.length/2)diff-=memories.length;moveMemory(diff,manual)}
@@ -967,7 +1063,7 @@ stage.addEventListener('pointerdown',event=>{if(event.pointerType==='mouse'&&eve
 stage.addEventListener('pointerup',event=>{if(!dragging)return;dragging=false;const dx=event.clientX-dragX,dy=event.clientY-dragY;if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.25){dragMoved=true;moveMemory(dx<0?1:-1,true);window.setTimeout(()=>dragMoved=false,250)}});
 stage.addEventListener('pointercancel',()=>{dragging=false});
 new IntersectionObserver(entries=>{galleryVisible=entries.some(entry=>entry.isIntersecting);syncGallery()},{threshold:.35}).observe(stage);
-document.addEventListener('visibilitychange',syncGallery);
+document.addEventListener('visibilitychange',syncGallery);onScrollMotion(syncGallery);
 function onMotionChange(){if(reducedMotion.matches)galleryPaused=true;galleryToggle.disabled=reducedMotion.matches;galleryToggle.title=reducedMotion.matches?'Automatic rotation is disabled by your reduced-motion preference':'';syncGallery()}
 reducedMotion.addEventListener('change',onMotionChange);
 // Full-screen memory theater: synchronized with the same seven photos.
@@ -1010,18 +1106,19 @@ theaterStage.addEventListener('pointerup',event=>{const dx=event.clientX-theater
 renderMemory(false);onMotionChange();
 const tiltSurfaces=[...document.querySelectorAll('[data-tilt]')];
 tiltSurfaces.forEach(surface=>{
-  surface.addEventListener('pointermove',event=>{
-    if(reducedMotion.matches||event.pointerType==='touch')return;
-    const rect=surface.getBoundingClientRect();
-    const x=Math.max(-.5,Math.min(.5,(event.clientX-rect.left)/rect.width-.5)),y=Math.max(-.5,Math.min(.5,(event.clientY-rect.top)/rect.height-.5));
-    surface.style.setProperty('--rx',(-y*10)+'deg');surface.style.setProperty('--ry',(x*13)+'deg');
-  });
-  surface.addEventListener('pointerleave',()=>{surface.style.setProperty('--rx','0deg');surface.style.setProperty('--ry','0deg')});
+ let queued=false,point=null;
+ surface.addEventListener('pointermove',event=>{
+  if(reducedMotion.matches||scrolling||lowPower||event.pointerType==='touch'||document.hidden)return;
+  point={x:event.clientX,y:event.clientY};if(queued)return;queued=true;
+  requestAnimationFrame(()=>{queued=false;if(!point||scrolling)return;const rect=surface.getBoundingClientRect();
+   const x=Math.max(-.5,Math.min(.5,(point.x-rect.left)/Math.max(1,rect.width)-.5)),y=Math.max(-.5,Math.min(.5,(point.y-rect.top)/Math.max(1,rect.height)-.5));surface.style.setProperty('--rx',(-y*6)+'deg');surface.style.setProperty('--ry',(x*8)+'deg')});
+ },{passive:true});
+ surface.addEventListener('pointerleave',()=>{point=null;surface.style.setProperty('--rx','0deg');surface.style.setProperty('--ry','0deg')});
 });
 const clipGrid=document.getElementById('clips-grid'),clipSlots=[...document.querySelectorAll('.clip-slot')],clipPrev=document.getElementById('clip-prev'),clipNext=document.getElementById('clip-next'),clipStatus=document.getElementById('clip-status');
 const phoneClips=matchMedia('(max-width:820px)');
-let clipIndex=0,clipScrollQueued=false;
-function setClipIndex(index){clipIndex=Math.max(0,Math.min(clipSlots.length-1,index));clipStatus.textContent=(clipIndex+1)+' / '+clipSlots.length;clipPrev.disabled=clipIndex===0;clipNext.disabled=clipIndex===clipSlots.length-1;clipSlots.forEach((slot,i)=>i===clipIndex?slot.classList.add('is-current'):slot.classList.remove('is-current'))}
+let clipIndex=-1,clipScrollQueued=false,onClipSelection=()=>{};
+function setClipIndex(index){const nextIndex=Math.max(0,Math.min(clipSlots.length-1,index));if(nextIndex===clipIndex)return;clipIndex=nextIndex;clipStatus.textContent=(clipIndex+1)+' / '+clipSlots.length;clipPrev.disabled=clipIndex===0;clipNext.disabled=clipIndex===clipSlots.length-1;clipSlots.forEach((slot,i)=>i===clipIndex?slot.classList.add('is-current'):slot.classList.remove('is-current'));onClipSelection()}
 function updateClipIndex(){if(!phoneClips.matches)return;const outer=clipGrid.getBoundingClientRect(),center=outer.left+outer.width/2;let nearest=0,best=Infinity;clipSlots.forEach((slot,index)=>{const bounds=slot.getBoundingClientRect(),distance=Math.abs(bounds.left+bounds.width/2-center);if(distance<best){nearest=index;best=distance}});setClipIndex(nearest)}
 function chooseClip(index){if(!phoneClips.matches)return;setClipIndex(index);const outer=clipGrid.getBoundingClientRect(),slot=clipSlots[clipIndex].getBoundingClientRect();clipGrid.scrollTo({left:clipGrid.scrollLeft+slot.left+slot.width/2-outer.left-outer.width/2,behavior:reducedMotion.matches?'auto':'smooth'})}
 clipPrev.addEventListener('click',()=>chooseClip(clipIndex-1));
@@ -1031,11 +1128,36 @@ clipGrid.addEventListener('keydown',event=>{if(event.target!==clipGrid||!phoneCl
 phoneClips.addEventListener('change',()=>{if(phoneClips.matches){requestAnimationFrame(()=>chooseClip(0))}else setClipIndex(0)});
 if('ResizeObserver'in window)new ResizeObserver(updateClipIndex).observe(clipGrid);
 setClipIndex(0);
-const clipVideos=[...document.querySelectorAll('.clip-card video')],startedClips=new WeakSet();
-if('IntersectionObserver'in window&&!reducedMotion.matches){const clipObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{const video=entry.target;if(entry.isIntersecting&&!startedClips.has(video)&&!reducedMotion.matches){startedClips.add(video);video.play().catch(()=>{})}else if(!entry.isIntersecting&&!video.paused)video.pause()}),{threshold:.55});clipVideos.forEach(video=>clipObserver.observe(video))}
+const clipVideos=[...document.querySelectorAll('.clip-card video')],startedClips=new WeakSet(),visibleClips=new Set();
 const allBirthdayVideos=[featureFilm,...clipVideos].filter(Boolean);
+let automaticClip=null;
+function syncClipPlayback(){
+ if(scrolling||document.hidden||reducedMotion.matches||theaterOpen)return;
+ const candidate=phoneClips.matches?clipVideos[clipIndex]:clipVideos.find(video=>visibleClips.has(video));
+ if(!candidate||!visibleClips.has(candidate)||startedClips.has(candidate)||allBirthdayVideos.some(video=>!video.paused))return;
+ if(!candidate.paused)return;
+ startedClips.add(candidate);automaticClip=candidate;candidate.muted=true;
+ candidate.play().catch(()=>{if(automaticClip===candidate)automaticClip=null});
+}
+function pauseAutomaticClip(){
+ if(automaticClip&&!automaticClip.paused&&automaticClip.muted){startedClips.delete(automaticClip);automaticClip.pause();automaticClip=null}
+}
+function setPlayingVisual(video,playing){const card=video.closest('.movie-frame,.clip-card');if(card){if(playing)card.classList.add('is-playing');else card.classList.remove('is-playing')}}
 function muteOtherVideos(video){if(!video.muted&&video.volume>0)allBirthdayVideos.forEach(other=>{if(other!==video)other.muted=true})}
-allBirthdayVideos.forEach(video=>{video.addEventListener('play',()=>{if(clipVideos.includes(video))startedClips.add(video);muteOtherVideos(video)});video.addEventListener('volumechange',()=>muteOtherVideos(video))});
+allBirthdayVideos.forEach(video=>{
+ video.addEventListener('play',()=>{if(clipVideos.includes(video))startedClips.add(video);allBirthdayVideos.forEach(other=>{if(other!==video&&!other.paused)other.pause()});setPlayingVisual(video,true);muteOtherVideos(video)});
+ video.addEventListener('pause',()=>setPlayingVisual(video,false));
+ video.addEventListener('ended',()=>setPlayingVisual(video,false));
+ video.addEventListener('volumechange',()=>muteOtherVideos(video));
+});
+onClipSelection=()=>{if(phoneClips.matches){clipVideos.forEach((video,index)=>{if(index!==clipIndex&&!video.paused)video.pause()})}syncClipPlayback()};
+const clipObserver=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{const video=entry.target;if(entry.isIntersecting&&(entry.intersectionRatio==null||entry.intersectionRatio>=.55)){visibleClips.add(video);video.preload='metadata'}else{visibleClips.delete(video);if(!video.paused)video.pause();if(automaticClip===video){automaticClip=null;startedClips.delete(video)}}});syncClipPlayback();
+},{threshold:.55});
+clipVideos.forEach(video=>clipObserver.observe(video));
+if(featureFilm)new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting&&(entry.intersectionRatio==null||entry.intersectionRatio>=.25)))featureFilm.preload='metadata';else if(!featureFilm.paused)featureFilm.pause()},{threshold:.25}).observe(featureFilm);
+onScrollMotion(()=>{if(scrolling)pauseAutomaticClip();else syncClipPlayback()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){allBirthdayVideos.forEach(video=>{if(!video.paused)video.pause()});automaticClip=null}else syncClipPlayback()});
 
 const quiz=[
  ['What should this year bring you first?',['Big success','More travel','Peace of mind'],'Noted. Cheering for that all year.'],
@@ -1050,7 +1172,7 @@ byId('quiz-next').addEventListener('click',()=>{questionIndex=(questionIndex+1)%
 
 // Responsive procedural silk: an original moving height field lit as velvet/satin.
 // Render only while the landing chapter is in view, with a bounded pixel budget.
-(function initSilk(){
+function initSilk(){
  const canvas=document.getElementById('silk-canvas'),cover=document.getElementById('welcome');
  if(!canvas||typeof canvas.getContext!=='function')return;
  let gl;try{gl=canvas.getContext('webgl',{alpha:true,antialias:false,powerPreference:'low-power',preserveDrawingBuffer:false})}catch{return}
@@ -1090,25 +1212,33 @@ byId('quiz-next').addEventListener('click',()=>{questionIndex=(questionIndex+1)%
  gl.useProgram(program);const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
  const attribute=gl.getAttribLocation(program,'a');gl.enableVertexAttribArray(attribute);gl.vertexAttribPointer(attribute,2,gl.FLOAT,false,0,0);
  const res=gl.getUniformLocation(program,'resolution'),ptr=gl.getUniformLocation(program,'pointer'),time=gl.getUniformLocation(program,'time'),scroll=gl.getUniformLocation(program,'scroll');
- let visible=false,frame=0,px=.5,py=.5,tx=.5,ty=.5,started=0,lost=false;
- function size(){const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight),scale=Math.min(1,720/Math.max(w,h));canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));gl.viewport(0,0,canvas.width,canvas.height)}
+ let visible=false,frame=0,px=.5,py=.5,tx=.5,ty=.5,lastDraw=-Infinity,elapsed=0,lost=false,ready=false,coverHeight=1;
+ const maxPixels=lowPower?400:560,frameInterval=lowPower?42:33;
+ function size(){const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight),scale=Math.min(1,maxPixels/Math.max(w,h));coverHeight=Math.max(1,cover.clientHeight);canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));gl.viewport(0,0,canvas.width,canvas.height);gl.uniform2f(res,canvas.width,canvas.height)}
+
  function draw(t){
-  frame=0;if(lost)return;if(!started)started=t;
-  px+=(tx-px)*.055;py+=(ty-py)*.055;
-  const elapsed=reducedMotion.matches?0:(t-started)*.001;
-  gl.uniform2f(res,canvas.width,canvas.height);gl.uniform2f(ptr,px,py);gl.uniform1f(time,elapsed);
-  gl.uniform1f(scroll,Math.min(1,Math.max(0,-cover.getBoundingClientRect().top/Math.max(1,cover.clientHeight))));
-  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);canvas.setAttribute('data-ready','true');
-  if(visible&&!document.hidden&&!reducedMotion.matches)frame=requestAnimationFrame(draw);
+  frame=0;if(lost||scrolling||document.hidden||!visible)return;
+  if(t-lastDraw>=frameInterval-1){
+   elapsed+=Number.isFinite(lastDraw)?Math.min(.06,(t-lastDraw)*.001):0;lastDraw=t;
+   px+=(tx-px)*.11;py+=(ty-py)*.11;
+   gl.uniform2f(ptr,px,py);gl.uniform1f(time,reducedMotion.matches?0:elapsed);
+   gl.uniform1f(scroll,Math.min(1,Math.max(0,(window.scrollY||0)/coverHeight)));
+   gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(!ready){canvas.setAttribute('data-ready','true');ready=true}
+  }
+  if(!reducedMotion.matches)frame=requestAnimationFrame(draw);
  }
- function sync(){if(frame){cancelAnimationFrame(frame);frame=0}if(visible&&!document.hidden&&!lost)frame=requestAnimationFrame(draw)}
+ function sync(){if(frame){cancelAnimationFrame(frame);frame=0}if(visible&&!document.hidden&&!lost&&!scrolling){lastDraw=-Infinity;frame=requestAnimationFrame(draw)}}
  function resize(){if(lost)return;size();if(visible&&!frame)sync()}
- cover.addEventListener('pointermove',event=>{if(reducedMotion.matches)return;const r=cover.getBoundingClientRect();tx=Math.min(1,Math.max(0,(event.clientX-r.left)/r.width));ty=1-Math.min(1,Math.max(0,(event.clientY-r.top)/r.height))},{passive:true});
+ cover.addEventListener('pointermove',event=>{if(reducedMotion.matches||scrolling||document.hidden)return;const r=cover.getBoundingClientRect();tx=Math.min(1,Math.max(0,(event.clientX-r.left)/r.width));ty=1-Math.min(1,Math.max(0,(event.clientY-r.top)/r.height))},{passive:true});
  cover.addEventListener('pointerleave',()=>{tx=ty=.5});
  canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();lost=true;canvas.removeAttribute('data-ready');if(frame)cancelAnimationFrame(frame);frame=0});
  size();new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);sync()},{threshold:.01}).observe(cover);
- window.addEventListener('resize',resize,{passive:true});document.addEventListener('visibilitychange',sync);reducedMotion.addEventListener('change',sync);
-})();
+ window.addEventListener('resize',resize,{passive:true});document.addEventListener('visibilitychange',sync);reducedMotion.addEventListener('change',sync);onScrollMotion(sync);
+}
+const silkElement=document.getElementById('silk-canvas');
+if(silkElement&&typeof silkElement.getContext==='function'){
+ if(typeof window.requestIdleCallback==='function')window.requestIdleCallback(initSilk,{timeout:900});else initSilk();
+}
 // An accessible star map: each letter is drawn from original connected star paths.
 (function initConstellation(){
  const canvas=document.getElementById('constellation-canvas'),panel=document.getElementById('constellation-panel');
@@ -1123,11 +1253,12 @@ byId('quiz-next').addEventListener('click',()=>{questionIndex=(questionIndex+1)%
  N:[[[0,1],[0,0],[.5,.5],[1,1],[1,0]]]
  };
  const word='HARSHINI',paths=[];[...word].forEach((letter,index)=>letters[letter].forEach(path=>paths.push(path.map(([x,y])=>[index*1.38+x,y]))));
- let visible=false,frame=0,begin=null,w=0,h=0,dpr=1;
- function resize(){const r=panel.getBoundingClientRect();w=Math.max(1,r.width);h=Math.max(1,r.height);dpr=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+ let visible=false,frame=0,begin=null,w=0,h=0,dpr=1,finished=false,last=-Infinity;
+ function resize(){const r=panel.getBoundingClientRect();w=Math.max(1,r.width);h=Math.max(1,r.height);dpr=Math.min(lowPower?1:1.5,window.devicePixelRatio||1);finished=false;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
  function draw(t){
   frame=0;if(begin===null)begin=t;
-  const progress=reducedMotion.matches?1:Math.min(1,(t-begin)/1500);
+  const progress=reducedMotion.matches||scrolling?1:Math.min(1,(t-begin)/850);
+  if(progress<1&&t-last<32){frame=requestAnimationFrame(draw);return}last=t;
   ctx.clearRect(0,0,w,h);
   for(let i=0;i<58;i++){const x=((i*71.37+11)%101)/101*w,y=((i*37.79+7)%103)/103*h;ctx.fillStyle='rgba(240,222,253,'+(.14+(i%6)*.075)+')';ctx.beginPath();ctx.arc(x,y,i%11===0?1.3:.6,0,Math.PI*2);ctx.fill()}
   const span=7*1.38+1,unit=Math.min(w*.83/span,h*.46*1.25),left=(w-span*unit)/2,top=(h-unit*1.25)/2;
@@ -1136,14 +1267,14 @@ byId('quiz-next').addEventListener('click',()=>{questionIndex=(questionIndex+1)%
    const reveal=Math.max(0,Math.min(1,progress*1.8-index/paths.length*.8));if(reveal<=0)return;
    ctx.beginPath();path.forEach((node,j)=>{const [x,y]=point(node);if(j===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});
    ctx.strokeStyle='rgba(239,201,160,'+(reveal*.65)+')';ctx.lineWidth=Math.max(.65,unit*.027);ctx.stroke();
-   path.forEach(node=>{const[x,y]=point(node);ctx.shadowColor='#ffdeb1';ctx.shadowBlur=8;ctx.fillStyle='rgba(255,242,217,'+reveal+')';ctx.beginPath();ctx.arc(x,y,Math.max(1.1,unit*.052),0,Math.PI*2);ctx.fill();ctx.shadowBlur=0});
+   path.forEach(node=>{const[x,y]=point(node);ctx.shadowColor='#ffdeb1';ctx.shadowBlur=lowPower?2:5;ctx.fillStyle='rgba(255,242,217,'+reveal+')';ctx.beginPath();ctx.arc(x,y,Math.max(1.1,unit*.052),0,Math.PI*2);ctx.fill();ctx.shadowBlur=0});
   });
   if(progress>0)panel.setAttribute('data-ready','true');
-  if(progress<1&&visible&&!document.hidden)frame=requestAnimationFrame(draw);
+  if(progress<1&&visible&&!document.hidden)frame=requestAnimationFrame(draw);else if(progress>=1)finished=true;
  }
- function restart(){if(frame){cancelAnimationFrame(frame);frame=0}if(visible&&!document.hidden){begin=null;frame=requestAnimationFrame(draw)}}
+ function restart(){if(frame){cancelAnimationFrame(frame);frame=0}if(visible&&!document.hidden&&!finished){begin=null;last=-Infinity;frame=requestAnimationFrame(draw)}}
  resize();new IntersectionObserver(entries=>{const next=entries.some(e=>e.isIntersecting);if(next!==visible){visible=next;restart()}},{threshold:.3}).observe(panel);
- window.addEventListener('resize',()=>{resize();if(visible)restart()},{passive:true});document.addEventListener('visibilitychange',restart);reducedMotion.addEventListener('change',restart);
+ window.addEventListener('resize',()=>{resize();if(visible)restart()},{passive:true});document.addEventListener('visibilitychange',restart);reducedMotion.addEventListener('change',restart);onScrollMotion(restart);
 })();
 
 
@@ -1155,7 +1286,7 @@ function makeParticlePortrait(canvas,image,coverCrop){
  let frameId=0,sequence=0,previous=null,current=null;
  function stop(){sequence++;if(frameId){cancelAnimationFrame(frameId);frameId=0}frameElement.removeAttribute('data-particle-active')}
  function pointsFor(w,h){
-  const sample=document.createElement('canvas'),ratio=w/Math.max(1,h);sample.width=Math.min(64,Math.max(30,Math.round(53*Math.sqrt(ratio))));sample.height=Math.min(75,Math.max(30,Math.round(sample.width/ratio)));
+  const sample=document.createElement('canvas'),ratio=w/Math.max(1,h),budget=lowPower?750:1400;sample.width=Math.max(16,Math.round(Math.sqrt(budget*ratio)));sample.height=Math.max(16,Math.round(budget/sample.width));
   const sc=sample.getContext('2d',{willReadFrequently:true});if(!sc)return null;
   const iw=image.naturalWidth,ih=image.naturalHeight,sw=sample.width,sh=sample.height;
   const scale=(coverCrop?Math.max:Math.min)(sw/iw,sh/ih),dw=iw*scale,dh=ih*scale;
@@ -1170,7 +1301,7 @@ function makeParticlePortrait(canvas,image,coverCrop){
   return points;
  }
  function play(){
-  if(reducedMotion.matches||document.hidden)return false;
+  if(reducedMotion.matches||document.hidden||scrolling)return false;
   stop();const token=sequence;
   const begin=()=>{
    if(token!==sequence||reducedMotion.matches||!image.naturalWidth||!image.naturalHeight)return;
@@ -1178,14 +1309,15 @@ function makeParticlePortrait(canvas,image,coverCrop){
    frameElement.setAttribute('data-particle-active','true');
    const rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height;
    if(w<10||h<10){stop();return}
-   const pixelRatio=Math.min(1.5,window.devicePixelRatio||1);canvas.width=Math.round(w*pixelRatio);canvas.height=Math.round(h*pixelRatio);ctx.setTransform(pixelRatio,0,0,pixelRatio,0,0);
+   const pixelRatio=Math.min(lowPower?1:1.25,window.devicePixelRatio||1,(lowPower?500:720)/Math.max(w,h));canvas.width=Math.round(w*pixelRatio);canvas.height=Math.round(h*pixelRatio);ctx.setTransform(pixelRatio,0,0,pixelRatio,0,0);
    let next;try{next=pointsFor(w,h)}catch{stop();return}
    if(!next||!next.length){stop();return}
    previous=current&&Math.abs(current.w-w)<8&&Math.abs(current.h-h)<8?current.points:null;current={w,h,points:next};
-   let start=null;
+   let start=null,lastDraw=-Infinity;
    function draw(t){
-    frameId=0;if(token!==sequence||reducedMotion.matches||document.hidden){stop();return}if(start===null)start=t;
-    const progress=Math.min(1,(t-start)/(previous?1120:1380));ctx.clearRect(0,0,w,h);
+    frameId=0;if(token!==sequence||reducedMotion.matches||document.hidden||scrolling){stop();return}if(start===null)start=t;
+    if(t-lastDraw<30){frameId=requestAnimationFrame(draw);return}lastDraw=t;
+    const progress=Math.min(1,(t-start)/(previous?820:950));ctx.clearRect(0,0,w,h);
     if(previous&&progress<.36){const out=progress/.36;ctx.globalAlpha=Math.max(0,1-out);for(const point of previous){ctx.fillStyle=point.c;ctx.fillRect(point.x+point.dx*out*.9,point.y+point.dy*out*.9,point.s,point.s)}}
     const a=Math.min(1,Math.max(0,(progress-(previous ? .20 : 0))/(previous ? .80 : 1))),ease=1-Math.pow(1-a,3);
     ctx.globalAlpha=Math.min(1,a*3+.08);
@@ -1202,7 +1334,7 @@ function makeParticlePortrait(canvas,image,coverCrop){
 }
 (function attachParticlePortraits(){
  const landing=makeParticlePortrait(document.getElementById('landing-particles'),document.querySelector('.cover-photo'),true);
- if(landing){new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting))landing.play();else landing.stop()},{threshold:.3}).observe(document.getElementById('landing-visual'));document.addEventListener('visibilitychange',()=>{if(document.hidden)landing.stop()})}
+ if(landing){let played=false;new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){if(!played&&!scrolling){played=landing.play()}}else landing.stop()},{threshold:.3}).observe(document.getElementById('landing-visual'));document.addEventListener('visibilitychange',()=>{if(document.hidden)landing.stop()});onScrollMotion(()=>{if(scrolling)landing.stop()})}
  const theaterEffect=makeParticlePortrait(document.getElementById('theater-particles'),theaterImage,false);
  if(theaterEffect){playTheaterParticles=theaterEffect.play;stopTheaterParticles=theaterEffect.stop;document.addEventListener('visibilitychange',()=>{if(document.hidden)theaterEffect.stop()})}
 })();
