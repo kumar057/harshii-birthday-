@@ -69,11 +69,10 @@ button:hover,.main,button[aria-pressed="true"]{background:#254b80;color:#fff;bor
 .clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(9px,2vw,18px);align-items:start}
 .clip{min-width:0;border-radius:18px;overflow:hidden;background:#191a25;box-shadow:0 14px 36px #24335b26}
 .clips video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;border-radius:0;background:#191a25}
-.clip-label{padding:.6rem .8rem;color:#fff;font-size:.84rem;font-weight:700;text-align:left}
 .wish{margin-bottom:2rem}
 .wish p{max-width:680px;margin:auto;line-height:1.9;color:#4a405c}
-@media(max-width:600px){.hero{gap:1.25rem}.stage{height:320px}.ring{width:160px;height:224px}.clips{grid-template-columns:repeat(3, minmax(0, 1fr))}.clip-label{font-size:.72rem;padding:.4rem}.clips video{aspect-ratio:9/16}.hero h1 small{font-size:.95rem}}
-@media(max-width:480px){.clips{display:flex;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 .5rem 1.4rem;scroll-padding-inline:.5rem}.clip{flex:0 0 80%;scroll-snap-align:center}.clip-label{padding:.65rem .9rem;font-size:.85rem}.gallery-controls button{padding:.65rem 1rem}}
+@media(max-width:600px){.hero{gap:1.25rem}.stage{height:320px}.ring{width:160px;height:224px}.clips{grid-template-columns:repeat(3, minmax(0, 1fr))}.clips video{aspect-ratio:9/16}.hero h1 small{font-size:.95rem}}
+@media(max-width:480px){.clips{display:flex;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 .5rem 1.4rem;scroll-padding-inline:.5rem}.clip{flex:0 0 80%;scroll-snap-align:center}.gallery-controls button{padding:.65rem 1rem}}
 @media(prefers-reduced-motion:reduce){button:hover{transform:none}.float,.hero h1 span{animation:none!important}.card{transform:none!important}}
 </style>
 </head>
@@ -105,11 +104,11 @@ button:hover,.main,button[aria-pressed="true"]{background:#254b80;color:#fff;bor
 </section>
 
 <section>
-  <h2>Little clips</h2>
+  <h2>A few favorite moments with you</h2>
   <div class="clips" aria-label="Birthday video clips">
-    <div class="clip"><video src="assets/clip1.mp4" muted loop playsinline controls preload="metadata" aria-label="Memory clip 1"></video><p class="clip-label">Memory 1</p></div>
-    <div class="clip"><video src="assets/clip2.mp4" muted loop playsinline controls preload="metadata" aria-label="Memory clip 2"></video><p class="clip-label">Memory 2</p></div>
-    <div class="clip"><video src="assets/clip3.mp4" muted loop playsinline controls preload="metadata" aria-label="Memory clip 3"></video><p class="clip-label">Memory 3</p></div>
+    <div class="clip"><video src="assets/clip1.mp4" muted loop playsinline controls preload="metadata" aria-label="Birthday video clip 1"></video></div>
+    <div class="clip"><video src="assets/clip2.mp4" muted loop playsinline controls preload="metadata" aria-label="Birthday video clip 2"></video></div>
+    <div class="clip"><video src="assets/clip3.mp4" muted loop playsinline controls preload="metadata" aria-label="Birthday video clip 3"></video></div>
   </div>
 </section>
 
