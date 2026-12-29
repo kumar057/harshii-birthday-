@@ -353,20 +353,134 @@ html.js .story-slide:not(.motion-active) .movie-note:before{animation-play-state
  .quiz-reply.answer-reveal{animation:none!important}
 }
 
+
+/* THREE EXPERIENCES — cinema opening, spatial memory universe, editorial magazine. */
+.slide--cover{background:radial-gradient(ellipse at 77% 40%,#645075 0,transparent 39%),radial-gradient(ellipse at 14% 68%,#43324e 0,transparent 50%),linear-gradient(135deg,#251b33 0,#34253f 48%,#201729 100%);color:#fff7f0}
+.slide--cover .cover-copy .eyebrow{color:#e5c49f}
+.slide--cover .birthday-greeting{color:#fff9f0}
+.slide--cover .birthday-name{color:#f0d3ee;text-shadow:0 1px 0 #c2a1c9,0 2px 0 #a586b1,0 3px 0 #8d6e9b,0 13px 30px #100a227a}
+.slide--cover .cover-copy .lead{color:#e4d8e6}
+.slide--cover .slide-hint{color:#d0c0d4}
+.slide--cover .cover-copy .button{background:#f5d9b5;color:#30213d;border:1px solid #fff0d3;box-shadow:0 5px 0 #947250,0 16px 34px #170c3660}
+.slide--cover .cover-copy .button:hover{background:#ffe8c8;color:#33283f;box-shadow:0 8px 0 #947250,0 20px 40px #170c3660}
+.slide--cover .cover-copy .button:focus-visible{outline-color:#fff2b7}
+.slide--cover .landing-light--lavender{background:radial-gradient(circle,#9d77c67a 0,#a38cb33b 40%,transparent 71%)}
+.slide--cover .landing-light--rose{background:radial-gradient(circle,#f0a99445 0,#b57d9230 40%,transparent 70%)}
+.slide--cover .landing-halo{background:radial-gradient(ellipse at center,#e4cee875 0,#ad83c74b 44%,transparent 70%)}
+.cinema-sweep{position:absolute;inset:-35%;background:linear-gradient(118deg,transparent 29%,#ffeddc12 42%,#fff0d71a 48%,transparent 62%);transform:translateX(-26%) rotate(-8deg);animation:cinema-sweep-travel 12s ease-in-out infinite;pointer-events:none}
+.cinema-grain{position:absolute;inset:0;opacity:.14;background-image:radial-gradient(circle at 1px 1px,#f3e3ef75 .65px,transparent .8px);background-size:7px 7px;mask-image:radial-gradient(ellipse,#000 22%,transparent 75%);pointer-events:none}
+@keyframes cinema-sweep-travel{0%,100%{transform:translateX(-32%) rotate(-8deg);opacity:.3}50%{transform:translateX(25%) rotate(3deg);opacity:1}}
+html.js .slide--cover.motion-active .cover-copy .birthday-heading{animation:cinema-title-focus 1.12s var(--ease) backwards}
+@keyframes cinema-title-focus{0%{opacity:0;transform:perspective(1400px) translate3d(0,25px,-70px) rotateX(9deg)}100%{opacity:1;transform:perspective(1400px) translate3d(0,0,0) rotateX(0)}}
+html.js .slide--cover.motion-active .cover-visual.reveal{animation:cinema-camera-focus 1.25s cubic-bezier(.16,.8,.2,1) .12s backwards}
+@keyframes cinema-camera-focus{0%{opacity:0;transform:perspective(1300px) translate3d(0,16px,-160px) rotateY(-15deg) scale(.92)}100%{opacity:1;transform:perspective(1300px) translate3d(0,0,0) rotateY(0) scale(1)}}
+html.js .story-slide:not(.motion-active) .cinema-sweep{animation-play-state:paused}
+/* Spatial gallery with an atmospheric star field and an actual immersive viewer. */
+.journey-stage{background:radial-gradient(ellipse at 45% 42%,#624b80 0%,#332446 40%,#171424 83%);box-shadow:0 28px 90px #2d203d40,inset 0 0 0 1px #f0d4ff34}
+.universe-stars{position:absolute;inset:0;pointer-events:none;background:
+ radial-gradient(circle at 13% 18%,#ffe6ba 0 1.4px,transparent 2.2px),
+ radial-gradient(circle at 61% 12%,#fff6e9 0 1px,transparent 2px),
+ radial-gradient(circle at 87% 34%,#e8d3ff 0 1.3px,transparent 2.3px),
+ radial-gradient(circle at 25% 72%,#fff4e0 0 1px,transparent 1.9px),
+ radial-gradient(circle at 90% 73%,#eed5ff 0 1.4px,transparent 2.3px),
+ radial-gradient(circle at 46% 87%,#fff0be 0 1px,transparent 2px),
+ radial-gradient(circle at 8% 51%,#d9b9ff 0 1px,transparent 2px),
+ radial-gradient(circle at 76% 88%,#fff 0 1px,transparent 2px);
+ animation:universe-stars-shimmer 5.5s ease-in-out infinite;opacity:.75}
+@keyframes universe-stars-shimmer{0%,100%{opacity:.45;transform:translateY(0)}50%{opacity:1;transform:translateY(-5px)}}
+.universe-nebula{position:absolute;width:90%;height:72%;top:11%;left:5%;background:radial-gradient(ellipse,#c393e55e 0,#956dbb2b 40%,transparent 70%);filter:blur(12px);border-radius:50%;animation:universe-nebula-breathe 7s ease-in-out infinite;pointer-events:none}
+@keyframes universe-nebula-breathe{0%,100%{transform:scale(.9) rotate(-12deg);opacity:.62}50%{transform:scale(1.1) rotate(5deg);opacity:1}}
+.universe-orbit{position:absolute;left:8%;right:8%;bottom:13%;height:24%;border-radius:50%;border:1px solid #c5a1ef4d;transform:rotateX(70deg) rotateZ(-16deg);box-shadow:0 0 35px #b387ec42;pointer-events:none}
+.memory-explore{display:inline-flex;align-items:center;gap:12px;justify-content:center;min-height:43px;margin-top:12px;padding:0 17px;border:1px solid #bda9ce;border-radius:99px;background:#fdf9fc;color:#4a345e;font-size:.75rem;font-weight:800;cursor:pointer;transition:background .25s,transform .25s,box-shadow .25s}
+.memory-explore:hover{background:#4a345e;color:#fff;transform:translateY(-2px);box-shadow:0 10px 25px #39254826}
+html.js .story-slide:not(.motion-active) .universe-stars,html.js .story-slide:not(.motion-active) .universe-nebula{animation-play-state:paused}
+/* Full-screen portrait theater -- native dialog, no external assets or fullscreen permissions. */
+html.memory-view-open{overflow:hidden}
+.memory-theater:not([open]){display:none!important}
+.memory-theater{position:fixed;inset:0;width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;border:0;box-sizing:border-box;padding:max(16px,env(safe-area-inset-top)) clamp(18px,5vw,75px) max(18px,env(safe-area-inset-bottom));overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#513b65 0,#2b203a 44%,#171321 92%);color:#fff9f5;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(9px,2vh,22px);z-index:90}
+.memory-theater::backdrop{background:#171321}
+.theater-top{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;max-width:1100px;margin:auto}
+.theater-number{color:#e4cba8;font-variant-numeric:tabular-nums;font-weight:800;font-size:.76rem;letter-spacing:.16em}
+.theater-close,.theater-controls button{display:grid;place-items:center;width:46px;height:46px;min-width:46px;border:1px solid #e9daee71;border-radius:50%;background:#ffffff12;color:#fff;cursor:pointer;font-size:1.35rem;line-height:1;transition:background .2s,transform .2s}
+.theater-close:hover,.theater-controls button:hover{transform:translateY(-2px);background:#f2dcc4;color:#382640}
+.theater-stage{position:relative;min-width:0;min-height:0;display:grid;place-items:center;isolation:isolate;touch-action:pan-y;overflow:hidden}
+.theater-stage:before{content:"";position:absolute;inset:5% 13%;background:radial-gradient(ellipse,#c29de149 0,transparent 67%);animation:universe-nebula-breathe 7s ease-in-out infinite;pointer-events:none}
+.theater-orbit{position:absolute;inset:10% 10%;border-radius:50%;border:1px solid #c2a4e457;transform:rotateX(46deg) rotateZ(-19deg);box-shadow:0 0 70px #b785e526;pointer-events:none}
+.theater-image-frame{position:relative;display:grid;place-items:center;min-height:0;height:100%;width:min(100%,770px);max-width:100%;padding:7px;isolation:isolate;overflow:hidden}
+.theater-image-frame img{z-index:1;display:block;height:100%;max-height:100%;min-height:0;width:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 20px 35px #0e081c85)}
+.theater-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;max-width:1100px;margin:auto}
+.theater-caption{min-width:0;max-width:750px}
+.theater-caption h2{margin:0 0 8px;color:#fff9f5;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(2rem,4.4vw,4.3rem);line-height:1.02}
+.theater-kicker{color:#e4cba8;font-size:.67rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;margin:0 0 7px}
+#theater-description{color:#dfd2e7;font-size:clamp(.8rem,1.4vw,.96rem);line-height:1.5;margin:0}
+.theater-controls{display:flex;align-items:center;gap:10px;flex-shrink:0}
+/* Magazine index: the six existing sections remain the actual interactive pages. */
+.magazine-nav{display:flex;align-items:center;justify-content:flex-end;gap:14px;min-width:0}
+.magazine-nav .slide-count{flex-shrink:0;justify-self:auto}
+.chapter-menu-button{min-height:35px;padding:0 11px;display:inline-flex;align-items:center;gap:7px;border:1px solid #d8c9dc;border-radius:99px;color:#3c2a4c;background:#fff9f5;font-size:.67rem;font-weight:800;cursor:pointer;white-space:nowrap}
+.chapter-menu-button:hover,.chapter-menu-button[aria-expanded="true"]{background:#3c2a4c;border-color:#3c2a4c;color:#fff}
+.chapter-menu-button span{font-size:.81rem;line-height:1}
+.chapter-menu{position:fixed;top:max(78px,calc(env(safe-area-inset-top) + 66px));right:clamp(12px,3vw,40px);z-index:42;width:min(360px,calc(100vw - 24px));max-height:calc(100dvh - 102px);overflow:auto;padding:10px;border:1px solid #fff;border-radius:19px;background:#fffaf6;box-shadow:0 24px 68px #2b1d3d3b;animation:chapter-menu-enter .24s var(--ease) backwards}
+@keyframes chapter-menu-enter{0%{opacity:0;transform:perspective(900px) translate3d(0,-7px,-10px) rotateX(8deg)}100%{opacity:1;transform:perspective(900px) translate3d(0,0,0) rotateX(0)}}
+.chapter-link{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:8px;min-height:48px;padding:9px 12px;border-radius:11px;text-decoration:none;color:#382640}
+.chapter-link span{font-size:.68rem;color:#93759f;font-weight:800;letter-spacing:.08em}
+.chapter-link strong{font-size:.81rem;line-height:1.4;font-weight:700}
+.chapter-link:hover,.chapter-link[aria-current="page"]{background:#f0e6f1}
+.chapter-link[aria-current="page"] span{color:#75558a}
+.magazine-turn{position:fixed;inset:0;z-index:80;overflow:hidden;perspective:1500px;pointer-events:none;visibility:hidden;isolation:isolate}
+.magazine-turn.is-turning{visibility:visible}
+.magazine-leaf{position:absolute;inset:-1%;transform:translate3d(105%,0,0) rotateY(-30deg);background:linear-gradient(90deg,#e1d1d9 0,#fffaf5 7%,#fffaf5 83%,#e4d6dc 98%);box-shadow:-35px 0 55px #23183149;transform-origin:left center;backface-visibility:hidden}
+.magazine-leaf:after{content:"";position:absolute;inset:3% 3%;border:1px solid #c7ac9b50;pointer-events:none}
+.magazine-turn.is-turning .magazine-leaf{animation:magazine-page-forward .76s cubic-bezier(.48,.05,.29,.95) both}
+.magazine-turn.is-turning.turn-backward .magazine-leaf{transform-origin:right center;box-shadow:35px 0 55px #23183149;animation-name:magazine-page-backward}
+@keyframes magazine-page-forward{0%{transform:translate3d(105%,0,0) rotateY(-38deg)}42%,53%{transform:translate3d(0,0,0) rotateY(0deg)}100%{transform:translate3d(-105%,0,0) rotateY(36deg)}}
+@keyframes magazine-page-backward{0%{transform:translate3d(-105%,0,0) rotateY(38deg)}42%,53%{transform:translate3d(0,0,0) rotateY(0deg)}100%{transform:translate3d(105%,0,0) rotateY(-36deg)}}
+html.magazine-turning{scroll-behavior:auto!important;scroll-snap-type:none!important}
+/* Deliberate editorial spacing and a calm magazine palette on the light chapters. */
+.slide--memories,.slide--clips,.slide--quiz,.slide--wish{background-blend-mode:normal}
+.motion-title{font-weight:600;letter-spacing:-.035em}
+.memory-copy .lead,.quiz-side-note,.clip-heading .lead,.wish-letter{max-width:64ch}
+@media(max-width:820px){
+ .magazine-nav{gap:7px}.chapter-menu-button{padding:0 9px;font-size:.62rem;min-height:32px}.magazine-nav .slide-count{font-size:.61rem}
+ .chapter-menu{top:max(65px,calc(env(safe-area-inset-top) + 58px));right:12px;max-height:calc(100dvh - 82px)}
+ .memory-explore{grid-row:8;justify-self:center;margin-top:10px}
+ .memory-theater{padding:max(11px,env(safe-area-inset-top)) 14px max(15px,env(safe-area-inset-bottom));gap:8px}
+ .theater-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+ .theater-caption h2{font-size:clamp(1.8rem,6.6vw,2.6rem);margin-bottom:6px}
+ .theater-kicker{font-size:.59rem;margin-bottom:4px;letter-spacing:.09em}
+ #theater-description{font-size:.76rem;line-height:1.42}
+ .theater-close,.theater-controls button{width:42px;height:42px;min-width:42px}
+ .theater-controls{gap:6px}
+}
+@media(max-width:360px){.magazine-nav{gap:5px}.chapter-menu-button{padding-inline:7px;gap:4px}.sitebar{gap:5px}.brand{gap:6px}.theater-bottom{grid-template-columns:minmax(0,1fr)}.theater-controls{justify-content:center}}
+@media(prefers-reduced-motion:reduce){
+ .cinema-sweep,.universe-stars,.universe-nebula,.theater-stage:before,.chapter-menu{animation:none!important}
+ .magazine-turn{display:none!important}
+ html.js .slide--cover.motion-active .cover-copy .birthday-heading,html.js .slide--cover.motion-active .cover-visual.reveal{animation:none!important;opacity:1;transform:none!important}
+}
+
 </style>
 </head>
 <body>
 <header class="sitebar" aria-label="Birthday story navigation">
   <a class="brand" href="#welcome" aria-label="Return to the opening slide"><span class="brand-mark" aria-hidden="true">h</span><span>Harshini</span></a>
   <div class="story-progress" aria-label="Slide progress"><span class="progress-track"><span class="progress-fill" id="progress-fill"></span></span><span>Birthday story</span></div>
-  <p class="slide-count" aria-live="polite"><strong id="current-slide">01</strong> / <span id="total-slides">06</span></p>
+  <div class="magazine-nav"><p class="slide-count" aria-live="polite"><strong id="current-slide">01</strong> / <span id="total-slides">06</span></p><button type="button" id="chapter-menu-button" class="chapter-menu-button" aria-controls="chapter-menu" aria-expanded="false">Chapters <span aria-hidden="true">☰</span></button></div>
 </header>
+<nav id="chapter-menu" class="chapter-menu" aria-label="Story chapters" hidden>
+  <a class="chapter-link" href="#welcome" aria-current="page"><span>01</span><strong>Happy Birthday Harshini</strong></a>
+  <a class="chapter-link" href="#memories"><span>02</span><strong>Memories universe</strong></a>
+  <a class="chapter-link" href="#film"><span>03</span><strong>A little movie for you</strong></a>
+  <a class="chapter-link" href="#clips"><span>04</span><strong>Moments in motion</strong></a>
+  <a class="chapter-link" href="#quiz"><span>05</span><strong>Birthday quiz</strong></a>
+  <a class="chapter-link" href="#wish"><span>06</span><strong>My wish for you</strong></a>
+</nav>
 <nav class="slide-nav" aria-label="Choose a story slide">
   <a class="slide-dot" href="#welcome" aria-label="Opening slide" aria-current="step"><span></span></a><a class="slide-dot" href="#memories" aria-label="Photo memories"><span></span></a><a class="slide-dot" href="#film" aria-label="Birthday film"><span></span></a><a class="slide-dot" href="#clips" aria-label="Video moments"><span></span></a><a class="slide-dot" href="#quiz" aria-label="Birthday quiz"><span></span></a><a class="slide-dot" href="#wish" aria-label="Birthday wish"><span></span></a>
 </nav>
 <main id="story">
   <section class="story-slide slide--cover" id="welcome" aria-labelledby="welcome-title">
-    <div class="landing-atmosphere" aria-hidden="true">
+    <div class="landing-atmosphere" aria-hidden="true"><div class="cinema-sweep"></div><div class="cinema-grain"></div>
       <span class="landing-light landing-light--lavender"></span><span class="landing-light landing-light--rose"></span>
       <span class="landing-star landing-star--one"></span><span class="landing-star landing-star--two"></span><span class="landing-star landing-star--three"></span>
     </div>
@@ -385,7 +499,7 @@ html.js .story-slide:not(.motion-active) .movie-note:before{animation-play-state
 
   <section class="story-slide slide--memories" id="memories" aria-labelledby="memories-title"><div class="slide-ambience ambience--memory" aria-hidden="true"><span class="ambience-glow"></span><span class="ambience-orb ambience-orb--a"></span><span class="ambience-orb ambience-orb--b"></span><span class="ambience-spark ambience-spark--a"></span><span class="ambience-spark ambience-spark--b"></span></div><div class="slide-inner gallery-grid">
     <figure class="journey-stage reveal" id="journey-stage" aria-roledescription="carousel" aria-label="Rotating photo memories">
-      <div class="journey-orbit" aria-hidden="true"></div>
+      <div class="universe-stars" aria-hidden="true"></div><div class="universe-nebula" aria-hidden="true"></div><div class="journey-orbit" aria-hidden="true"></div><div class="universe-orbit" aria-hidden="true"></div>
       <div class="journey-viewport">
         <div class="journey-rotor" id="journey-rotor">
           <div class="journey-card journey-card--fallback"><img src="assets/main.jpg" alt="Harshini in a red outfit"></div>
@@ -407,7 +521,7 @@ html.js .story-slide:not(.motion-active) .movie-note:before{animation-play-state
         <button class="gallery-arrow" id="memory-next" type="button" aria-label="Next memory">→</button>
       </div>
       <div class="journey-dots" id="journey-dots" aria-label="Choose a memory"></div>
-      <p class="journey-hint">Swipe or select a photo to explore the journey.</p>
+      <p class="journey-hint">Swipe, or select a photo to explore.</p><button class="memory-explore" id="memory-explore" type="button" aria-haspopup="dialog"><span>Explore in full screen</span><span aria-hidden="true">↗</span></button>
     </div>
   </div></section>
 
@@ -437,6 +551,12 @@ html.js .story-slide:not(.motion-active) .movie-note:before{animation-play-state
 
   <section class="story-slide slide--wish" id="wish" aria-labelledby="wish-title"><div class="slide-ambience ambience--wish" aria-hidden="true"><span class="ambience-glow"></span><span class="ambience-orb ambience-orb--a"></span><span class="ambience-orb ambience-orb--b"></span><span class="ambience-spark ambience-spark--a"></span><span class="ambience-spark ambience-spark--b"></span></div><div class="slide-inner wish-inner"><div class="wish-paper reveal" data-tilt><div class="wish-ornament reveal" aria-hidden="true"></div><p class="eyebrow reveal">05 / With all my love</p><h2 class="reveal motion-title" id="wish-title">May your next chapter shine</h2><p class="wish-letter reveal">Harshini, thank you for every laugh and all the honest advice. I hope this year brings you good health, success, and many reasons to smile. Your best friend is always on your side.</p><p class="wish-signature reveal">Always cheering for you</p><a class="button button--light replay-button reveal" href="#welcome">Read the story again <span class="button-arrow" aria-hidden="true">↗</span></a></div></div></section>
 </main>
+<dialog class="memory-theater" id="memory-theater" aria-labelledby="theater-title" aria-describedby="theater-description">
+  <div class="theater-top"><span class="theater-number" id="theater-number">01 / 07</span><button class="theater-close" id="theater-close" aria-label="Close full-screen memory" type="button">×</button></div>
+  <div class="theater-stage" id="theater-stage"><div class="theater-orbit" aria-hidden="true"></div><div class="theater-image-frame"><img src="assets/main.jpg" alt="Harshini in a red outfit" id="theater-image"></div></div>
+  <div class="theater-bottom"><div class="theater-caption"><p class="theater-kicker" id="theater-kicker">A little color</p><h2 id="theater-title">Joy in every shade</h2><p id="theater-description">A favorite portrait, saved for a day worth celebrating.</p></div><div class="theater-controls"><button type="button" id="theater-prev" aria-label="Previous full-screen memory">←</button><button type="button" id="theater-next" aria-label="Next full-screen memory">→</button></div></div>
+</dialog>
+<div id="magazine-turn" class="magazine-turn" aria-hidden="true"><div class="magazine-leaf"></div></div>
 <div class="story-controls" aria-label="Slide controls"><button class="story-control" id="previous-slide" type="button" aria-label="Previous slide" disabled>↑</button><button class="story-control" id="next-slide" type="button" aria-label="Next slide">↓</button></div>
 <script>
 document.documentElement.classList.add('js');
@@ -445,11 +565,36 @@ const slides=[...document.querySelectorAll('.story-slide')],slideDots=[...docume
 const currentSlide=document.getElementById('current-slide'),progressFill=document.getElementById('progress-fill');
 const previousSlideButton=document.getElementById('previous-slide'),nextSlideButton=document.getElementById('next-slide');
 const featureFilm=document.querySelector('.feature-film');
+const chapterMenu=document.getElementById('chapter-menu'),chapterMenuButton=document.getElementById('chapter-menu-button'),chapterLinks=[...document.querySelectorAll('.chapter-link')],magazineTurn=document.getElementById('magazine-turn');
+let chapterMenuOpen=false,turnInProgress=false;
+function setChapterMenu(open){chapterMenuOpen=open;chapterMenu.hidden=!open;chapterMenuButton.setAttribute('aria-expanded',String(open))}
+chapterMenuButton.addEventListener('click',()=>setChapterMenu(!chapterMenuOpen));
+document.addEventListener('click',event=>{if(chapterMenuOpen&&!chapterMenu.contains(event.target)&&!chapterMenuButton.contains(event.target))setChapterMenu(false)});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&chapterMenuOpen){setChapterMenu(false);chapterMenuButton.focus()}});
+
 let activeSlide=0;
 document.getElementById('total-slides').textContent=String(slides.length).padStart(2,'0');
-function setActiveSlide(index){activeSlide=index;currentSlide.textContent=String(index+1).padStart(2,'0');progressFill.style.width=`${((index+1)/slides.length)*100}%`;previousSlideButton.disabled=index===0;nextSlideButton.disabled=index===slides.length-1;slideDots.forEach((dot,i)=>i===index?dot.setAttribute('aria-current','step'):dot.removeAttribute('aria-current'));if(index!==2&&featureFilm&&!featureFilm.paused)featureFilm.pause()}
+function setActiveSlide(index){activeSlide=index;currentSlide.textContent=String(index+1).padStart(2,'0');progressFill.style.width=`${((index+1)/slides.length)*100}%`;previousSlideButton.disabled=index===0;nextSlideButton.disabled=index===slides.length-1;slideDots.forEach((dot,i)=>i===index?dot.setAttribute('aria-current','step'):dot.removeAttribute('aria-current'));chapterLinks.forEach((link,i)=>i===index?link.setAttribute('aria-current','page'):link.removeAttribute('aria-current'));if(index!==2&&featureFilm&&!featureFilm.paused)featureFilm.pause()}
 function updateActiveSlide(){const target=window.innerHeight*.38;let bestIndex=0,bestDistance=Infinity;slides.forEach((slide,index)=>{const rect=slide.getBoundingClientRect();const distance=target<rect.top?rect.top-target:target>rect.bottom?target-rect.bottom:0;if(distance<bestDistance){bestDistance=distance;bestIndex=index}});if(bestIndex!==activeSlide)setActiveSlide(bestIndex)}
-function goToSlide(index){slides[Math.max(0,Math.min(slides.length-1,index))].scrollIntoView({behavior:reducedMotion.matches?'auto':'smooth',block:'start'})}
+function goToSlide(index){
+ const next=Math.max(0,Math.min(slides.length-1,index));
+ if(turnInProgress)return;
+ const focusChapter=chapterMenuOpen;setChapterMenu(false);
+ const target=slides[next];
+ const jump=()=>{target.classList.add('is-visible');target.scrollIntoView({behavior:'auto',block:'start'});setActiveSlide(next);if(typeof history!=='undefined'&&target.id)history.replaceState(null,'','#'+target.id);if(focusChapter&&target.id){const heading=document.getElementById(target.id+'-title');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}}};
+ if(next===activeSlide||reducedMotion.matches){jump();return}
+ turnInProgress=true;document.documentElement.classList.add('magazine-turning');
+ if(next<activeSlide)magazineTurn.classList.add('turn-backward');else magazineTurn.classList.remove('turn-backward');
+ magazineTurn.classList.add('is-turning');
+ window.setTimeout(jump,340);
+ window.setTimeout(()=>{magazineTurn.classList.remove('is-turning','turn-backward');document.documentElement.classList.remove('magazine-turning');turnInProgress=false},780);
+}
+document.addEventListener('click',event=>{
+ if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
+ const link=event.target.closest('a[href^="#"]');if(!link)return;
+ const index=slides.findIndex(slide=>'#'+slide.id===link.getAttribute('href'));
+ if(index>=0){event.preventDefault();goToSlide(index)}
+});
 previousSlideButton.addEventListener('click',()=>goToSlide(activeSlide-1));nextSlideButton.addEventListener('click',()=>goToSlide(activeSlide+1));
 let scrollQueued=false;window.addEventListener('scroll',()=>{if(!scrollQueued){scrollQueued=true;requestAnimationFrame(()=>{updateActiveSlide();scrollQueued=false})}},{passive:true});
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('is-visible')}),{threshold:.08});slides.forEach(slide=>revealObserver.observe(slide));
@@ -458,7 +603,7 @@ const chapterMotionObserver=new IntersectionObserver(entries=>entries.forEach(en
   else entry.target.classList.remove('motion-active');
 }),{threshold:.08});
 slides.forEach(slide=>chapterMotionObserver.observe(slide));
-window.addEventListener('keydown',event=>{if(event.altKey||event.ctrlKey||event.metaKey||matchMedia('(max-width:820px)').matches||event.target.closest('button,a,video,input,textarea,select'))return;if(event.key==='ArrowDown'||event.key==='PageDown'){event.preventDefault();goToSlide(activeSlide+1)}if(event.key==='ArrowUp'||event.key==='PageUp'){event.preventDefault();goToSlide(activeSlide-1)}});
+window.addEventListener('keydown',event=>{if(theaterOpen||event.altKey||event.ctrlKey||event.metaKey||matchMedia('(max-width:820px)').matches||event.target.closest('button,a,video,input,textarea,select'))return;if(event.key==='ArrowDown'||event.key==='PageDown'){event.preventDefault();goToSlide(activeSlide+1)}if(event.key==='ArrowUp'||event.key==='PageUp'){event.preventDefault();goToSlide(activeSlide-1)}});
 
 const memories=[
  {src:'assets/main.jpg',alt:'Harshini in a red outfit',kicker:'A little color',title:'Joy in every shade',text:'A favorite portrait, saved for a day worth celebrating.'},
@@ -476,7 +621,7 @@ const memoryCards=memories.map((memory,index)=>{
   const card=document.createElement('button'),image=document.createElement('img');
   card.type='button';card.className='journey-card';card.style.setProperty('--angle',index*memoryStep+'deg');
   card.setAttribute('aria-label','View '+memory.title);image.src=memory.src;image.alt=memory.alt;image.decoding='async';image.draggable=false;card.append(image);
-  card.addEventListener('click',()=>{if(!dragMoved)selectMemory(index,true)});
+  card.addEventListener('click',()=>{if(dragMoved)return;if(index===memoryIndex)openMemoryTheater();else selectMemory(index,true)});
   return card;
 });
 rotor.replaceChildren(...memoryCards);
@@ -495,7 +640,8 @@ function renderMemory(animate=true){
   memoryKicker.textContent=memory.kicker;memoryTitle.textContent=memory.title;memoryDescription.textContent=memory.text;memoryCurrent.textContent=String(memoryIndex+1).padStart(2,'0');
   memoryCards.forEach((card,index)=>{let distance=Math.abs(index-memoryIndex);distance=Math.min(distance,memories.length-distance);card.tabIndex=distance===0?0:-1;card.style.pointerEvents=distance<=1?'auto':'none';if(distance>1)card.setAttribute('aria-hidden','true');else card.removeAttribute('aria-hidden');card.setAttribute('aria-current',String(index===memoryIndex))});
   memoryDots.forEach((dot,index)=>dot.setAttribute('aria-current',String(index===memoryIndex)));
-  if(animate&&!reducedMotion.matches)memoryCaption.animate([{opacity:.3,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:280,easing:'ease-out'});
+  if(animate&&!reducedMotion.matches)memoryCaption.animate([{opacity:.3,transform:'perspective(800px) translate3d(0,8px,-12px) rotateX(5deg)'},{opacity:1,transform:'perspective(800px) translate3d(0,0,0) rotateX(0)'}],{duration:320,easing:'ease-out'});
+  if(theaterOpen)renderTheater(animate);
 }
 function syncGallery(){
   window.clearInterval(galleryTimer);
@@ -517,6 +663,42 @@ new IntersectionObserver(entries=>{galleryVisible=entries.some(entry=>entry.isIn
 document.addEventListener('visibilitychange',syncGallery);
 function onMotionChange(){if(reducedMotion.matches)galleryPaused=true;galleryToggle.disabled=reducedMotion.matches;galleryToggle.title=reducedMotion.matches?'Automatic rotation is disabled by your reduced-motion preference':'';syncGallery()}
 reducedMotion.addEventListener('change',onMotionChange);
+// Full-screen memory theater: synchronized with the same seven photos.
+const theater=document.getElementById('memory-theater'),theaterImage=document.getElementById('theater-image'),theaterTitle=document.getElementById('theater-title'),theaterDescription=document.getElementById('theater-description'),theaterKicker=document.getElementById('theater-kicker'),theaterNumber=document.getElementById('theater-number'),theaterClose=document.getElementById('theater-close'),theaterStage=document.getElementById('theater-stage');
+let theaterOpen=false,previousGalleryPause=false,theaterTrigger=null;
+function renderTheater(animate=true){
+ const memory=memories[memoryIndex];
+ theaterImage.src=memory.src;theaterImage.alt=memory.alt;theaterTitle.textContent=memory.title;theaterDescription.textContent=memory.text;theaterKicker.textContent=memory.kicker;theaterNumber.textContent=String(memoryIndex+1).padStart(2,'0')+' / '+String(memories.length).padStart(2,'0');
+ if(animate&&!reducedMotion.matches&&typeof theaterImage.animate==='function')theaterImage.animate([{opacity:.35,transform:'perspective(1300px) translate3d(0,12px,-100px) scale(.94)'},{opacity:1,transform:'perspective(1300px) translate3d(0,0,0) scale(1)'}],{duration:460,easing:'cubic-bezier(.2,.75,.2,1)'});
+}
+function openMemoryTheater(){
+ if(theaterOpen)return;
+ theaterTrigger=document.activeElement;previousGalleryPause=galleryPaused;galleryPaused=true;theaterOpen=true;syncGallery();renderTheater(false);
+ document.documentElement.classList.add('memory-view-open');
+ if(typeof theater.showModal==='function'){try{theater.showModal()}catch{theater.setAttribute('open','')}}else theater.setAttribute('open','');
+ theaterClose.focus({preventScroll:true});
+}
+function finishTheaterClose(){
+ if(!theaterOpen)return;
+ theaterOpen=false;document.documentElement.classList.remove('memory-view-open');galleryPaused=previousGalleryPause||reducedMotion.matches;syncGallery();
+ if(theaterTrigger&&typeof theaterTrigger.focus==='function')theaterTrigger.focus({preventScroll:true});
+}
+function closeMemoryTheater(){
+ if(typeof theater.close==='function'&&theater.open)theater.close();else theater.removeAttribute('open');
+ finishTheaterClose();
+}
+document.getElementById('memory-explore').addEventListener('click',openMemoryTheater);
+theaterClose.addEventListener('click',closeMemoryTheater);
+theater.addEventListener('close',finishTheaterClose);
+theater.addEventListener('cancel',event=>{event.preventDefault();closeMemoryTheater()});
+document.getElementById('theater-prev').addEventListener('click',()=>moveMemory(-1,true));document.getElementById('theater-next').addEventListener('click',()=>moveMemory(1,true));
+theater.addEventListener('keydown',event=>{
+ if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();moveMemory(event.key==='ArrowLeft'?-1:1,true)}
+ if(event.key==='Escape'){event.preventDefault();closeMemoryTheater()}
+});
+let theaterPointerX=0,theaterPointerY=0;
+theaterStage.addEventListener('pointerdown',event=>{theaterPointerX=event.clientX;theaterPointerY=event.clientY});
+theaterStage.addEventListener('pointerup',event=>{const dx=event.clientX-theaterPointerX,dy=event.clientY-theaterPointerY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25)moveMemory(dx>0?-1:1,true)});
 renderMemory(false);onMotionChange();
 const tiltSurfaces=[...document.querySelectorAll('[data-tilt]')];
 tiltSurfaces.forEach(surface=>{
@@ -560,4 +742,5 @@ byId('quiz-next').addEventListener('click',()=>{questionIndex=(questionIndex+1)%
 </script>
 </body>
 </html>
+
 
