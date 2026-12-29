@@ -12,7 +12,7 @@
 body{font:400 1.05rem/1.7 Manrope,sans-serif;background:#fff;color:#1f2937;text-align:center;overflow-x:hidden}
 section{padding:4rem 1.2rem;max-width:860px;margin:auto}
 h1,h2{font-family:'Playfair Display',serif;color:#1d4e89;line-height:1.15}
-h1{font-size:clamp(2rem,5.5vw,3.4rem);animation:titleFloat 3.8s ease-in-out infinite}h2{font-size:2rem;margin-bottom:1.5rem}
+h1{font-size:clamp(2.6rem,9vw,4.6rem)}h2{font-size:2rem;margin-bottom:1.5rem}
 .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;perspective:900px}
 .card{width:min(300px,76vw);aspect-ratio:3/4;transform-style:preserve-3d;transition:transform .15s;border:1px solid #1d4e89;padding:10px;border-radius:14px;box-shadow:0 30px 60px #1f293733}
 .card img{width:100%;height:100%;object-fit:cover;border-radius:8px;transform:translateZ(35px)}
@@ -33,14 +33,22 @@ button:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
 body{background:#f5f7fa}
 .hero{position:relative;max-width:none;overflow:hidden}
 .float{animation:float 4s ease-in-out infinite;perspective:900px}
-@keyframes titleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes float{50%{transform:translateY(-14px) rotateY(8deg)}}
+h1 small{font:700 clamp(.9rem,4vw,1.3rem) Manrope,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#6b7280}
+h1 b{font-size:clamp(2.6rem,11vw,4.2rem)}
+h1 span{display:inline-block;background:linear-gradient(160deg,#1d4e89,#7c4dbe 55%,#d4667e);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .02em;filter:drop-shadow(0 8px 6px #1d4e8933);animation:letter 2.8s ease-in-out infinite;animation-delay:calc(var(--i)*.18s)}
+@keyframes letter{50%{transform:translateY(-16px) rotate(-3deg)}}
+body{background:radial-gradient(circle at 15% 10%,#e8efff,transparent 40%),radial-gradient(circle at 85% 35%,#fdeaf1,transparent 40%),#fbfbfd}
+.card{border:0;background:#fff;border-radius:22px;box-shadow:0 30px 60px #1d4e8933}
+.card img{border-radius:14px}
+button{border-radius:40px;transition:transform .2s}button:hover{transform:translateY(-3px)}
+.box{box-shadow:0 20px 50px #1d4e8922;border-radius:22px}
 </style>
 </head>
 <body>
 <section class="hero">
 
-  <h1>Happy Birthday Harshii</h1>
+  <h1 aria-label="Happy Birthday Harshii"><small>Happy Birthday</small><br><b><span aria-hidden="true" style="--i:0">H</span><span aria-hidden="true" style="--i:1">a</span><span aria-hidden="true" style="--i:2">r</span><span aria-hidden="true" style="--i:3">s</span><span aria-hidden="true" style="--i:4">h</span><span aria-hidden="true" style="--i:5">i</span><span aria-hidden="true" style="--i:6">i</span></b></h1>
   <div class="float"><div class="card" id="card"><img src="assets/hero.jpg" alt="Portrait of Harshii"></div></div>
   <p>Made for you by your best friend</p>
   <button class="main" onclick="document.getElementById('mem').scrollIntoView({behavior:'smooth'})">See your surprise</button>
