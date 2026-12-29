@@ -904,6 +904,99 @@ html.low-power .journey-card:after{animation:none!important}
 .rose-sculpture.is-bloomed .rose-petal.inner{transform:translate(-50%,-50%) rotate(var(--angle)) translateY(var(--radius)) rotateX(var(--fold)) translateZ(24px)}
 .rose-sculpture.is-bloomed .rose-petal.center{transform:translate(-50%,-50%) rotate(-27deg) translateZ(40px)}
 
+/* Floral portrait edition — no media downloads or run-time animation library. */
+.floral-name{position:relative}
+.floral-a11y{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap;padding:0;margin:-1px}
+.floral-letters{display:inline-block;white-space:nowrap}
+.floral-letter{position:relative;display:inline-block;transform-origin:50% 70%}
+.floral-letter::before{content:"";position:absolute;width:clamp(9px,.25em,21px);aspect-ratio:.72;top:30%;left:50%;z-index:1;opacity:0;pointer-events:none;background:linear-gradient(142deg,#fff0dd 0,#dba2bf 42%,#97547b 100%);border-radius:75% 8% 75% 20%;box-shadow:0 0 0 1px #ffe7ce59;transform:translate(-50%,-50%)}
+.floral-name.is-flowering .floral-letter{animation:floral-letter-arrive .68s cubic-bezier(.24,.74,.25,1) var(--flower-delay) both}
+.floral-name.is-flowering .floral-letter::before{animation:floral-petal-arrive .8s cubic-bezier(.19,.7,.21,1) var(--flower-delay) both}
+@keyframes floral-letter-arrive{0%{opacity:0;transform:translate3d(var(--flower-x),var(--flower-y),0) rotate(var(--flower-r)) scale(.42)}60%{opacity:1;transform:translate3d(0,-2px,0) rotate(0) scale(1.02)}100%{opacity:1;transform:none}}
+@keyframes floral-petal-arrive{0%{opacity:0;transform:translate(calc(-50% + var(--flower-x)),calc(-50% + var(--flower-y))) rotate(var(--flower-r)) scale(.5)}28%{opacity:.95}76%{opacity:.9;transform:translate(-50%,-50%) rotate(18deg) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) rotate(0deg) scale(.65)}}
+html.is-scrolling .floral-letter,html.is-scrolling .floral-letter::before{animation:none!important}
+.floral-name .floral-letter:last-child{padding-right:.02em}
+.cover-copy .premium-crystal-entry{border-color:#eac8b392;color:#ffecd1;background:#3f2b4799;vertical-align:middle}
+.cover-copy .premium-crystal-entry:hover{background:#654a70}
+html[data-birthday-theme="day"] .cover-copy .premium-crystal-entry{color:#713b59;background:#fff8e9;border-color:#d6adad}
+/* Native view timeline: the compositor translates the content, not the scroll position.
+   Unsupported browsers retain the existing chapter entrance animations. */
+@supports (animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+  .story-slide>.slide-inner{animation:chapter-camera-depth linear both;animation-timeline:view(block);animation-range:entry 0% exit 100%;transform-origin:center center}
+  @keyframes chapter-camera-depth{0%{transform:translate3d(0,19px,0) scale(.988)}33%,67%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(0,-14px,0) scale(.993)}}
+  .story-slide>.slide-ambience{animation:scroll-ambience-depth linear both;animation-timeline:view(block);animation-range:entry 0% exit 100%}
+  @keyframes scroll-ambience-depth{0%{transform:translate3d(0,22px,0) scale(1.03)}50%{transform:translate3d(0,0,0) scale(1.03)}100%{transform:translate3d(0,-22px,0) scale(1.03)}}
+  @media(max-width:820px){
+   .story-slide>.slide-inner{animation-name:chapter-camera-phone;transform-origin:center center}
+   @keyframes chapter-camera-phone{0%{transform:translate3d(0,7px,0)}30%,70%{transform:none}100%{transform:translate3d(0,-5px,0)}}
+   .story-slide>.slide-ambience{animation:none!important}
+  }
+ }
+}
+/* Crystal portrait: twelve tiles sample different areas of the same original photo.
+   The complete photo is revealed only after the tiles converge. */
+.crystal-frame{aspect-ratio:4/5;max-height:470px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,#694b72 0,#30203e 47%,#1d1528 90%);isolation:isolate}
+.crystal-frame::before{content:"";position:absolute;inset:9% 7%;border:1px solid #e6cdb45c;border-radius:48% 48% 16% 16%;pointer-events:none}
+.crystal-mosaic{position:absolute;width:72%;aspect-ratio:3/4;perspective:900px;transform-style:preserve-3d;isolation:isolate}
+.crystal-portrait{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:0;border:1px solid #f3d5b0;border-radius:13px;box-shadow:0 10px 30px #10081779;transition:opacity .30s ease;z-index:2;pointer-events:none}
+.crystal-tile{position:absolute;left:var(--tile-left);top:var(--tile-top);width:33.334%;height:25.001%;background-image:url('assets/hero.jpg');background-size:300% 400%;background-position:var(--tile-bg-x) var(--tile-bg-y);border:1px solid #f8e2d1a1;clip-path:polygon(8% 0,91% 4%,100% 73%,78% 100%,5% 92%,0% 23%);transform:translate3d(var(--tile-x),var(--tile-y),0) rotate(var(--tile-r)) rotateY(var(--tile-yaw));opacity:.78;backface-visibility:hidden;transition:transform .80s cubic-bezier(.21,.76,.22,1),opacity .25s;transition-delay:var(--tile-delay);box-shadow:0 3px 5px #1a112d4d}
+.crystal-tile::before{content:"";position:absolute;inset:0;background:linear-gradient(132deg,#fcebd050 0%,transparent 36%,#edd9f341 47%,transparent 69%);pointer-events:none}
+.crystal-frame.is-assembled .crystal-tile{transform:none;opacity:1}
+.crystal-frame.is-assembled .crystal-portrait{opacity:1;transition-delay:1.01s}
+.crystal-frame:not(.is-assembled) .crystal-portrait{transition-delay:0s}
+.crystal-frame .crystal-label{position:absolute;bottom:4%;left:0;right:0;text-align:center;color:#ebcda9;font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700}
+/* Living album: two real pages and one temporary 3D leaf. */
+.album-frame{aspect-ratio:1.46;background:radial-gradient(ellipse at center,#694962,#33253e 70%);display:grid;place-items:center;padding:6%;perspective:900px;touch-action:pan-y}
+.album-book{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;width:100%;height:100%;min-height:0;min-width:0;aspect-ratio:1.42;transform:rotateX(3deg);transform-style:preserve-3d;isolation:isolate;padding:3px 3px 6px;background:#87566b;border-radius:9px;box-shadow:0 12px 16px #110b216b,0 3px 0 #d5af936b}
+.album-page{min-width:0;min-height:0;display:flex;flex-direction:column;margin:0;padding:8%;gap:7px;background:linear-gradient(120deg,#fff7e5,#ead4c0);color:#57354f;border-radius:5px 1px 1px 5px;overflow:hidden;border:1px solid #e3c0a8}
+.album-page.right{border-radius:1px 5px 5px 1px;background:linear-gradient(240deg,#fff7e8,#e5c8b1);border-left-color:#ad856b}
+.album-page img,.album-leaf-face img{width:100%;flex:1;min-height:0;min-width:0;display:block;object-fit:cover;object-position:center 35%;border:1px solid #cca890;border-radius:2px;background:#d7c2b5}
+.album-page figcaption,.album-leaf-face span{display:block;text-align:center;font:600 clamp(.62rem,1.6vw,1rem)/1.15 "Cormorant Garamond",Georgia,serif;color:#694759;min-height:2.3em;overflow:hidden}
+.album-book::after{content:"";position:absolute;z-index:3;left:50%;top:3px;bottom:6px;width:2px;background:#6a3c4c42;transform:translateX(-50%);pointer-events:none}
+.album-leaf{display:none;position:absolute;z-index:5;left:50%;top:3px;bottom:6px;width:calc(50% - 3px);transform-origin:left center;transform-style:preserve-3d;pointer-events:none}
+.album-leaf.is-turning{display:block;animation:album-forward .68s cubic-bezier(.24,.66,.19,1) both}
+.album-leaf.is-backward{left:3px;transform-origin:right center;animation-name:album-backward}
+.album-leaf-face{position:absolute;inset:0;display:flex;flex-direction:column;gap:7px;padding:8%;min-width:0;min-height:0;backface-visibility:hidden;border:1px solid #d9af8a;background:linear-gradient(120deg,#fff7e5,#ead4c0);border-radius:4px;overflow:hidden}
+.album-leaf-face.back{transform:rotateY(180deg);background:linear-gradient(240deg,#fff7e5,#ead4c0)}
+@keyframes album-forward{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}
+@keyframes album-backward{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
+.album-count{font-size:.75rem;line-height:1.3;color:#f0cda7;margin-top:12px!important;font-variant-numeric:tabular-nums}
+/* Grand finale: one short burst, never an endless particle loop. */
+.grand-frame{aspect-ratio:4/5;max-height:470px;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 45%,#5c385f 0,#342340 44%,#1c142c 85%);overflow:hidden;perspective:900px}
+.grand-frame::before{content:"";position:absolute;inset:10%;border:1px solid #f2c39855;border-radius:50%;pointer-events:none;transform:rotateX(20deg) rotate(-11deg)}
+.grand-picture{position:absolute;top:10%;left:50%;transform:translateX(-50%);width:47%;aspect-ratio:3/4;border-radius:48% 48% 8% 8% / 29% 29% 8% 8%;border:2px solid #f2caa0;object-fit:cover;box-shadow:0 13px 30px #0e081b73;z-index:1}
+.grand-title{position:relative;z-index:3;align-self:end;margin:0 12px 10%;font:600 clamp(2.1rem,4.9vw,3.8rem)/.94 "Cormorant Garamond",Georgia,serif;color:#fff4e5;letter-spacing:-.02em;text-shadow:0 2px 10px #1a0c24b3}
+.grand-title span{display:block;font-size:.64em;font-weight:500;color:#f2d1ac;margin-bottom:.18em}
+.grand-title em{font:inherit;color:#f2d5ee;text-shadow:0 2px 0 #af83ac,0 7px 18px #0e071a88}
+.grand-title small{display:block;margin-top:.85rem;font:700 .66rem/1.4 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#e1c7b4}
+.grand-particles{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.grand-burst{position:absolute;left:var(--burst-x);top:var(--burst-y);width:0;height:0;transform:none}
+.grand-spark{position:absolute;display:block;width:4px;height:13px;left:-2px;top:-6px;border-radius:6px;background:linear-gradient(#fff3c4,#efb85b);opacity:0;transform-origin:50% 50%;animation:grand-spark 1.55s cubic-bezier(.2,.57,.25,1) var(--spark-delay) both}
+@keyframes grand-spark{0%{opacity:0;transform:rotate(var(--spark-a)) translateY(0) scaleY(.25)}12%{opacity:1}45%{opacity:.95;transform:rotate(var(--spark-a)) translateY(var(--spark-radius)) scaleY(.75)}100%{opacity:0;transform:rotate(var(--spark-a)) translateY(calc(var(--spark-radius)*1.3)) scaleY(.2)}}
+.grand-petal{position:absolute;left:var(--petal-x);top:-7%;width:11px;height:16px;border-radius:80% 12% 65% 14%;background:linear-gradient(125deg,#ffe3ce,#be7fa3);opacity:0;animation:grand-petal 2.25s ease-in var(--petal-wait) both}
+@keyframes grand-petal{0%{opacity:0;transform:translate3d(0,0,0) rotate(var(--petal-r))}14%{opacity:.9}78%{opacity:.75}100%{opacity:0;transform:translate3d(var(--petal-drift),460px,0) rotate(calc(var(--petal-r) + 280deg))}}
+.grand-frame.is-celebrating .grand-title{animation:grand-title-bloom .84s cubic-bezier(.22,.76,.19,1) both}
+.grand-frame.is-celebrating .grand-picture{animation:grand-picture-bloom .9s cubic-bezier(.2,.74,.18,1) both}
+@keyframes grand-title-bloom{0%{opacity:.45;transform:translateY(12px) scale(.92)}60%{opacity:1;transform:translateY(-2px) scale(1.02)}100%{opacity:1;transform:none}}
+@keyframes grand-picture-bloom{0%{opacity:.55;transform:translateX(-50%) scale(.94)}100%{opacity:1;transform:translateX(-50%) scale(1)}}
+@media(max-width:820px){
+ .memory-copy .premium-album-entry{grid-row:13;justify-self:center;margin-left:0}
+ .cover-copy .premium-crystal-entry{margin-left:4px}
+ .crystal-frame,.grand-frame{width:min(100%,310px);aspect-ratio:4/4.5;max-height:none}
+ .crystal-mosaic{width:65%}
+ .album-frame{width:100%;max-width:390px;padding:5%}
+ .album-page,.album-leaf-face{gap:5px;padding:6%}
+ .album-page figcaption,.album-leaf-face span{font-size:clamp(.65rem,3vw,.91rem)}
+ .grand-title{font-size:clamp(2rem,9vw,3rem)}
+}
+@media(max-width:360px){.cover-copy .premium-entry{font-size:.69rem;padding:8px 12px;min-height:41px;margin-left:0}.album-page,.album-leaf-face{padding:5%;gap:4px}}
+@media(prefers-reduced-motion:reduce){
+ .floral-letter,.floral-letter::before,.crystal-tile,.crystal-portrait,.album-leaf,.grand-picture,.grand-title,.grand-spark,.grand-petal{animation:none!important;transition:none!important;transition-delay:0s!important}
+ .floral-letter{transform:none!important;opacity:1!important}.floral-letter::before{opacity:0}
+ .grand-particles{display:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -930,7 +1023,7 @@ html.low-power .journey-card:after{animation:none!important}
       <span class="landing-star landing-star--one"></span><span class="landing-star landing-star--two"></span><span class="landing-star landing-star--three"></span>
     </div>
     <div class="slide-inner cover-grid">
-    <div class="cover-copy"><p class="eyebrow reveal">A little story made with love</p><h1 class="reveal birthday-heading" id="welcome-title"><span class="birthday-greeting">Happy Birthday</span> <em class="birthday-name">Harshini</em></h1><p class="lead reveal">Today is all yours. Here are a few favorite moments, a little movie, and one wish from your best friend.</p><a class="button reveal" href="#memories">Begin the story <span class="button-arrow" aria-hidden="true">↘</span></a><button type="button" class="studio-entry" data-studio-tab="film" aria-haspopup="dialog">Your birthday studio <span aria-hidden="true">↗</span></button><p class="slide-hint reveal">Take your time and enjoy each slide</p></div>
+    <div class="cover-copy"><p class="eyebrow reveal">A little story made with love</p><h1 class="reveal birthday-heading" id="welcome-title"><span class="birthday-greeting">Happy Birthday</span> <em class="birthday-name floral-name" id="floral-name"><span class="floral-a11y">Harshini</span><span class="floral-letters" aria-hidden="true"><span class="floral-letter" style="--flower-x:16px;--flower-y:18px;--flower-r:13deg;--flower-delay:0ms">H</span><span class="floral-letter" style="--flower-x:-29px;--flower-y:-26px;--flower-r:-18deg;--flower-delay:58ms">a</span><span class="floral-letter" style="--flower-x:42px;--flower-y:-34px;--flower-r:23deg;--flower-delay:116ms">r</span><span class="floral-letter" style="--flower-x:-16px;--flower-y:42px;--flower-r:-28deg;--flower-delay:174ms">s</span><span class="floral-letter" style="--flower-x:29px;--flower-y:-18px;--flower-r:13deg;--flower-delay:232ms">h</span><span class="floral-letter" style="--flower-x:-42px;--flower-y:-26px;--flower-r:-18deg;--flower-delay:290ms">i</span><span class="floral-letter" style="--flower-x:16px;--flower-y:34px;--flower-r:23deg;--flower-delay:348ms">n</span><span class="floral-letter" style="--flower-x:-29px;--flower-y:-42px;--flower-r:-28deg;--flower-delay:406ms">i</span></span></em></h1><p class="lead reveal">Today is all yours. Here are a few favorite moments, a little movie, and one wish from your best friend.</p><a class="button reveal" href="#memories">Begin the story <span class="button-arrow" aria-hidden="true">↘</span></a><button type="button" class="studio-entry" data-studio-tab="film" aria-haspopup="dialog">Your birthday studio <span aria-hidden="true">↗</span></button><button type="button" class="premium-entry premium-crystal-entry" data-premium="crystal" aria-haspopup="dialog">Crystal portrait <span aria-hidden="true">◇</span></button><p class="slide-hint reveal">Take your time and enjoy each slide</p></div>
     <div class="cover-visual reveal" id="landing-visual">
       <div class="landing-halo" aria-hidden="true"></div>
       <div class="landing-orbit landing-orbit--first" aria-hidden="true"></div>
@@ -973,7 +1066,7 @@ html.low-power .journey-card:after{animation:none!important}
         <button class="gallery-arrow" id="memory-next" type="button" aria-label="Next memory">→</button>
       </div>
       <div class="journey-dots" id="journey-dots" aria-label="Choose a memory"></div>
-      <p class="journey-hint" id="journey-hint">Swipe, or select a photo to explore.</p><button class="memory-explore" id="memory-explore" type="button" aria-haspopup="dialog"><span>Explore in full screen</span><span aria-hidden="true">↗</span></button><button type="button" class="studio-entry studio-memory" data-studio-tab="voice" aria-haspopup="dialog">Voice memories &amp; photo reveal <span aria-hidden="true">↗</span></button><button type="button" class="premium-entry" data-premium="rose" aria-haspopup="dialog">Bloom a photo rose <span aria-hidden="true">✧</span></button>
+      <p class="journey-hint" id="journey-hint">Swipe, or select a photo to explore.</p><button class="memory-explore" id="memory-explore" type="button" aria-haspopup="dialog"><span>Explore in full screen</span><span aria-hidden="true">↗</span></button><button type="button" class="studio-entry studio-memory" data-studio-tab="voice" aria-haspopup="dialog">Voice memories &amp; photo reveal <span aria-hidden="true">↗</span></button><button type="button" class="premium-entry" data-premium="rose" aria-haspopup="dialog">Bloom a photo rose <span aria-hidden="true">✧</span></button><button type="button" class="premium-entry premium-album-entry" data-premium="album" aria-haspopup="dialog">Open the living album <span aria-hidden="true">↗</span></button>
     </div>
   </div></section>
 
@@ -1001,7 +1094,7 @@ html.low-power .journey-card:after{animation:none!important}
     <div class="quiz-card reveal" id="quiz-card" data-tilt><p class="question-count" id="question-count" aria-live="polite"></p><h3 id="question"></h3><div class="answer-list" id="answer-list"></div><p class="quiz-reply" id="quiz-reply" aria-live="polite"></p><button class="button quiz-next" id="quiz-next" type="button" hidden>Next question <span class="button-arrow" aria-hidden="true">→</span></button></div>
   </div></section>
 
-  <section class="story-slide slide--wish" id="wish" aria-labelledby="wish-title"><div class="slide-ambience ambience--wish" aria-hidden="true"><span class="ambience-glow"></span><span class="ambience-orb ambience-orb--a"></span><span class="ambience-orb ambience-orb--b"></span><span class="ambience-spark ambience-spark--a"></span><span class="ambience-spark ambience-spark--b"></span></div><div class="slide-inner wish-inner"><div class="wish-paper reveal" data-tilt><div class="constellation-panel" id="constellation-panel"><span class="constellation-fallback" aria-hidden="true">HARSHINI</span><canvas id="constellation-canvas" role="img" aria-label="A star constellation spelling Harshini">HARSHINI</canvas></div><button type="button" class="premium-entry" data-premium="stars" aria-haspopup="dialog">Connect your stars <span aria-hidden="true">✦</span></button><div class="wish-ornament reveal" aria-hidden="true"></div><p class="eyebrow reveal">05 / With all my love</p><h2 class="reveal motion-title" id="wish-title">May your next chapter shine</h2><p class="wish-letter reveal">Harshini, thank you for every laugh and all the honest advice. I hope this year brings you good health, success, and many reasons to smile. Your best friend is always on your side.</p><p class="wish-signature reveal">Always cheering for you</p><button type="button" class="studio-entry studio-wish" data-studio-tab="poster" aria-haspopup="dialog">Create a birthday keepsake <span aria-hidden="true">↗</span></button><button type="button" class="premium-entry" data-premium="credits" aria-haspopup="dialog">Watch the final credits <span aria-hidden="true">▶</span></button><a class="button button--light replay-button reveal" href="#welcome">Read the story again <span class="button-arrow" aria-hidden="true">↗</span></a></div><div class="finale-extras">
+  <section class="story-slide slide--wish" id="wish" aria-labelledby="wish-title"><div class="slide-ambience ambience--wish" aria-hidden="true"><span class="ambience-glow"></span><span class="ambience-orb ambience-orb--a"></span><span class="ambience-orb ambience-orb--b"></span><span class="ambience-spark ambience-spark--a"></span><span class="ambience-spark ambience-spark--b"></span></div><div class="slide-inner wish-inner"><div class="wish-paper reveal" data-tilt><div class="constellation-panel" id="constellation-panel"><span class="constellation-fallback" aria-hidden="true">HARSHINI</span><canvas id="constellation-canvas" role="img" aria-label="A star constellation spelling Harshini">HARSHINI</canvas></div><button type="button" class="premium-entry" data-premium="stars" aria-haspopup="dialog">Connect your stars <span aria-hidden="true">✦</span></button><div class="wish-ornament reveal" aria-hidden="true"></div><p class="eyebrow reveal">05 / With all my love</p><h2 class="reveal motion-title" id="wish-title">May your next chapter shine</h2><p class="wish-letter reveal">Harshini, thank you for every laugh and all the honest advice. I hope this year brings you good health, success, and many reasons to smile. Your best friend is always on your side.</p><p class="wish-signature reveal">Always cheering for you</p><button type="button" class="studio-entry studio-wish" data-studio-tab="poster" aria-haspopup="dialog">Create a birthday keepsake <span aria-hidden="true">↗</span></button><button type="button" class="premium-entry" data-premium="credits" aria-haspopup="dialog">Watch the final credits <span aria-hidden="true">▶</span></button><button type="button" class="premium-entry" data-premium="finale" aria-haspopup="dialog">Grand birthday celebration <span aria-hidden="true">✦</span></button><a class="button button--light replay-button reveal" href="#welcome">Read the story again <span class="button-arrow" aria-hidden="true">↗</span></a></div><div class="finale-extras">
     <section class="finale-card" aria-labelledby="secret-title"><h3 id="secret-title">A little secret</h3><p id="secret-status" aria-live="polite">Visit every chapter to unlock a personal surprise.</p><div class="secret-progress" aria-hidden="true"><span id="secret-progress"></span></div><button id="secret-toggle" class="secret-toggle" type="button" aria-expanded="false" aria-controls="secret-message" disabled>Unlock your surprise <span aria-hidden="true">✧</span></button><div id="secret-message" class="secret-message" hidden><p>Harshini, never forget how much you deserve to smile. Keep believing in yourself, keep chasing the things that make you happy, and always remember that your best friend is cheering for you. This little corner of the universe was made just for you.</p></div></section>
     <section class="finale-card wish-card" aria-labelledby="lantern-title"><h3 id="lantern-title">Send a wish to the stars</h3><div class="wish-sky" id="wish-sky" aria-hidden="true"></div><form id="lantern-form"><label for="wish-field">Your birthday wish</label><textarea class="wish-field" id="wish-field" rows="2" maxlength="160" placeholder="Make a wish..." required></textarea><button type="submit" class="wish-release">Release the lantern <span aria-hidden="true">↗</span></button></form><p id="wish-status" class="wish-status" aria-live="polite"></p><p class="wish-privacy">Just for you. Your wish stays on this page.</p></section>
    </div></div></section>
@@ -1053,6 +1146,40 @@ html.low-power .journey-card:after{animation:none!important}
 <dialog class="premium-dialog" id="premium-dialog" aria-labelledby="premium-dialog-title">
  <header class="premium-header"><div class="premium-brand"><b aria-hidden="true">H</b><span id="premium-dialog-title">Beyond Memories</span></div><button class="premium-close" type="button" id="premium-close" aria-label="Close cinematic experience">×</button></header>
  <div class="premium-main">
+    <section class="premium-panel" data-premium-panel="crystal" hidden aria-labelledby="crystal-title">
+   <div class="premium-layout">
+    <div id="crystal-frame" class="premium-frame crystal-frame" role="img" aria-label="Crystal pieces of Harshini's portrait assembling into the original photograph">
+     <div class="crystal-mosaic" id="crystal-mosaic"><img id="crystal-portrait" class="crystal-portrait" alt="" decoding="async"></div>
+     <span class="crystal-label" aria-hidden="true">A portrait in light</span>
+    </div>
+    <div class="premium-copy"><span class="premium-kicker">A thousand little sparkles</span><h2 id="crystal-title">Beautiful in every piece.</h2><p>Bring the scattered crystal pieces together to reveal your original portrait.</p><div class="premium-actions"><button class="premium-btn" id="crystal-assemble" type="button" aria-pressed="false">Assemble the portrait</button></div><p class="premium-status" id="crystal-status" role="status">The crystals are waiting to find their place.</p></div>
+   </div>
+  </section>
+  <section class="premium-panel" data-premium-panel="album" hidden aria-labelledby="album-title">
+   <div class="premium-layout">
+    <div id="album-frame" class="premium-frame album-frame" aria-label="Interactive birthday photo album">
+     <div class="album-book" id="album-book">
+      <figure class="album-page"><img id="album-left-img" decoding="async" alt=""><figcaption id="album-left-caption"></figcaption></figure>
+      <figure class="album-page right"><img id="album-right-img" decoding="async" alt=""><figcaption id="album-right-caption"></figcaption></figure>
+      <div id="album-leaf" class="album-leaf" aria-hidden="true">
+       <div class="album-leaf-face"><img id="album-front-img" alt="" decoding="async"><span id="album-front-caption"></span></div>
+       <div class="album-leaf-face back"><img id="album-back-img" alt="" decoding="async"><span id="album-back-caption"></span></div>
+      </div>
+     </div>
+    </div>
+    <div class="premium-copy"><span class="premium-kicker">The living photo album</span><h2 id="album-title">Pages worth remembering.</h2><p>Turn each page to explore photographs from your birthday story. On a phone, you can also swipe the book.</p><div class="premium-actions"><button type="button" class="premium-btn secondary" id="album-prev" aria-label="Previous album spread">← Previous</button><button type="button" class="premium-btn" id="album-next" aria-label="Next album spread">Next page →</button></div><p id="album-count" class="premium-status album-count" role="status"></p></div>
+   </div>
+  </section>
+  <section class="premium-panel" data-premium-panel="finale" hidden aria-labelledby="grand-heading">
+   <div class="premium-layout">
+    <div class="premium-frame grand-frame" id="grand-frame">
+     <img class="grand-picture" id="grand-picture" alt="" decoding="async"><div class="grand-particles" id="grand-particles" aria-hidden="true"></div>
+     <h3 class="grand-title" id="grand-title"><span>Happy Birthday</span><em>Harshini</em><small>May your next chapter shine.</small></h3>
+    </div>
+    <div class="premium-copy"><span class="premium-kicker">The grand celebration</span><h2 id="grand-heading">For your special day.</h2><p>One final shower of golden fireworks and rose petals, with every good wish for the year ahead.</p><div class="premium-actions"><button type="button" class="premium-btn" id="grand-play">Celebrate again ✦</button></div><p class="premium-status" id="grand-status" role="status">Happy birthday, Harshini!</p></div>
+   </div>
+  </section>
+
   <section class="premium-panel" data-premium-panel="rose" hidden aria-labelledby="rose-title">
    <div class="premium-layout">
     <div class="premium-frame rose-frame"><div id="rose-sculpture" class="rose-sculpture" role="img" aria-label="Harshini's photographs arranged as a rose"></div></div>
@@ -1833,6 +1960,89 @@ function makeParticlePortrait(canvas,image,coverCrop){
  creditPlay.addEventListener('click',()=>{if(creditRunning)stopCredits();else playCredits()});
  creditPrev.addEventListener('click',()=>{stopCredits();showCredit(creditIndex-1)});creditNext.addEventListener('click',()=>{stopCredits();showCredit(creditIndex+1)});
  byId('credits-replay').addEventListener('click',()=>{stopCredits();showCredit(0);if(!reducedMotion.matches)playCredits()});
+ /* Crystal portrait, living album and a finite grand celebration. */
+ const crystalFrame=byId('crystal-frame'),crystalMosaic=byId('crystal-mosaic'),crystalButton=byId('crystal-assemble');
+ let crystalReady=false,crystalAssembled=false;
+ function setupCrystal(){
+  if(crystalReady)return;crystalReady=true;
+  const crystalPhoto=byId('crystal-portrait');crystalPhoto.src=photoList[0].src;crystalPhoto.alt=photoList[0].alt;
+  for(let row=0;row<4;row++){for(let col=0;col<3;col++){
+   const i=row*3+col,tile=document.createElement('span');tile.className='crystal-tile';tile.setAttribute('aria-hidden','true');
+   const dx=(col-1)*(36+(i%3)*7)+(i%2?11:-9),dy=(row-1.5)*(23+(i%4)*2)+(i%2?5:-5);
+   tile.style.setProperty('--tile-left',(col*100/3)+'%');tile.style.setProperty('--tile-top',(row*25)+'%');
+   tile.style.setProperty('--tile-bg-x',(col*50)+'%');tile.style.setProperty('--tile-bg-y',(row*100/3)+'%');
+   tile.style.setProperty('--tile-x',dx+'%');tile.style.setProperty('--tile-y',dy+'%');
+   tile.style.setProperty('--tile-r',((i%2?1:-1)*(9+i%5*4))+'deg');tile.style.setProperty('--tile-yaw',((i%2?1:-1)*(14+i%3*7))+'deg');tile.style.setProperty('--tile-delay',(i%6*28)+'ms');
+   crystalMosaic.append(tile);
+  }}
+ }
+ function setCrystal(value){
+  crystalAssembled=value;crystalFrame.classList.toggle('is-assembled',value);crystalButton.setAttribute('aria-pressed',String(value));
+  crystalButton.textContent=value?'Scatter the crystals':'Assemble the portrait';
+  byId('crystal-status').textContent=value?'Your beautiful original portrait, revealed.':'The crystals are waiting to find their place.';
+ }
+ crystalButton.addEventListener('click',()=>setCrystal(!crystalAssembled));
+ const albumFrame=byId('album-frame'),albumLeaf=byId('album-leaf'),albumPrev=byId('album-prev'),albumNext=byId('album-next'),albumSpreadCount=Math.ceil(photoList.length/2);
+ let albumSpread=0,albumTarget=null,albumTimer=0,albumTouch=null;
+ function setAlbumPhoto(side,photo,accessible=true){
+  const img=byId('album-'+side+'-img'),caption=byId('album-'+side+'-caption');
+  img.src=photo.src;img.alt=accessible?photo.alt:'';caption.textContent=photo.title;
+ }
+ function albumPair(spread){return[photoList[spread*2],photoList[spread*2+1]||photoList[spread*2]]}
+ function updateAlbumControls(){
+  const turning=albumTarget!==null;albumPrev.disabled=turning||albumSpread===0;albumNext.disabled=turning||albumSpread===albumSpreadCount-1;
+  byId('album-count').textContent=turning?'Turning the page…':'Spread '+(albumSpread+1)+' of '+albumSpreadCount;
+ }
+ function showAlbum(spread){
+  albumSpread=Math.max(0,Math.min(albumSpreadCount-1,spread));const pair=albumPair(albumSpread);
+  setAlbumPhoto('left',pair[0]);setAlbumPhoto('right',pair[1]);updateAlbumControls();
+ }
+ function finishAlbumTurn(){
+  window.clearTimeout(albumTimer);albumTimer=0;
+  if(albumTarget===null)return;
+  const next=albumTarget;albumTarget=null;albumLeaf.classList.remove('is-turning','is-backward');showAlbum(next);
+ }
+ function turnAlbum(direction){
+  if(albumTarget!==null)return;const next=albumSpread+direction;if(next<0||next>=albumSpreadCount)return;
+  if(reducedMotion.matches||document.hidden){showAlbum(next);return}
+  const current=albumPair(albumSpread),incoming=albumPair(next),forward=direction>0;
+  setAlbumPhoto('front',current[forward?1:0],false);setAlbumPhoto('back',incoming[forward?0:1],false);
+  setAlbumPhoto(forward?'right':'left',incoming[forward?1:0]);
+  albumTarget=next;updateAlbumControls();albumLeaf.classList.toggle('is-backward',!forward);albumLeaf.classList.add('is-turning');
+  albumTimer=window.setTimeout(finishAlbumTurn,720);
+ }
+ albumPrev.addEventListener('click',()=>turnAlbum(-1));albumNext.addEventListener('click',()=>turnAlbum(1));
+ albumLeaf.addEventListener('animationend',event=>{if(event.target===albumLeaf)finishAlbumTurn()});
+ albumFrame.addEventListener('pointerdown',event=>{if(event.pointerType==='touch'||event.pointerType==='pen'){albumTouch=[event.clientX,event.clientY]}},{passive:true});
+ albumFrame.addEventListener('pointerup',event=>{if(!albumTouch)return;const dx=event.clientX-albumTouch[0],dy=event.clientY-albumTouch[1];albumTouch=null;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.3)turnAlbum(dx<0?1:-1)},{passive:true});
+ albumFrame.addEventListener('pointercancel',()=>{albumTouch=null},{passive:true});
+ dialog.addEventListener('keydown',event=>{if(selected==='album'&&(event.key==='ArrowLeft'||event.key==='ArrowRight')){event.preventDefault();turnAlbum(event.key==='ArrowLeft'?-1:1)}});
+ const grandFrame=byId('grand-frame'),grandParticles=byId('grand-particles'),grandButton=byId('grand-play');
+ let grandTimer=0;
+ function stopGrand(){
+  window.clearTimeout(grandTimer);grandTimer=0;grandParticles.replaceChildren();grandFrame.classList.remove('is-celebrating');grandButton.disabled=false;
+ }
+ function launchGrand(){
+  stopGrand();const image=byId('grand-picture');image.src=photoList[0].src;image.alt=photoList[0].alt;
+  byId('grand-status').textContent='Happy birthday, Harshini!';
+  if(reducedMotion.matches||document.hidden)return;
+  const specs=lowPower?[[20,22],[80,28]]:[[20,22],[80,28],[51,16]],sparkCount=lowPower?9:12;
+  specs.forEach(([x,y],burstIndex)=>{
+   const burst=document.createElement('span');burst.className='grand-burst';burst.style.setProperty('--burst-x',x+'%');burst.style.setProperty('--burst-y',y+'%');
+   for(let i=0;i<sparkCount;i++){
+    const spark=document.createElement('i');spark.className='grand-spark';spark.style.setProperty('--spark-a',(i*360/sparkCount+burstIndex*10)+'deg');spark.style.setProperty('--spark-radius',(-(lowPower?33:49)-(i%3)*10)+'px');spark.style.setProperty('--spark-delay',(burstIndex*160+i%3*22)+'ms');burst.append(spark);
+   }
+   grandParticles.append(burst);
+  });
+  const petalCount=lowPower?7:12;
+  for(let i=0;i<petalCount;i++){
+   const petal=document.createElement('i');petal.className='grand-petal';petal.style.setProperty('--petal-x',(5+(i*19)%91)+'%');petal.style.setProperty('--petal-r',(i*67%360)+'deg');petal.style.setProperty('--petal-wait',(i%5*90)+'ms');petal.style.setProperty('--petal-drift',((i%2?1:-1)*(10+i*3))+'px');grandParticles.append(petal);
+  }
+  grandFrame.classList.add('is-celebrating');grandButton.disabled=true;
+  grandTimer=window.setTimeout(()=>{stopGrand();byId('grand-status').textContent='Happy birthday, Harshini! Celebrate again whenever you like.'},2850);
+ }
+ grandButton.addEventListener('click',launchGrand);
+
  function openPremium(name,trigger){
   if(premiumOpen||!panels.some(p=>p.dataset.premiumPanel===name))return;
   if(theaterOpen)closeMemoryTheater();if(chapterMenuOpen)setChapterMenu(false);
@@ -1840,22 +2050,45 @@ function makeParticlePortrait(canvas,image,coverCrop){
   pauseAutomaticClip();allBirthdayVideos.forEach(video=>{if(!video.paused)video.pause()});syncGallery();scrollMotionListeners.forEach(fn=>fn());
   panels.forEach(panel=>panel.hidden=panel.dataset.premiumPanel!==name);
   if(name==='rose')setupRose();
+  if(name==='crystal'){setupCrystal();setCrystal(false)}
+  if(name==='album'){finishAlbumTurn();showAlbum(0)}
+  if(name==='finale'){const image=byId('grand-picture');image.src=photoList[0].src;image.alt=photoList[0].alt}
   if(name==='stars')resetStars();
   if(name==='credits'){stopCredits();showCredit(0,false)}
   if(typeof dialog.showModal==='function'){try{dialog.showModal()}catch{dialog.setAttribute('open','')}}else dialog.setAttribute('open','');
   dialog.scrollTop=0;close.focus({preventScroll:true});
   if(name==='credits'&&!reducedMotion.matches)playCredits();
+  if(name==='finale')launchGrand();
  }
  function finishClose(){
-  if(!premiumOpen)return;premiumOpen=false;stopCredits();document.documentElement.classList.remove('premium-open');
+  if(!premiumOpen)return;finishAlbumTurn();stopGrand();premiumOpen=false;stopCredits();document.documentElement.classList.remove('premium-open');
   syncGallery();scrollMotionListeners.forEach(fn=>fn());syncClipPlayback();if(opener)opener.focus({preventScroll:true});
  }
  function closePremium(){if(dialog.open&&typeof dialog.close==='function')dialog.close();else dialog.removeAttribute('open');finishClose()}
  document.querySelectorAll('[data-premium]').forEach(button=>button.addEventListener('click',()=>openPremium(button.dataset.premium,button)));
  close.addEventListener('click',closePremium);dialog.addEventListener('cancel',event=>{event.preventDefault();closePremium()});dialog.addEventListener('close',finishClose);
  dialog.addEventListener('click',event=>{if(event.target===dialog)closePremium()});
- document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCredits()});
- reducedMotion.addEventListener('change',()=>{if(reducedMotion.matches)stopCredits()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){stopCredits();finishAlbumTurn();stopGrand()}});
+ reducedMotion.addEventListener('change',()=>{if(reducedMotion.matches){stopCredits();finishAlbumTurn();stopGrand()}});
+})();
+
+/* A single, interruptible floral entrance; the actual name is always present. */
+(function initFloralName(){
+ const target=byId('floral-name'),cover=byId('welcome');
+ if(!target||!cover||reducedMotion.matches)return;
+ let entered=false,visible=false,bloomTimer=0;
+ function cancelBloom(){window.clearTimeout(bloomTimer);bloomTimer=0;target.classList.remove('is-flowering')}
+ function startBloom(){
+  if(entered||!visible||scrolling||premiumOpen||studioOpen||document.hidden||reducedMotion.matches)return;
+  entered=true;target.classList.add('is-flowering');bloomTimer=window.setTimeout(cancelBloom,1500);
+ }
+ new IntersectionObserver(entries=>{
+  visible=entries.some(entry=>entry.isIntersecting);
+  if(visible)startBloom();else{entered=false;cancelBloom()}
+ },{threshold:.26}).observe(cover);
+ onScrollMotion(()=>{if(scrolling||premiumOpen||studioOpen)cancelBloom();else startBloom()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelBloom();else startBloom()});
+ reducedMotion.addEventListener('change',()=>{if(reducedMotion.matches)cancelBloom()});
 })();
 
 </script>
