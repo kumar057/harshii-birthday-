@@ -4,178 +4,114 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f5eff9">
-<title>Happy Birthday Harshii</title>
+<meta name="theme-color" content="#faf7f3">
+<meta name="description" content="A little birthday story made with love for Harshii.">
+<title>Happy Birthday Harshii — A Little Story</title>
 <link rel="icon" type="image/png" sizes="128x128" href="assets/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font:400 1.05rem/1.7 Manrope,sans-serif;background:#fff;color:#1f2937;text-align:center;overflow-x:hidden}
-section{padding:4rem 1.2rem;max-width:860px;margin:auto}
-h1,h2{font-family:'Playfair Display',serif;color:#1d4e89;line-height:1.15}
-h1{font-size:clamp(2.6rem,9vw,4.6rem)}h2{font-size:2rem;margin-bottom:1.5rem}
-.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;perspective:900px}
-.card{width:min(300px,76vw);aspect-ratio:3/4;transform-style:preserve-3d;transition:transform .15s;border:1px solid #1d4e89;padding:10px;border-radius:14px;box-shadow:0 30px 60px #1f293733}
-.card img{width:100%;height:100%;object-fit:cover;border-radius:8px;transform:translateZ(35px)}
-button{font:700 1rem Manrope,sans-serif;border:1px solid #1d4e89;background:none;color:#1d4e89;border-radius:8px;padding:.8rem 1.6rem;cursor:pointer}
-button:hover,.main{background:#1d4e89;color:#1f2937}
-button:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
-.stage{height:380px;perspective:1100px;display:flex;justify-content:center;align-items:center}
-.ring{position:relative;width:200px;height:280px;transform-style:preserve-3d;transition:transform 1s}
-.ring img{position:absolute;width:100%;height:100%;object-fit:cover;border-radius:12px;border:3px solid #1d4e89}
-.box{background:#fff;border-radius:14px;padding:2rem 1.2rem;perspective:800px}
-.box.turn{animation:turn .6s}
-@keyframes turn{from{transform:rotateY(90deg)}}
-.opts{display:grid;gap:.7rem;margin-top:1.2rem}
-#reply{min-height:2em;margin:1rem 0;color:#1d4e89}
-.clips{display:flex;gap:10px;justify-content:center}
-.clips video{width:32%;aspect-ratio:3/4;object-fit:cover;border-radius:10px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-body{background:#f5f7fa}
-.hero{position:relative;max-width:none;overflow:hidden}
-.float{animation:float 4s ease-in-out infinite;perspective:900px}
-@keyframes float{50%{transform:translateY(-14px) rotateY(8deg)}}
-h1 small{font:700 clamp(.9rem,4vw,1.3rem) Manrope,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#6b7280}
-h1 b{font-size:clamp(2.6rem,11vw,4.2rem)}
-h1 span{display:inline-block;background:linear-gradient(160deg,#1d4e89,#7c4dbe 55%,#d4667e);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .02em;filter:drop-shadow(0 8px 6px #1d4e8933);animation:letter 2.8s ease-in-out infinite;animation-delay:calc(var(--i)*.18s)}
-@keyframes letter{50%{transform:translateY(-16px) rotate(-3deg)}}
-body{background:radial-gradient(circle at 15% 10%,#e8efff,transparent 40%),radial-gradient(circle at 85% 35%,#fdeaf1,transparent 40%),#fbfbfd}
-.card{border:0;background:#fff;border-radius:22px;box-shadow:0 30px 60px #1d4e8933}
-.card img{border-radius:14px}
-button{border-radius:40px;transition:transform .2s}button:hover{transform:translateY(-3px)}
-.box{box-shadow:0 20px 50px #1d4e8922;border-radius:22px}
-
-/* Responsive finishing touches and accessible playback controls. */
-body{background:radial-gradient(ellipse at 8% 4%,#e4ecff 0,transparent 34%),radial-gradient(ellipse at 93% 15%,#fbe3ee 0,transparent 34%),#fbfaff;color:#233047}
-section{padding:clamp(3.2rem,8vw,5.5rem) clamp(1rem,4vw,2.25rem)}
-.hero{min-height:100svh;padding:2.8rem 1.2rem 3.7rem;isolation:isolate}
-.hero:before{content:"";position:absolute;width:clamp(220px,70vw,550px);aspect-ratio:1;top:50%;left:50%;transform:translate(-50%,-46%);background:radial-gradient(circle,#cfdcff88 0,#f4d9ef44 48%,transparent 72%);z-index:-1}
-.hero p{color:#5b526c;font-weight:700}
-h1 small{letter-spacing:.22em}
-h1 b{display:block;margin-top:.3rem}
-h1 span{animation-duration:3.6s;filter:drop-shadow(0 4px 5px #5a43732a)}
-@keyframes letter{50%{transform:translateY(-8px) rotate(-2deg)}}
-.card{padding:8px;box-shadow:0 24px 70px #563c7a38,0 0 0 1px #fff9}
-button{min-height:44px;line-height:1.25;background:#fff;color:#254b80;border:1px solid #8f9ac1;transition:background .2s,color .2s,transform .2s}
-button:hover,.main,button[aria-pressed="true"]{background:#254b80;color:#fff;border-color:#254b80}
-.main{box-shadow:0 12px 25px #254b8030}
-.stage{height:clamp(280px,55vw,390px);overflow:hidden}
-.gallery-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:.65rem}
-.ring img{border:3px solid white;box-shadow:0 10px 30px #18234933;backface-visibility:hidden}
-.box{max-width:620px;margin:auto;padding:clamp(1.3rem,4vw,2.4rem);border:1px solid #e9e3f1}
-#count{font-size:.85rem;font-weight:700;color:#746780;margin-bottom:.65rem}
-#q{font-size:clamp(1.2rem,4vw,1.4rem);line-height:1.4}
-#reply{color:#254b80}
-.clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(9px,2vw,18px);align-items:start}
-.clip{min-width:0;border-radius:18px;overflow:hidden;background:#191a25;box-shadow:0 14px 36px #24335b26}
-.feature-film{display:block;width:min(100%,360px);aspect-ratio:9/16;object-fit:cover;margin:auto;border-radius:20px;background:#191a25;box-shadow:0 24px 60px #1d4e8933}
-.clips video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;border-radius:0;background:#191a25}
-.wish{margin-bottom:2rem}
-.wish p{max-width:680px;margin:auto;line-height:1.9;color:#4a405c}
-@media(max-width:600px){.hero{gap:1.25rem}.stage{height:320px}.ring{width:160px;height:224px}.clips{grid-template-columns:repeat(3, minmax(0, 1fr))}.clips video{aspect-ratio:9/16}.hero h1 small{font-size:.95rem}}
-@media(max-width:480px){.clips{display:flex;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 .5rem 1.4rem;scroll-padding-inline:.5rem}.clip{flex:0 0 80%;scroll-snap-align:center}.gallery-controls button{padding:.65rem 1rem}}
-@media(prefers-reduced-motion:reduce){button:hover{transform:none}.float,.hero h1 span{animation:none!important}.card{transform:none!important}}
+:root{--ink:#282139;--muted:#726b7e;--cream:#faf7f3;--plum:#33283f;--gold:#c39968;--line:#dcd3df;--shadow:0 28px 70px #33283f1a;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-snap-type:y proximity}body{margin:0;min-width:320px;overflow-x:hidden;background:var(--cream);color:var(--ink);font:400 1rem/1.7 Manrope,sans-serif}img,video{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit}button:focus-visible,a:focus-visible{outline:3px solid #bd8759;outline-offset:4px}::selection{background:#d9c7df;color:var(--ink)}
+.sitebar{position:fixed;z-index:30;top:16px;left:clamp(12px,3vw,40px);right:clamp(12px,3vw,40px);display:grid;grid-template-columns:1fr minmax(130px,250px) 1fr;align-items:center;gap:20px;padding:10px 14px;border:1px solid #fff9;border-radius:20px;background:#fffaf2d9;box-shadow:0 12px 35px #2b233414;backdrop-filter:blur(16px)}.brand{display:inline-flex;align-items:center;gap:10px;width:max-content;font-size:.77rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.brand-mark{display:grid;width:34px;height:34px;place-items:center;border-radius:50%;background:var(--plum);color:#fff7ed;font:700 1.45rem/1 "Cormorant Garamond",serif;letter-spacing:0}.story-progress{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;color:var(--muted);font-size:.62rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase}.progress-track{height:3px;overflow:hidden;border-radius:8px;background:#ded7df}.progress-fill{display:block;width:16.66%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#b88962,#80668f);transition:width .65s var(--ease)}.slide-count{justify-self:end;color:var(--muted);font-size:.68rem;font-weight:800;letter-spacing:.16em}.slide-count strong{color:var(--ink)}
+.slide-nav{position:fixed;z-index:25;top:50%;right:clamp(12px,2.4vw,34px);display:grid;gap:12px;transform:translateY(-50%)}.slide-dot{display:grid;width:16px;height:16px;place-items:center;border:0;background:transparent;cursor:pointer}.slide-dot span{width:6px;height:6px;border-radius:50%;background:#9c91a3;transition:transform .3s var(--ease),background .3s}.slide-dot[aria-current="step"] span{transform:scale(1.8);background:#9d725d}.story-controls{position:fixed;z-index:25;right:clamp(14px,3vw,42px);bottom:24px;display:flex;gap:9px}.story-control{display:grid;width:44px;height:44px;place-items:center;border:1px solid #ffffffb8;border-radius:50%;background:#fffaf2e8;color:var(--ink);box-shadow:0 8px 25px #2821391a;cursor:pointer;transition:transform .25s var(--ease),background .25s,color .25s}.story-control:hover:not(:disabled){transform:translateY(-3px);background:var(--plum);color:white}.story-control:disabled{opacity:.45;cursor:default}
+.story-slide{position:relative;isolation:isolate;display:grid;min-height:100vh;min-height:100svh;align-items:center;overflow:hidden;padding:clamp(112px,14vh,150px) clamp(26px,8vw,126px) 92px;scroll-snap-align:start}.slide-inner{position:relative;z-index:1;width:min(100%,1180px);margin:0 auto}.eyebrow{margin:0 0 16px;color:#9b755c;font-size:.67rem;font-weight:800;letter-spacing:.23em;text-transform:uppercase}h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:.98;letter-spacing:-.025em}h1{max-width:700px;margin:0;font-size:clamp(4rem,9.5vw,8.5rem)}h1 em{display:block;color:#856c92;font-weight:600}h2{margin-bottom:18px;font-size:clamp(3rem,6.7vw,6.4rem)}h3{margin-bottom:12px;font-size:clamp(2rem,4vw,3.35rem)}.lead{max-width:520px;margin:20px 0 0;color:var(--muted);font-size:clamp(.95rem,1.6vw,1.12rem);line-height:1.9}.button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;margin-top:28px;padding:0 22px;border:1px solid transparent;border-radius:99px;background:var(--plum);color:#fffaf6;font-size:.78rem;font-weight:800;letter-spacing:.06em;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s,background .25s}.button:hover{transform:translateY(-3px);background:#51405f;box-shadow:0 15px 26px #33283f25}.button--light{border-color:#d6cad7;background:#fff;color:var(--ink)}.button--light:hover{background:#f5edf2}.button-arrow{font-size:1.15rem;line-height:1}.slide-hint{display:flex;align-items:center;gap:10px;margin:34px 0 0;color:#8a8190;font-size:.64rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.slide-hint:before{width:34px;height:1px;background:var(--gold);content:""}
+.slide--cover{background:radial-gradient(circle at 16% 26%,#e4e7f7 0,transparent 28%),radial-gradient(circle at 83% 72%,#f0dce2 0,transparent 31%),var(--cream)}.cover-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:clamp(42px,8vw,120px)}.cover-copy{padding:10px 0}.cover-copy .lead{max-width:440px}.cover-photo-wrap{position:relative;justify-self:center;width:min(100%,440px);padding:10px;border:1px solid #d9c9d2;border-radius:240px 240px 34px 34px;background:#fff9f5;box-shadow:0 36px 90px #55426326;transform:rotate(2deg);animation:portrait-float 6s ease-in-out infinite}.cover-photo{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:230px 230px 26px 26px}.photo-stamp{position:absolute;right:-28px;bottom:54px;display:grid;width:104px;height:104px;place-items:center;padding:14px;border:1px solid #eee2d6;border-radius:50%;background:#fbf4e8;color:#6d536d;text-align:center;font-size:.59rem;font-weight:800;letter-spacing:.12em;line-height:1.5;text-transform:uppercase;box-shadow:0 12px 30px #33283f14;transform:rotate(8deg)}.cover-spark{position:absolute;top:9%;right:9%;width:clamp(20px,3vw,36px);height:clamp(20px,3vw,36px);color:#c39a6d;animation:twinkle 3s ease-in-out infinite}
+.slide--memories{background:linear-gradient(135deg,#f0edf5,#f8f3f1 72%)}.gallery-grid{display:grid;grid-template-columns:.92fr 1.08fr;align-items:center;gap:clamp(42px,8vw,120px)}.memory-stage{position:relative;width:min(100%,420px);justify-self:center;padding:10px;border:1px solid #ffffff;background:#fff;border-radius:26px;box-shadow:var(--shadow);transform:rotate(-2deg)}.memory-photo{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;transition:opacity .2s ease,transform .55s var(--ease)}.memory-photo.is-changing{opacity:.18;transform:scale(.98)}.memory-index{position:absolute;right:-18px;bottom:30px;display:flex;align-items:baseline;gap:5px;padding:10px 16px;border:1px solid #ffffff;border-radius:99px;background:#fffaf2;color:var(--ink);box-shadow:0 12px 28px #33283f1c;font-size:.69rem;font-weight:800;letter-spacing:.12em}.memory-index span:last-child{color:#978e9e}.memory-copy{max-width:470px}.memory-kicker{margin-bottom:10px;color:#9c755d;font-size:.7rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.memory-copy h3{color:var(--plum)}.memory-copy .lead{margin-top:12px}.gallery-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:28px}.gallery-arrow{display:grid;width:46px;height:46px;place-items:center;border:1px solid #cfc5d3;border-radius:50%;background:#fff;color:var(--ink);font-size:1.2rem;cursor:pointer;transition:transform .2s,background .2s,color .2s}.gallery-arrow:hover{transform:translateY(-2px);background:var(--plum);color:#fff}.gallery-toggle{min-height:44px;padding:0 18px;border:1px solid #cfc5d3;border-radius:99px;background:#fff;color:var(--ink);font-size:.7rem;font-weight:800;letter-spacing:.04em;cursor:pointer}.gallery-toggle:hover{background:#f7eff3}
+.slide--movie{background:radial-gradient(circle at 75% 22%,#584361 0,transparent 30%),linear-gradient(135deg,#272132,#33283f 58%,#40304a);color:#fff9f4}.slide--movie .eyebrow{color:#dfc199}.slide--movie h2{color:#fff9f4}.slide--movie .lead{color:#d6ccd9}.movie-grid{display:grid;grid-template-columns:1fr .8fr;align-items:center;gap:clamp(40px,8vw,120px)}.movie-frame{position:relative;justify-self:center;width:min(100%,330px);padding:9px;border:1px solid #fff4;border-radius:28px;background:#ffffff0e;box-shadow:0 34px 90px #100c1c55;transform:rotate(1.3deg)}.feature-film{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:20px;background:#17131f}.movie-note{display:flex;align-items:center;gap:10px;margin-top:26px;color:#d7c6d9;font-size:.7rem;font-weight:700;letter-spacing:.08em}.movie-note:before{width:24px;height:1px;background:#d6b789;content:""}
+.slide--clips{background:linear-gradient(135deg,#fbf7f0,#f0eaf0)}.clip-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:32px}.clip-heading .lead{max-width:370px;margin:0 0 7px}.clips-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px)}.clip-card{min-width:0;padding:9px;border:1px solid #fff;border-radius:24px;background:#fff;box-shadow:0 18px 44px #33283f12;transition:transform .45s var(--ease),box-shadow .45s}.clip-card:nth-child(2){transform:translateY(18px)}.clip-card:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 24px 55px #33283f20}.clip-card:nth-child(2):hover{transform:translateY(10px) rotate(.4deg)}.clip-card video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:17px;background:#1c1923}.clip-caption{display:flex;align-items:center;gap:10px;padding:12px 6px 5px;color:#665a6b;font-size:.67rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.clip-caption:before{width:18px;height:1px;background:var(--gold);content:""}
+.slide--quiz{background:radial-gradient(circle at 15% 85%,#e1e6f1 0,transparent 32%),linear-gradient(135deg,#f5f3f7,#eceaf1)}.quiz-layout{display:grid;grid-template-columns:.82fr 1.18fr;align-items:center;gap:clamp(40px,8vw,110px)}.quiz-side-note{max-width:400px;color:var(--muted);line-height:1.9}.quiz-card{padding:clamp(24px,4vw,48px);border:1px solid #fff;border-radius:28px;background:#fffdfc;box-shadow:0 28px 72px #34283f16}.question-count{margin-bottom:14px;color:#9b755c;font-size:.67rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.quiz-card h3{margin-bottom:0;font-size:clamp(2rem,3vw,2.8rem);line-height:1.1}.answer-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}.answer-button{min-height:54px;padding:12px 16px;border:1px solid #ded6e1;border-radius:16px;background:#fff;color:var(--ink);text-align:left;font-size:.77rem;font-weight:700;cursor:pointer;transition:border-color .2s,background .2s,color .2s,transform .2s}.answer-button:hover{transform:translateY(-2px);border-color:#bda5c4;background:#f8f3f8}.answer-button[aria-pressed="true"]{border-color:var(--plum);background:var(--plum);color:#fff}.quiz-reply{min-height:28px;margin:18px 0 0;color:#725d7a;font-size:.8rem;font-weight:700}.quiz-next{margin-top:10px}
+.slide--wish{background:radial-gradient(circle at 80% 20%,#f6e7dc 0,transparent 28%),linear-gradient(145deg,#ece7f0,#f7eee9)}.wish-inner{max-width:860px;text-align:center}.wish-ornament{width:76px;height:1px;margin:0 auto 26px;background:linear-gradient(90deg,transparent,#b88b67,transparent)}.wish h2{max-width:780px;margin:0 auto 26px}.wish-letter{max-width:670px;margin:0 auto;color:#63596b;font-size:clamp(1rem,1.5vw,1.15rem);line-height:2}.wish-signature{margin:30px 0 0;color:#97715e;font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-style:italic;font-weight:600}.replay-button{margin-top:32px}
+html.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .75s var(--ease),transform .85s var(--ease)}html.js .story-slide.is-visible .reveal{opacity:1;transform:translateY(0)}html.js .story-slide.is-visible .reveal:nth-child(2){transition-delay:.1s}html.js .story-slide.is-visible .reveal:nth-child(3){transition-delay:.18s}html.js .story-slide.is-visible .reveal:nth-child(4){transition-delay:.26s}@keyframes portrait-float{0%,100%{transform:rotate(2deg) translateY(0)}50%{transform:rotate(1deg) translateY(-10px)}}@keyframes twinkle{0%,100%{opacity:.45;transform:scale(.84) rotate(0)}50%{opacity:1;transform:scale(1.08) rotate(15deg)}}
+@media(max-width:900px){.story-slide{padding-right:7vw;padding-left:7vw}.cover-grid,.gallery-grid,.movie-grid,.quiz-layout{gap:42px}.cover-photo-wrap{width:min(100%,370px)}.movie-frame{width:min(100%,340px)}.clip-heading{display:block}.clip-heading .lead{margin-top:12px}}
+@media(max-width:700px){html{scroll-snap-type:y proximity}.sitebar{grid-template-columns:1fr auto;gap:10px;padding:8px 10px}.story-progress{display:none}.brand{font-size:.68rem}.brand-mark{width:32px;height:32px}.story-slide{min-height:100svh;padding:100px 22px 88px}.cover-grid,.gallery-grid,.movie-grid,.quiz-layout{grid-template-columns:1fr;gap:30px;text-align:center}.cover-copy,.memory-copy,.quiz-side-note{margin:0 auto}.cover-copy .lead{margin-right:auto;margin-left:auto}.cover-photo-wrap{width:min(72vw,310px);margin:0 auto}.photo-stamp{right:-20px;bottom:30px;width:84px;height:84px;font-size:.52rem}.slide-hint{justify-content:center}.gallery-grid{gap:32px}.memory-stage{width:min(76vw,340px)}.memory-copy{text-align:center}.gallery-controls{justify-content:center}.movie-grid{gap:28px}.movie-copy{max-width:520px;margin:auto}.movie-note{justify-content:center}.movie-frame{width:min(66vw,330px)}.clip-heading{text-align:center}.clip-heading .lead{margin-right:auto;margin-left:auto}.clips-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(72vw,290px);gap:14px;overflow-x:auto;padding:4px 2px 24px;scroll-snap-type:x mandatory;scroll-padding-inline:2px}.clip-card{scroll-snap-align:center}.clip-card:nth-child(2){transform:none}.clip-card:nth-child(2):hover{transform:translateY(-6px)}.answer-list{grid-template-columns:1fr}.quiz-layout{gap:28px}.quiz-side-note{max-width:560px}.slide-nav{display:none}.story-controls{right:18px;bottom:16px}.story-control{width:42px;height:42px}.wish-inner{padding:12px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;scroll-snap-type:none}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.story-control:hover,.button:hover,.answer-button:hover{transform:none}}
 </style>
 </head>
 <body>
-<section class="hero">
+<header class="sitebar" aria-label="Birthday story navigation">
+  <a class="brand" href="#welcome" aria-label="Return to the opening slide"><span class="brand-mark" aria-hidden="true">h</span><span>Harshii</span></a>
+  <div class="story-progress" aria-label="Slide progress"><span class="progress-track"><span class="progress-fill" id="progress-fill"></span></span><span>Birthday story</span></div>
+  <p class="slide-count" aria-live="polite"><strong id="current-slide">01</strong> / <span id="total-slides">06</span></p>
+</header>
+<nav class="slide-nav" aria-label="Choose a story slide">
+  <a class="slide-dot" href="#welcome" aria-label="Opening slide" aria-current="step"><span></span></a><a class="slide-dot" href="#memories" aria-label="Photo memories"><span></span></a><a class="slide-dot" href="#film" aria-label="Birthday film"><span></span></a><a class="slide-dot" href="#clips" aria-label="Video moments"><span></span></a><a class="slide-dot" href="#quiz" aria-label="Birthday quiz"><span></span></a><a class="slide-dot" href="#wish" aria-label="Birthday wish"><span></span></a>
+</nav>
+<main id="story">
+  <section class="story-slide slide--cover" id="welcome" aria-labelledby="welcome-title"><div class="slide-inner cover-grid">
+    <div class="cover-copy"><p class="eyebrow reveal">A little story made with love</p><h1 class="reveal" id="welcome-title">Happy Birthday <em>Harshii</em></h1><p class="lead reveal">Today is all yours. Here are a few favorite moments, a little movie, and one wish from your best friend.</p><a class="button reveal" href="#memories">Begin the story <span class="button-arrow" aria-hidden="true">↘</span></a><p class="slide-hint reveal">Take your time and enjoy each slide</p></div>
+    <div class="cover-photo-wrap reveal"><img class="cover-photo" src="assets/hero.jpg" alt="Portrait of Harshii"><span class="photo-stamp" aria-hidden="true">made for<br>your day</span><svg class="cover-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1.5 23.8 16.2 38.5 20 23.8 23.8 20 38.5 16.2 23.8 1.5 20 16.2 16.2Z" fill="currentColor"/></svg></div>
+  </div></section>
 
-  <h1 aria-label="Happy Birthday Harshii"><small>Happy Birthday</small><br><b><span aria-hidden="true" style="--i:0">H</span><span aria-hidden="true" style="--i:1">a</span><span aria-hidden="true" style="--i:2">r</span><span aria-hidden="true" style="--i:3">s</span><span aria-hidden="true" style="--i:4">h</span><span aria-hidden="true" style="--i:5">i</span><span aria-hidden="true" style="--i:6">i</span></b></h1>
-  <div class="float"><div class="card" id="card"><img src="assets/hero.jpg" alt="Portrait of Harshii"></div></div>
-  <p>Made for you by your best friend</p>
-  <button class="main" onclick="document.getElementById('mem').scrollIntoView({behavior:'smooth'})">See your surprise</button>
-</section>
+  <section class="story-slide slide--memories" id="memories" aria-labelledby="memories-title"><div class="slide-inner gallery-grid">
+    <figure class="memory-stage reveal"><img class="memory-photo" id="memory-photo" src="assets/main.jpg" alt="Harshii in a red outfit"><figcaption class="memory-index"><span id="memory-current">01</span><span>/</span><span>07</span></figcaption></figure>
+    <div class="memory-copy reveal"><p class="eyebrow">01 / The little moments</p><h2 id="memories-title">Moments worth keeping</h2><p class="memory-kicker" id="memory-kicker">A little color</p><h3 id="memory-title">Joy in every shade</h3><p class="lead" id="memory-description">A favorite portrait, saved for a day worth celebrating.</p><div class="gallery-controls"><button class="gallery-arrow" id="memory-previous" type="button" aria-label="Previous photo">←</button><button class="gallery-toggle" id="gallery-toggle" type="button" aria-pressed="false">Pause slideshow</button><button class="gallery-arrow" id="memory-next" type="button" aria-label="Next photo">→</button></div></div>
+  </div></section>
 
-<section id="mem">
-  <h2>Moments worth keeping</h2>
-  <div class="stage"><div class="ring" id="ring">
-    <img src="assets/main.jpg" alt="Red outfit"><img src="assets/diya1.jpg" alt="Lighting lamps"><img src="assets/family.jpg" alt="At a birthday party"><img src="assets/diya2.jpg" alt="Arranging a lamp"><img src="assets/hearts.jpg" alt="Selfie with hearts"><img src="assets/photo2.jpg" alt="Selfie"><img src="assets/cake.jpg" alt="Birthday cake">
-  </div></div>
-  <div class="gallery-controls"><button type="button" onclick="spin(1)">Previous</button><button type="button" id="galleryToggle" aria-pressed="false">Pause gallery</button><button type="button" onclick="spin(-1)">Next</button></div>
-</section>
+  <section class="story-slide slide--movie" id="film" aria-labelledby="film-title"><div class="slide-inner movie-grid">
+    <div class="movie-copy reveal"><p class="eyebrow">02 / Made just for you</p><h2 id="film-title">A little movie for you</h2><p class="lead">Four favorite portraits, a song you chose, and a birthday wish tucked into every frame.</p><p class="movie-note">Press play when you are ready</p></div>
+    <div class="movie-frame reveal"><video class="feature-film" controls playsinline preload="metadata" poster="assets/harshii-mini-film-poster.jpg" aria-label="A little birthday movie for Harshii"><source src="assets/harshii-mini-film.mp4" type="video/mp4">Your browser does not support video playback.</video></div>
+  </div></section>
 
-<section>
-  <h2>A few questions for the birthday girl</h2>
-  <div class="box" id="box">
-    <p id="count"></p><h3 id="q"></h3>
-    <div class="opts" id="opts"></div>
-    <p id="reply" aria-live="polite"></p>
-    <button id="go" hidden>Next question</button>
-  </div>
-</section>
+  <section class="story-slide slide--clips" id="clips" aria-labelledby="clips-title"><div class="slide-inner">
+    <div class="clip-heading reveal"><div><p class="eyebrow">03 / Your favorite kind of joy</p><h2 id="clips-title">Little moments in motion</h2></div><p class="lead">A few more smiles to keep close. Swipe across on your phone.</p></div>
+    <div class="clips-grid reveal" aria-label="Birthday video clips"><article class="clip-card"><video src="assets/clip1.mp4" muted loop playsinline controls preload="metadata" aria-label="Birthday video clip one"></video><p class="clip-caption">A little joy</p></article><article class="clip-card"><video src="assets/clip2.mp4" muted loop playsinline controls preload="metadata" aria-label="Birthday video clip two"></video><p class="clip-caption">A day to remember</p></article><article class="clip-card"><video src="assets/clip3.mp4" muted loop playsinline controls preload="metadata" aria-label="Birthday video clip three"></video><p class="clip-caption">Your birthday sparkle</p></article></div>
+  </div></section>
 
-<section>
-  <h2>A little movie for you</h2>
-  <video class="feature-film" controls playsinline preload="metadata" poster="assets/harshii-mini-film-poster.jpg" aria-label="A little birthday movie for Harshii">
-    <source src="assets/harshii-mini-film.mp4" type="video/mp4">
-    Your browser does not support video playback.
-  </video>
-</section>
+  <section class="story-slide slide--quiz" id="quiz" aria-labelledby="quiz-title"><div class="slide-inner quiz-layout">
+    <div class="reveal"><p class="eyebrow">04 / Just for fun</p><h2 id="quiz-title">One little birthday quiz</h2><p class="quiz-side-note">No wrong answers here. Just a few questions for the birthday girl, and a best friend ready to cheer for every answer.</p></div>
+    <div class="quiz-card reveal" id="quiz-card"><p class="question-count" id="question-count" aria-live="polite"></p><h3 id="question"></h3><div class="answer-list" id="answer-list"></div><p class="quiz-reply" id="quiz-reply" aria-live="polite"></p><button class="button quiz-next" id="quiz-next" type="button" hidden>Next question <span class="button-arrow" aria-hidden="true">→</span></button></div>
+  </div></section>
 
-<section>
-  <h2>A few favorite moments with you</h2>
-  <div class="clips" aria-label="Birthday video clips">
-    <div class="clip"><video src="assets/clip1.mp4" muted loop playsinline controls preload="metadata" aria-label="Birthday video clip 1"></video></div>
-    <div class="clip"><video src="assets/clip2.mp4" muted loop playsinline controls preload="metadata" aria-label="Birthday video clip 2"></video></div>
-    <div class="clip"><video src="assets/clip3.mp4" muted loop playsinline controls preload="metadata" aria-label="Birthday video clip 3"></video></div>
-  </div>
-</section>
-
-<section class="wish">
-  <h2>My wish for you</h2>
-  <p>Harshii thank you for every laugh and all the honest advice. I hope this year brings you good health and success and many reasons to smile. Your best friend is always on your side.</p>
-</section>
-
+  <section class="story-slide slide--wish" id="wish" aria-labelledby="wish-title"><div class="slide-inner wish-inner"><div class="wish-ornament reveal" aria-hidden="true"></div><p class="eyebrow reveal">05 / With all my love</p><h2 class="reveal" id="wish-title">May your next chapter shine</h2><p class="wish-letter reveal">Harshii, thank you for every laugh and all the honest advice. I hope this year brings you good health, success, and many reasons to smile. Your best friend is always on your side.</p><p class="wish-signature reveal">Always cheering for you</p><a class="button button--light replay-button reveal" href="#welcome">Read the story again <span class="button-arrow" aria-hidden="true">↗</span></a></div></section>
+</main>
+<div class="story-controls" aria-label="Slide controls"><button class="story-control" id="previous-slide" type="button" aria-label="Previous slide" disabled>↑</button><button class="story-control" id="next-slide" type="button" aria-label="Next slide">↓</button></div>
 <script>
-const ring=document.getElementById('ring'),pics=[...ring.children],step=360/pics.length;
-pics.forEach((p,k)=>p.style.transform=`rotateY(${k*step}deg) translateZ(240px)`);
-let turn=0;
-function spin(d){turn+=d*step;ring.style.transform=`translateZ(-240px) rotateY(${turn}deg)`}
-spin(0);
-const reduced=matchMedia('(prefers-reduced-motion:reduce)');
-const galleryToggle=document.getElementById('galleryToggle');
-let galleryTimer=null;
-function setGalleryRunning(running){
-  clearInterval(galleryTimer);
-  galleryTimer=running?setInterval(()=>{if(!document.hidden)spin(-1)},3500):null;
-  galleryToggle.textContent=running?'Pause gallery':'Play gallery';
-  galleryToggle.setAttribute('aria-pressed',String(!running));
-}
-setGalleryRunning(!reduced.matches);
-galleryToggle.addEventListener('click',()=>setGalleryRunning(galleryTimer===null));
-reduced.addEventListener('change',e=>setGalleryRunning(!e.matches));
-const videos=[...document.querySelectorAll('.clips video')];
-const started=new WeakSet();
-if('IntersectionObserver' in window && !reduced.matches){
-  const observer=new IntersectionObserver(entries=>{
-    for(const entry of entries){
-      const video=entry.target;
-      if(entry.isIntersecting && !started.has(video) && !reduced.matches){
-        started.add(video);video.play().catch(()=>{});
-      }
-      if(!entry.isIntersecting && !video.paused)video.pause();
-    }
-  },{threshold:.55});
-  videos.forEach(v=>observer.observe(v));
-}
-videos.forEach(video=>{
-  video.addEventListener('play',()=>{started.add(video);if(!video.muted)videos.forEach(other=>{if(other!==video)other.muted=true})});
-  video.addEventListener('volumechange',()=>{if(!video.muted && video.volume>0)videos.forEach(other=>{if(other!==video)other.muted=true})});
-});
+document.documentElement.classList.add('js');
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const slides=[...document.querySelectorAll('.story-slide')],slideDots=[...document.querySelectorAll('.slide-dot')];
+const currentSlide=document.getElementById('current-slide'),progressFill=document.getElementById('progress-fill');
+const previousSlideButton=document.getElementById('previous-slide'),nextSlideButton=document.getElementById('next-slide');
+const featureFilm=document.querySelector('.feature-film');
+let activeSlide=0;
+document.getElementById('total-slides').textContent=String(slides.length).padStart(2,'0');
+function setActiveSlide(index){activeSlide=index;currentSlide.textContent=String(index+1).padStart(2,'0');progressFill.style.width=`${((index+1)/slides.length)*100}%`;previousSlideButton.disabled=index===0;nextSlideButton.disabled=index===slides.length-1;slideDots.forEach((dot,i)=>i===index?dot.setAttribute('aria-current','step'):dot.removeAttribute('aria-current'));if(index!==2&&featureFilm&&!featureFilm.paused)featureFilm.pause()}
+function updateActiveSlide(){const target=window.innerHeight*.38;let bestIndex=0,bestDistance=Infinity;slides.forEach((slide,index)=>{const rect=slide.getBoundingClientRect();const distance=target<rect.top?rect.top-target:target>rect.bottom?target-rect.bottom:0;if(distance<bestDistance){bestDistance=distance;bestIndex=index}});if(bestIndex!==activeSlide)setActiveSlide(bestIndex)}
+function goToSlide(index){slides[Math.max(0,Math.min(slides.length-1,index))].scrollIntoView({behavior:reducedMotion.matches?'auto':'smooth',block:'start'})}
+previousSlideButton.addEventListener('click',()=>goToSlide(activeSlide-1));nextSlideButton.addEventListener('click',()=>goToSlide(activeSlide+1));
+let scrollQueued=false;window.addEventListener('scroll',()=>{if(!scrollQueued){scrollQueued=true;requestAnimationFrame(()=>{updateActiveSlide();scrollQueued=false})}},{passive:true});
+const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('is-visible')}),{threshold:.18});slides.forEach(slide=>revealObserver.observe(slide));
+window.addEventListener('keydown',event=>{if(event.altKey||event.ctrlKey||event.metaKey||event.target.closest('button,a,video,input,textarea,select'))return;if(event.key==='ArrowDown'||event.key==='PageDown'){event.preventDefault();goToSlide(activeSlide+1)}if(event.key==='ArrowUp'||event.key==='PageUp'){event.preventDefault();goToSlide(activeSlide-1)}});
 
-const card=document.getElementById('card');
-card.onpointermove=e=>{if(reduced.matches||e.pointerType==='touch')return;const r=card.getBoundingClientRect();card.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*24}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*24}deg)`};
-card.onpointerleave=()=>card.style.transform='';
+const memories=[
+ {src:'assets/main.jpg',alt:'Harshii in a red outfit',kicker:'A little color',title:'Joy in every shade',text:'A favorite portrait, saved for a day worth celebrating.'},
+ {src:'assets/diya1.jpg',alt:'Harshii lighting a diya',kicker:'A warm little glow',title:'Light in the little things',text:'The kind of moment that makes everything feel a little brighter.'},
+ {src:'assets/family.jpg',alt:'Harshii with family at a birthday celebration',kicker:'The people who feel like home',title:'A room full of smiles',text:'Some days are extra special because everyone is together.'},
+ {src:'assets/diya2.jpg',alt:'Harshii arranging a diya',kicker:'A little tradition',title:'Making the moment',text:'Small gestures, warm lights, and a memory to keep.'},
+ {src:'assets/hearts.jpg',alt:'Harshii smiling in a selfie with hearts',kicker:'That unmistakable smile',title:'Your sunshine smile',text:'A picture that makes the whole day feel happier.'},
+ {src:'assets/photo2.jpg',alt:'A favorite portrait of Harshii',kicker:'Just you being you',title:'One for the memories',text:'A lovely little pause in a busy, beautiful life.'},
+ {src:'assets/cake.jpg',alt:'A birthday cake with candles',kicker:'The sweetest part',title:'Save room for cake',text:'One more wish, one more candle, and a year full of possibilities.'}
+];
+const memoryPhoto=document.getElementById('memory-photo'),memoryCurrent=document.getElementById('memory-current'),memoryKicker=document.getElementById('memory-kicker'),memoryTitle=document.getElementById('memory-title'),memoryDescription=document.getElementById('memory-description'),galleryToggle=document.getElementById('gallery-toggle');
+let memoryIndex=0,memorySwapTimer=0,galleryTimer=0,galleryVisible=false,galleryPaused=reducedMotion.matches;
+function renderMemory(index){memoryIndex=(index+memories.length)%memories.length;const memory=memories[memoryIndex];memoryPhoto.classList.add('is-changing');window.clearTimeout(memorySwapTimer);memorySwapTimer=window.setTimeout(()=>{memoryPhoto.src=memory.src;memoryPhoto.alt=memory.alt;memoryKicker.textContent=memory.kicker;memoryTitle.textContent=memory.title;memoryDescription.textContent=memory.text;memoryCurrent.textContent=String(memoryIndex+1).padStart(2,'0');requestAnimationFrame(()=>memoryPhoto.classList.remove('is-changing'))},140)}
+function syncGallery(){window.clearInterval(galleryTimer);galleryToggle.textContent=galleryPaused?'Play slideshow':'Pause slideshow';galleryToggle.setAttribute('aria-pressed',String(galleryPaused));if(galleryVisible&&!galleryPaused&&!reducedMotion.matches)galleryTimer=window.setInterval(()=>renderMemory(memoryIndex+1),4800)}
+document.getElementById('memory-previous').addEventListener('click',()=>renderMemory(memoryIndex-1));document.getElementById('memory-next').addEventListener('click',()=>renderMemory(memoryIndex+1));galleryToggle.addEventListener('click',()=>{galleryPaused=!galleryPaused;syncGallery()});
+new IntersectionObserver(entries=>{galleryVisible=entries.some(entry=>entry.isIntersecting);syncGallery()},{threshold:.35}).observe(document.getElementById('memories'));
+reducedMotion.addEventListener('change',event=>{if(event.matches){galleryPaused=true;syncGallery()}});
+const clipVideos=[...document.querySelectorAll('.clip-card video')],startedClips=new WeakSet();
+if('IntersectionObserver'in window&&!reducedMotion.matches){const clipObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{const video=entry.target;if(entry.isIntersecting&&!startedClips.has(video)&&!reducedMotion.matches){startedClips.add(video);video.play().catch(()=>{})}else if(!entry.isIntersecting&&!video.paused)video.pause()}),{threshold:.55});clipVideos.forEach(video=>clipObserver.observe(video))}
+clipVideos.forEach(video=>video.addEventListener('play',()=>{startedClips.add(video);if(!video.muted)clipVideos.forEach(other=>{if(other!==video)other.muted=true})}));
+
 const quiz=[
- ["What should this year bring you first?",["Big success","More travel","Peace of mind"],"Noted. Cheering for that all year."],
- ["Which memory would you live again?",["A festival at home","A birthday party","A silly late-night chat"],"Good pick. Let's make more like it."],
- ["What is one thing you're proud of this year?",["I kept going","I learned something new","I took care of my people"],"You should be proud. I am too."],
- ["When you feel low what should your best friend do?",["Just listen","Make me laugh","Bring food"],"Done. That's a promise."],
- ["Last one - who owes the birthday treat?",["Me as the birthday girl","My best friend","Let's split it"],"Great answer. We will discuss it over cake."]];
-let n=0;const $=id=>document.getElementById(id);
-function show(){const[q,o,a]=quiz[n];$('count').textContent=`Question ${n+1} of ${quiz.length}`;$('q').textContent=q;$('reply').textContent='';$('go').hidden=true;$('opts').replaceChildren(...o.map(t=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed','false');b.onclick=()=>{[...$('opts').children].forEach(option=>option.setAttribute('aria-pressed',String(option===b)));$('reply').textContent=a;$('go').hidden=false;$('go').textContent=n<quiz.length-1?'Next question':'Start again'};return b}))}
-$('go').onclick=()=>{n=(n+1)%quiz.length;show();const b=$('box');b.classList.remove('turn');void b.offsetWidth;b.classList.add('turn')};
-show();
+ ['What should this year bring you first?',['Big success','More travel','Peace of mind'],'Noted. Cheering for that all year.'],
+ ['Which memory would you live again?',['A festival at home','A birthday party','A silly late-night chat'],'Good pick. Let’s make more like it.'],
+ ['What is one thing you’re proud of this year?',['I kept going','I learned something new','I took care of my people'],'You should be proud. I am too.'],
+ ['When you feel low what should your best friend do?',['Just listen','Make me laugh','Bring food'],'Done. That’s a promise.'],
+ ['Last one — who owes the birthday treat?',['Me as the birthday girl','My best friend','Let’s split it'],'Great answer. We will discuss it over cake.']
+];
+let questionIndex=0;const byId=id=>document.getElementById(id);
+function showQuestion(){const[prompt,choices,response]=quiz[questionIndex];byId('question-count').textContent=`Question ${questionIndex+1} of ${quiz.length}`;byId('question').textContent=prompt;byId('quiz-reply').textContent='';byId('quiz-next').hidden=true;byId('answer-list').replaceChildren(...choices.map(choice=>{const button=document.createElement('button');button.className='answer-button';button.type='button';button.textContent=choice;button.setAttribute('aria-pressed','false');button.addEventListener('click',()=>{[...byId('answer-list').children].forEach(item=>item.setAttribute('aria-pressed',String(item===button)));byId('quiz-reply').textContent=response;byId('quiz-next').hidden=false;byId('quiz-next').innerHTML=questionIndex<quiz.length-1?'Next question <span class="button-arrow" aria-hidden="true">→</span>':'Start again <span class="button-arrow" aria-hidden="true">↻</span>'});return button}))}
+byId('quiz-next').addEventListener('click',()=>{questionIndex=(questionIndex+1)%quiz.length;showQuestion();const card=byId('quiz-card');card.animate([{transform:'rotateY(0)'},{transform:'rotateY(8deg)'},{transform:'rotateY(0)'}],{duration:420,easing:'ease-out'})});showQuestion();
 </script>
 </body>
 </html>
