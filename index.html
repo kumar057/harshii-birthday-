@@ -68,6 +68,7 @@ button:hover,.main,button[aria-pressed="true"]{background:#254b80;color:#fff;bor
 #reply{color:#254b80}
 .clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(9px,2vw,18px);align-items:start}
 .clip{min-width:0;border-radius:18px;overflow:hidden;background:#191a25;box-shadow:0 14px 36px #24335b26}
+.feature-film{display:block;width:min(100%,360px);aspect-ratio:9/16;object-fit:cover;margin:auto;border-radius:20px;background:#191a25;box-shadow:0 24px 60px #1d4e8933}
 .clips video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;border-radius:0;background:#191a25}
 .wish{margin-bottom:2rem}
 .wish p{max-width:680px;margin:auto;line-height:1.9;color:#4a405c}
@@ -101,6 +102,14 @@ button:hover,.main,button[aria-pressed="true"]{background:#254b80;color:#fff;bor
     <p id="reply" aria-live="polite"></p>
     <button id="go" hidden>Next question</button>
   </div>
+</section>
+
+<section>
+  <h2>A little movie for you</h2>
+  <video class="feature-film" controls playsinline preload="metadata" poster="assets/harshii-mini-film-poster.jpg" aria-label="A little birthday movie for Harshii">
+    <source src="assets/harshii-mini-film.mp4" type="video/mp4">
+    Your browser does not support video playback.
+  </video>
 </section>
 
 <section>
