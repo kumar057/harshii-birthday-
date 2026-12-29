@@ -25,6 +25,73 @@ html.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .75s var
 @media(max-width:900px){.story-slide{padding-right:7vw;padding-left:7vw}.cover-grid,.gallery-grid,.movie-grid,.quiz-layout{gap:42px}.cover-photo-wrap{width:min(100%,370px)}.movie-frame{width:min(100%,340px)}.clip-heading{display:block}.clip-heading .lead{margin-top:12px}}
 @media(max-width:700px){html{scroll-snap-type:y proximity}.sitebar{grid-template-columns:1fr auto;gap:10px;padding:8px 10px}.story-progress{display:none}.brand{font-size:.68rem}.brand-mark{width:32px;height:32px}.story-slide{min-height:100svh;padding:100px 22px 88px}.cover-grid,.gallery-grid,.movie-grid,.quiz-layout{grid-template-columns:1fr;gap:30px;text-align:center}.cover-copy,.memory-copy,.quiz-side-note{margin:0 auto}.cover-copy .lead{margin-right:auto;margin-left:auto}.cover-photo-wrap{width:min(72vw,310px);margin:0 auto}.photo-stamp{right:-20px;bottom:30px;width:84px;height:84px;font-size:.52rem}.slide-hint{justify-content:center}.gallery-grid{gap:32px}.memory-stage{width:min(76vw,340px)}.memory-copy{text-align:center}.gallery-controls{justify-content:center}.movie-grid{gap:28px}.movie-copy{max-width:520px;margin:auto}.movie-note{justify-content:center}.movie-frame{width:min(66vw,330px)}.clip-heading{text-align:center}.clip-heading .lead{margin-right:auto;margin-left:auto}.clips-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(72vw,290px);gap:14px;overflow-x:auto;padding:4px 2px 24px;scroll-snap-type:x mandatory;scroll-padding-inline:2px}.clip-card{scroll-snap-align:center}.clip-card:nth-child(2){transform:none}.clip-card:nth-child(2):hover{transform:translateY(-6px)}.answer-list{grid-template-columns:1fr}.quiz-layout{gap:28px}.quiz-side-note{max-width:560px}.slide-nav{display:none}.story-controls{right:18px;bottom:16px}.story-control{width:42px;height:42px}.wish-inner{padding:12px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;scroll-snap-type:none}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.story-control:hover,.button:hover,.answer-button:hover{transform:none}}
+
+/* A cinematic keepsake: lavender, ivory, and champagne gold throughout. */
+:root{--ink:#282139;--muted:#6d6477;--cream:#faf7f3;--plum:#372a47;--gold:#c39a6d;--line:#dcd3df;--shadow:0 30px 72px #35234120}
+.sitebar{background:#fffaf5ed}
+.sitebar .slide-count{margin:0}
+.button{box-shadow:0 10px 28px #3523411a}
+[hidden]{display:none!important}
+.slide--cover{background:radial-gradient(ellipse at 18% 26%,#dfdfef 0,transparent 42%),radial-gradient(ellipse at 88% 76%,#edd5e3 0,transparent 42%),#faf7f3}
+.cover-photo-wrap{transform-style:preserve-3d;box-shadow:0 35px 85px #4b365b36,0 0 0 1px #fff9;animation:portrait-depth-float 6.5s ease-in-out infinite}
+.cover-photo{transform:translateZ(22px)}
+.photo-stamp{transform:translateZ(60px) rotate(8deg)}
+@keyframes portrait-depth-float{0%,100%{transform:perspective(1050px) translateY(0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotateZ(2deg)}50%{transform:perspective(1050px) translateY(-12px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotateZ(1deg)}}
+.slide--memories{background:radial-gradient(ellipse at 12% 14%,#e7dbee 0,transparent 45%),radial-gradient(ellipse at 85% 90%,#f3e3d5 0,transparent 45%),#f8f4f3}
+.gallery-grid{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:clamp(30px,5vw,75px)}
+.memory-copy{min-width:0;max-width:510px}
+.memory-copy h2{font-size:clamp(3.15rem,5.65vw,5.8rem);margin-bottom:26px}
+.memory-copy h2 em{display:block;color:#8d6a96;font-weight:600}
+.memory-caption{min-height:172px}
+.memory-caption .memory-kicker{margin-bottom:10px}
+.memory-caption h3{font-size:clamp(1.9rem,3vw,2.85rem);line-height:1.05}
+.memory-caption .lead{margin-top:10px}
+.journey-stage{position:relative;isolation:isolate;min-width:0;width:100%;height:clamp(400px,61svh,550px);margin:0;overflow:hidden;border-radius:34px;background:radial-gradient(ellipse at 50% 40%,#6b527a 0%,#3c2d4d 47%,#211a2e 87%);box-shadow:0 24px 70px #32283f3b,inset 0 0 0 1px #ffffff29;--card-width:clamp(148px,48%,260px);--radius:180px}
+.journey-stage:before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 18% 22%,#fff5d780 0 1px,transparent 2.5px),radial-gradient(circle at 78% 18%,#fff2d5a0 0 1.5px,transparent 3px),radial-gradient(circle at 89% 65%,#ffebc96b 0 1px,transparent 2.5px),radial-gradient(circle at 15% 84%,#fff7d9a0 0 1px,transparent 2.5px);pointer-events:none}
+.journey-viewport{position:absolute;inset:0;perspective:930px;perspective-origin:50% 43%;touch-action:pan-y;cursor:grab}
+.journey-viewport:active{cursor:grabbing}
+.journey-rotor{position:absolute;left:50%;top:44%;width:var(--card-width);aspect-ratio:3/4;transform-style:preserve-3d;transform:translate(-50%,-50%) translateZ(calc(-1 * var(--radius))) rotateY(var(--turn,0deg));transition:transform 1.05s cubic-bezier(.22,.66,.22,1);will-change:transform}
+.journey-card{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;padding:6px;border:1px solid #f8e2c999;border-radius:18px;background:#f4e9e4;box-shadow:0 16px 38px #100b1d82;backface-visibility:hidden;transform:rotateY(var(--angle,0deg)) translateZ(var(--radius));cursor:pointer;transition:box-shadow .35s,border-color .35s,opacity .35s;opacity:.8;overflow:hidden}
+.journey-card img{width:100%;height:100%;object-fit:contain;background:#2b2235;border-radius:12px;pointer-events:none}
+.journey-card[aria-current="true"],.journey-card--fallback{opacity:1;border-color:#ffe5b9;box-shadow:0 24px 58px #140d2290,0 0 24px #d9b2ba36}
+.journey-card:focus-visible{outline:3px solid #ffdb99;outline-offset:4px}
+.journey-orbit{position:absolute;width:83%;height:30%;left:8.5%;bottom:12%;border:1px solid #e3c18e50;border-radius:50%;transform:rotateX(67deg);box-shadow:0 0 26px #f9c88e35,inset 0 0 26px #f9c88e20;pointer-events:none}
+.journey-orbit:before,.journey-orbit:after{content:"";position:absolute;inset:12%;border:1px dashed #e3c18e40;border-radius:50%}
+.journey-orbit:after{inset:-15%;border-style:solid;opacity:.5}
+.journey-counter{position:absolute;bottom:19px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:7px 14px;border:1px solid #fff3;border-radius:100px;color:#f7e3cb;background:#211a2e80;font-size:.74rem;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.06em;pointer-events:none}
+.journey-counter span:last-child{color:#c1acc6}
+.journey-divider{width:22px;height:1px;background:#d9b88a88}
+.journey-dots{display:flex;align-items:center;gap:3px;margin-top:18px}
+.journey-dot{display:grid;place-items:center;width:27px;height:38px;border:0;padding:0;border-radius:99px;background:transparent;cursor:pointer}
+.journey-dot:after{content:"";width:7px;height:7px;border-radius:9px;background:#c2b1c9;transition:width .3s,background .3s}
+.journey-dot[aria-current="true"]:after{width:21px;background:#865e93}
+.journey-dot:hover:after{background:#865e93}
+.journey-hint{font-size:.72rem;color:#74677b;margin-top:4px;margin-bottom:0}
+.gallery-toggle[aria-pressed="true"]{color:#fff;background:var(--plum);border-color:var(--plum)}
+.gallery-toggle[aria-pressed="true"]:hover{background:#51405f}.gallery-toggle:disabled{opacity:.65;cursor:default}
+.slide--movie{background:radial-gradient(ellipse at 78% 26%,#72577e 0,transparent 37%),linear-gradient(135deg,#241b33,#392a4a 60%,#4a3657)}
+.movie-frame{transform-style:preserve-3d;box-shadow:0 35px 90px #120c1c75}
+.feature-film{object-fit:contain}
+.slide--clips{background:radial-gradient(ellipse at 10% 20%,#eddfed 0,transparent 45%),linear-gradient(140deg,#fbf7f0,#efe5eb)}
+.clip-card{--clip-offset:0px;transform-style:preserve-3d;transform:perspective(1000px) translateY(var(--clip-offset)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:0 22px 48px #33283f20}
+.clip-card:nth-child(2){--clip-offset:18px;transform:perspective(1000px) translateY(var(--clip-offset)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.clip-card:hover,.clip-card:nth-child(2):hover{transform:perspective(1000px) translateY(calc(var(--clip-offset) - 6px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.clip-card video{object-fit:contain}
+.slide--quiz{background:radial-gradient(ellipse at 10% 85%,#e1d9ec 0,transparent 42%),linear-gradient(135deg,#f8f4f4,#ece6f0)}
+.quiz-card{transform-style:preserve-3d}
+.quiz-layout{perspective:1100px}
+.slide--wish{background:radial-gradient(ellipse at 82% 18%,#f4dfc9 0,transparent 32%),radial-gradient(ellipse at 10% 80%,#dfd4e9 0,transparent 45%),#f8f1ef}
+.wish-paper{position:relative;max-width:850px;margin:0 auto;padding:clamp(32px,6vw,72px) clamp(22px,6vw,75px);border-radius:24px;border:1px solid #fff;background:linear-gradient(145deg,#fffdf9,#fff7f5);box-shadow:0 35px 85px #51375927;transform-style:preserve-3d}
+.wish-paper:before{content:"";position:absolute;inset:12px;border:1px solid #d9be9e75;border-radius:17px;pointer-events:none}
+.wish-ornament{transform:translateZ(18px)}
+html.js .reveal{opacity:0;transform:perspective(1200px) translateY(35px) rotateX(6deg);transition:opacity .7s var(--ease),transform .85s var(--ease)}
+html.js .story-slide.is-visible .reveal{opacity:1;transform:perspective(1200px) translateY(0) rotateX(0deg)}
+html.js .story-slide.is-visible .cover-photo-wrap.reveal{transform:perspective(1050px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+html.js .story-slide.is-visible .movie-frame.reveal,html.js .story-slide.is-visible .quiz-card.reveal,html.js .story-slide.is-visible .wish-paper.reveal{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:opacity .7s var(--ease),transform .4s var(--ease)}
+@media(max-width:900px){.journey-stage{height:clamp(355px,47vw,470px);--card-width:clamp(142px,51%,230px)}.memory-copy h2{font-size:clamp(3rem,5.4vw,5rem)}}
+@media(max-width:700px){.gallery-grid{grid-template-columns:1fr;gap:0}.memory-copy{display:contents;text-align:center}.memory-copy>.eyebrow{grid-row:1;margin-bottom:8px}.memory-copy>h2{grid-row:2}.journey-stage{grid-row:3;margin-bottom:25px}.memory-caption{grid-row:4}.gallery-controls{grid-row:5}.journey-dots{grid-row:6}.journey-hint{grid-row:7}.journey-stage{height:clamp(320px,90vw,470px);max-width:520px;justify-self:center;--card-width:clamp(142px,50%,235px);border-radius:24px}.memory-copy h2{font-size:clamp(3rem,10vw,4.8rem);margin-bottom:21px}.memory-caption{min-height:135px}.journey-dots{justify-content:center;margin-top:10px}.gallery-controls{margin-top:18px}.journey-counter{bottom:14px}.clip-card:nth-child(2){--clip-offset:0px}.wish-paper{padding:34px 20px 40px}}
+@media(prefers-reduced-motion:reduce){.journey-rotor{transition:none!important}.cover-photo-wrap{animation:none!important}.cover-photo,.photo-stamp,.wish-ornament{transform:none!important}html.js .reveal,html.js .story-slide.is-visible .reveal{opacity:1;transform:none!important}.clip-card,.clip-card:nth-child(2){transform:none!important}}
+
 </style>
 </head>
 <body>
@@ -39,30 +106,53 @@ html.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .75s var
 <main id="story">
   <section class="story-slide slide--cover" id="welcome" aria-labelledby="welcome-title"><div class="slide-inner cover-grid">
     <div class="cover-copy"><p class="eyebrow reveal">A little story made with love</p><h1 class="reveal" id="welcome-title">Happy Birthday <em>Harshii</em></h1><p class="lead reveal">Today is all yours. Here are a few favorite moments, a little movie, and one wish from your best friend.</p><a class="button reveal" href="#memories">Begin the story <span class="button-arrow" aria-hidden="true">↘</span></a><p class="slide-hint reveal">Take your time and enjoy each slide</p></div>
-    <div class="cover-photo-wrap reveal"><img class="cover-photo" src="assets/hero.jpg" alt="Portrait of Harshii"><span class="photo-stamp" aria-hidden="true">made for<br>your day</span><svg class="cover-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1.5 23.8 16.2 38.5 20 23.8 23.8 20 38.5 16.2 23.8 1.5 20 16.2 16.2Z" fill="currentColor"/></svg></div>
+    <div class="cover-photo-wrap reveal" data-tilt><img class="cover-photo" src="assets/hero.jpg" alt="Portrait of Harshii"><span class="photo-stamp" aria-hidden="true">made for<br>your day</span><svg class="cover-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1.5 23.8 16.2 38.5 20 23.8 23.8 20 38.5 16.2 23.8 1.5 20 16.2 16.2Z" fill="currentColor"/></svg></div>
   </div></section>
 
   <section class="story-slide slide--memories" id="memories" aria-labelledby="memories-title"><div class="slide-inner gallery-grid">
-    <figure class="memory-stage reveal"><img class="memory-photo" id="memory-photo" src="assets/main.jpg" alt="Harshii in a red outfit"><figcaption class="memory-index"><span id="memory-current">01</span><span>/</span><span>07</span></figcaption></figure>
-    <div class="memory-copy reveal"><p class="eyebrow">01 / The little moments</p><h2 id="memories-title">Moments worth keeping</h2><p class="memory-kicker" id="memory-kicker">A little color</p><h3 id="memory-title">Joy in every shade</h3><p class="lead" id="memory-description">A favorite portrait, saved for a day worth celebrating.</p><div class="gallery-controls"><button class="gallery-arrow" id="memory-previous" type="button" aria-label="Previous photo">←</button><button class="gallery-toggle" id="gallery-toggle" type="button" aria-pressed="false">Pause slideshow</button><button class="gallery-arrow" id="memory-next" type="button" aria-label="Next photo">→</button></div></div>
+    <figure class="journey-stage reveal" id="journey-stage" aria-roledescription="carousel" aria-label="Rotating photo memories">
+      <div class="journey-orbit" aria-hidden="true"></div>
+      <div class="journey-viewport">
+        <div class="journey-rotor" id="journey-rotor">
+          <div class="journey-card journey-card--fallback"><img src="assets/main.jpg" alt="Harshii in a red outfit"></div>
+        </div>
+      </div>
+      <figcaption class="journey-counter"><span id="memory-current">01</span><span class="journey-divider"></span><span>07</span></figcaption>
+    </figure>
+    <div class="memory-copy reveal">
+      <p class="eyebrow">01 / The little moments</p>
+      <h2 id="memories-title">A journey through <em>our moments.</em></h2>
+      <div class="memory-caption" id="memory-caption" aria-live="off" aria-atomic="true">
+        <p class="memory-kicker" id="memory-kicker">A little color</p>
+        <h3 id="memory-title">Joy in every shade</h3>
+        <p class="lead" id="memory-description">A favorite portrait, saved for a day worth celebrating.</p>
+      </div>
+      <div class="gallery-controls">
+        <button class="gallery-arrow" id="memory-previous" type="button" aria-label="Previous memory">←</button>
+        <button class="gallery-toggle" id="gallery-toggle" type="button" aria-pressed="false">Pause rotation</button>
+        <button class="gallery-arrow" id="memory-next" type="button" aria-label="Next memory">→</button>
+      </div>
+      <div class="journey-dots" id="journey-dots" aria-label="Choose a memory"></div>
+      <p class="journey-hint">Swipe or select a photo to explore the journey.</p>
+    </div>
   </div></section>
 
   <section class="story-slide slide--movie" id="film" aria-labelledby="film-title"><div class="slide-inner movie-grid">
     <div class="movie-copy reveal"><p class="eyebrow">02 / Made just for you</p><h2 id="film-title">A little movie for you</h2><p class="lead">Four favorite portraits, a song you chose, and a birthday wish tucked into every frame.</p><p class="movie-note">Press play when you are ready</p></div>
-    <div class="movie-frame reveal"><video class="feature-film" controls playsinline preload="metadata" poster="assets/harshii-mini-film-poster.jpg" aria-label="A little birthday movie for Harshii"><source src="assets/harshii-mini-film.mp4" type="video/mp4">Your browser does not support video playback.</video></div>
+    <div class="movie-frame reveal" data-tilt><video class="feature-film" controls playsinline preload="metadata" poster="assets/harshii-mini-film-poster.jpg" aria-label="A little birthday movie for Harshii"><source src="assets/harshii-mini-film.mp4" type="video/mp4">Your browser does not support video playback.</video></div>
   </div></section>
 
   <section class="story-slide slide--clips" id="clips" aria-labelledby="clips-title"><div class="slide-inner">
     <div class="clip-heading reveal"><div><p class="eyebrow">03 / Your favorite kind of joy</p><h2 id="clips-title">Little moments in motion</h2></div><p class="lead">A few more smiles to keep close. Swipe across on your phone.</p></div>
-    <div class="clips-grid reveal" aria-label="Birthday video clips"><article class="clip-card"><video src="assets/clip1.mp4" muted loop playsinline controls preload="metadata" aria-label="Birthday video clip one"></video><p class="clip-caption">A little joy</p></article><article class="clip-card"><video src="assets/clip2.mp4" muted loop playsinline controls preload="metadata" aria-label="Birthday video clip two"></video><p class="clip-caption">A day to remember</p></article><article class="clip-card"><video src="assets/clip3.mp4" muted loop playsinline controls preload="metadata" aria-label="Birthday video clip three"></video><p class="clip-caption">Your birthday sparkle</p></article></div>
+    <div class="clips-grid reveal" aria-label="Birthday video clips"><article class="clip-card" data-tilt><video src="assets/clip1.mp4" muted loop playsinline controls preload="metadata" aria-label="Birthday video clip one"></video><p class="clip-caption">A little joy</p></article><article class="clip-card" data-tilt><video src="assets/clip2.mp4" muted loop playsinline controls preload="metadata" aria-label="Birthday video clip two"></video><p class="clip-caption">A day to remember</p></article><article class="clip-card" data-tilt><video src="assets/clip3.mp4" muted loop playsinline controls preload="metadata" aria-label="Birthday video clip three"></video><p class="clip-caption">Your birthday sparkle</p></article></div>
   </div></section>
 
   <section class="story-slide slide--quiz" id="quiz" aria-labelledby="quiz-title"><div class="slide-inner quiz-layout">
     <div class="reveal"><p class="eyebrow">04 / Just for fun</p><h2 id="quiz-title">One little birthday quiz</h2><p class="quiz-side-note">No wrong answers here. Just a few questions for the birthday girl, and a best friend ready to cheer for every answer.</p></div>
-    <div class="quiz-card reveal" id="quiz-card"><p class="question-count" id="question-count" aria-live="polite"></p><h3 id="question"></h3><div class="answer-list" id="answer-list"></div><p class="quiz-reply" id="quiz-reply" aria-live="polite"></p><button class="button quiz-next" id="quiz-next" type="button" hidden>Next question <span class="button-arrow" aria-hidden="true">→</span></button></div>
+    <div class="quiz-card reveal" id="quiz-card" data-tilt><p class="question-count" id="question-count" aria-live="polite"></p><h3 id="question"></h3><div class="answer-list" id="answer-list"></div><p class="quiz-reply" id="quiz-reply" aria-live="polite"></p><button class="button quiz-next" id="quiz-next" type="button" hidden>Next question <span class="button-arrow" aria-hidden="true">→</span></button></div>
   </div></section>
 
-  <section class="story-slide slide--wish" id="wish" aria-labelledby="wish-title"><div class="slide-inner wish-inner"><div class="wish-ornament reveal" aria-hidden="true"></div><p class="eyebrow reveal">05 / With all my love</p><h2 class="reveal" id="wish-title">May your next chapter shine</h2><p class="wish-letter reveal">Harshii, thank you for every laugh and all the honest advice. I hope this year brings you good health, success, and many reasons to smile. Your best friend is always on your side.</p><p class="wish-signature reveal">Always cheering for you</p><a class="button button--light replay-button reveal" href="#welcome">Read the story again <span class="button-arrow" aria-hidden="true">↗</span></a></div></section>
+  <section class="story-slide slide--wish" id="wish" aria-labelledby="wish-title"><div class="slide-inner wish-inner"><div class="wish-paper reveal" data-tilt><div class="wish-ornament reveal" aria-hidden="true"></div><p class="eyebrow reveal">05 / With all my love</p><h2 class="reveal" id="wish-title">May your next chapter shine</h2><p class="wish-letter reveal">Harshii, thank you for every laugh and all the honest advice. I hope this year brings you good health, success, and many reasons to smile. Your best friend is always on your side.</p><p class="wish-signature reveal">Always cheering for you</p><a class="button button--light replay-button reveal" href="#welcome">Read the story again <span class="button-arrow" aria-hidden="true">↗</span></a></div></div></section>
 </main>
 <div class="story-controls" aria-label="Slide controls"><button class="story-control" id="previous-slide" type="button" aria-label="Previous slide" disabled>↑</button><button class="story-control" id="next-slide" type="button" aria-label="Next slide">↓</button></div>
 <script>
@@ -91,16 +181,70 @@ const memories=[
  {src:'assets/photo2.jpg',alt:'A favorite portrait of Harshii',kicker:'Just you being you',title:'One for the memories',text:'A lovely little pause in a busy, beautiful life.'},
  {src:'assets/cake.jpg',alt:'A birthday cake with candles',kicker:'The sweetest part',title:'Save room for cake',text:'One more wish, one more candle, and a year full of possibilities.'}
 ];
-const memoryPhoto=document.getElementById('memory-photo'),memoryCurrent=document.getElementById('memory-current'),memoryKicker=document.getElementById('memory-kicker'),memoryTitle=document.getElementById('memory-title'),memoryDescription=document.getElementById('memory-description'),galleryToggle=document.getElementById('gallery-toggle');
-let memoryIndex=0,memorySwapTimer=0,galleryTimer=0,galleryVisible=false,galleryPaused=reducedMotion.matches;
-function renderMemory(index){memoryIndex=(index+memories.length)%memories.length;const memory=memories[memoryIndex];memoryPhoto.classList.add('is-changing');window.clearTimeout(memorySwapTimer);memorySwapTimer=window.setTimeout(()=>{memoryPhoto.src=memory.src;memoryPhoto.alt=memory.alt;memoryKicker.textContent=memory.kicker;memoryTitle.textContent=memory.title;memoryDescription.textContent=memory.text;memoryCurrent.textContent=String(memoryIndex+1).padStart(2,'0');requestAnimationFrame(()=>memoryPhoto.classList.remove('is-changing'))},140)}
-function syncGallery(){window.clearInterval(galleryTimer);galleryToggle.textContent=galleryPaused?'Play slideshow':'Pause slideshow';galleryToggle.setAttribute('aria-pressed',String(galleryPaused));if(galleryVisible&&!galleryPaused&&!reducedMotion.matches)galleryTimer=window.setInterval(()=>renderMemory(memoryIndex+1),4800)}
-document.getElementById('memory-previous').addEventListener('click',()=>renderMemory(memoryIndex-1));document.getElementById('memory-next').addEventListener('click',()=>renderMemory(memoryIndex+1));galleryToggle.addEventListener('click',()=>{galleryPaused=!galleryPaused;syncGallery()});
-new IntersectionObserver(entries=>{galleryVisible=entries.some(entry=>entry.isIntersecting);syncGallery()},{threshold:.35}).observe(document.getElementById('memories'));
-reducedMotion.addEventListener('change',event=>{if(event.matches){galleryPaused=true;syncGallery()}});
+const stage=document.getElementById('journey-stage'),rotor=document.getElementById('journey-rotor'),memoryCurrent=document.getElementById('memory-current'),memoryKicker=document.getElementById('memory-kicker'),memoryTitle=document.getElementById('memory-title'),memoryDescription=document.getElementById('memory-description'),memoryCaption=document.getElementById('memory-caption'),galleryToggle=document.getElementById('gallery-toggle'),dotsHolder=document.getElementById('journey-dots');
+const memoryStep=360/memories.length;
+let memoryIndex=0,rotationIndex=0,galleryTimer=0,galleryVisible=false,galleryPaused=reducedMotion.matches,dragMoved=false;
+const memoryCards=memories.map((memory,index)=>{
+  const card=document.createElement('button'),image=document.createElement('img');
+  card.type='button';card.className='journey-card';card.style.setProperty('--angle',index*memoryStep+'deg');
+  card.setAttribute('aria-label','View '+memory.title);image.src=memory.src;image.alt=memory.alt;image.decoding='async';image.draggable=false;card.append(image);
+  card.addEventListener('click',()=>{if(!dragMoved)selectMemory(index,true)});
+  return card;
+});
+rotor.replaceChildren(...memoryCards);
+const memoryDots=memories.map((memory,index)=>{
+  const dot=document.createElement('button');dot.type='button';dot.className='journey-dot';
+  dot.setAttribute('aria-label','Memory '+(index+1)+': '+memory.title);
+  dot.addEventListener('click',()=>selectMemory(index,true));return dot;
+});
+dotsHolder.replaceChildren(...memoryDots);
+function updateRadius(){stage.style.setProperty('--radius',Math.max(90,Math.min(228,stage.clientWidth*.37))+'px')}
+updateRadius();
+if('ResizeObserver'in window)new ResizeObserver(updateRadius).observe(stage);else window.addEventListener('resize',updateRadius);
+function renderMemory(animate=true){
+  memoryIndex=((rotationIndex%memories.length)+memories.length)%memories.length;
+  const memory=memories[memoryIndex];rotor.style.setProperty('--turn',-rotationIndex*memoryStep+'deg');
+  memoryKicker.textContent=memory.kicker;memoryTitle.textContent=memory.title;memoryDescription.textContent=memory.text;memoryCurrent.textContent=String(memoryIndex+1).padStart(2,'0');
+  memoryCards.forEach((card,index)=>{let distance=Math.abs(index-memoryIndex);distance=Math.min(distance,memories.length-distance);card.tabIndex=distance===0?0:-1;card.style.pointerEvents=distance<=1?'auto':'none';if(distance>1)card.setAttribute('aria-hidden','true');else card.removeAttribute('aria-hidden');card.setAttribute('aria-current',String(index===memoryIndex))});
+  memoryDots.forEach((dot,index)=>dot.setAttribute('aria-current',String(index===memoryIndex)));
+  if(animate&&!reducedMotion.matches)memoryCaption.animate([{opacity:.3,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:520,easing:'ease-out'});
+}
+function syncGallery(){
+  window.clearInterval(galleryTimer);
+  galleryToggle.textContent=galleryPaused?'Play rotation':'Pause rotation';
+  galleryToggle.setAttribute('aria-pressed',String(galleryPaused));memoryCaption.setAttribute('aria-live',galleryPaused?'polite':'off');
+  if(galleryVisible&&!galleryPaused&&!reducedMotion.matches&&!document.hidden)galleryTimer=window.setInterval(()=>{rotationIndex++;renderMemory()},4800);
+}
+function moveMemory(direction,manual=false){rotationIndex+=direction;renderMemory();if(manual){galleryPaused=true;syncGallery()}}
+function selectMemory(index,manual=false){let diff=((index-memoryIndex+memories.length)%memories.length);if(diff>memories.length/2)diff-=memories.length;moveMemory(diff,manual)}
+document.getElementById('memory-previous').addEventListener('click',()=>moveMemory(-1,true));
+document.getElementById('memory-next').addEventListener('click',()=>moveMemory(1,true));
+galleryToggle.addEventListener('click',()=>{if(reducedMotion.matches){galleryPaused=true;syncGallery();return}galleryPaused=!galleryPaused;syncGallery()});
+stage.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();moveMemory(event.key==='ArrowLeft'?-1:1,true);memoryCards[memoryIndex].focus({preventScroll:true})}});
+let dragX=0,dragY=0,dragging=false;
+stage.addEventListener('pointerdown',event=>{if(event.pointerType==='mouse'&&event.button!==0)return;dragX=event.clientX;dragY=event.clientY;dragMoved=false;dragging=true});
+stage.addEventListener('pointerup',event=>{if(!dragging)return;dragging=false;const dx=event.clientX-dragX,dy=event.clientY-dragY;if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.25){dragMoved=true;moveMemory(dx<0?1:-1,true);window.setTimeout(()=>dragMoved=false,250)}});
+stage.addEventListener('pointercancel',()=>{dragging=false});
+new IntersectionObserver(entries=>{galleryVisible=entries.some(entry=>entry.isIntersecting);syncGallery()},{threshold:.35}).observe(stage);
+document.addEventListener('visibilitychange',syncGallery);
+function onMotionChange(){if(reducedMotion.matches)galleryPaused=true;galleryToggle.disabled=reducedMotion.matches;galleryToggle.title=reducedMotion.matches?'Automatic rotation is disabled by your reduced-motion preference':'';syncGallery()}
+reducedMotion.addEventListener('change',onMotionChange);
+renderMemory(false);onMotionChange();
+const tiltSurfaces=[...document.querySelectorAll('[data-tilt]')];
+tiltSurfaces.forEach(surface=>{
+  surface.addEventListener('pointermove',event=>{
+    if(reducedMotion.matches||event.pointerType==='touch')return;
+    const rect=surface.getBoundingClientRect();
+    const x=Math.max(-.5,Math.min(.5,(event.clientX-rect.left)/rect.width-.5)),y=Math.max(-.5,Math.min(.5,(event.clientY-rect.top)/rect.height-.5));
+    surface.style.setProperty('--rx',(-y*10)+'deg');surface.style.setProperty('--ry',(x*13)+'deg');
+  });
+  surface.addEventListener('pointerleave',()=>{surface.style.setProperty('--rx','0deg');surface.style.setProperty('--ry','0deg')});
+});
 const clipVideos=[...document.querySelectorAll('.clip-card video')],startedClips=new WeakSet();
 if('IntersectionObserver'in window&&!reducedMotion.matches){const clipObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{const video=entry.target;if(entry.isIntersecting&&!startedClips.has(video)&&!reducedMotion.matches){startedClips.add(video);video.play().catch(()=>{})}else if(!entry.isIntersecting&&!video.paused)video.pause()}),{threshold:.55});clipVideos.forEach(video=>clipObserver.observe(video))}
-clipVideos.forEach(video=>video.addEventListener('play',()=>{startedClips.add(video);if(!video.muted)clipVideos.forEach(other=>{if(other!==video)other.muted=true})}));
+const allBirthdayVideos=[featureFilm,...clipVideos].filter(Boolean);
+function muteOtherVideos(video){if(!video.muted&&video.volume>0)allBirthdayVideos.forEach(other=>{if(other!==video)other.muted=true})}
+allBirthdayVideos.forEach(video=>{video.addEventListener('play',()=>{if(clipVideos.includes(video))startedClips.add(video);muteOtherVideos(video)});video.addEventListener('volumechange',()=>muteOtherVideos(video))});
 
 const quiz=[
  ['What should this year bring you first?',['Big success','More travel','Peace of mind'],'Noted. Cheering for that all year.'],
@@ -111,7 +255,7 @@ const quiz=[
 ];
 let questionIndex=0;const byId=id=>document.getElementById(id);
 function showQuestion(){const[prompt,choices,response]=quiz[questionIndex];byId('question-count').textContent=`Question ${questionIndex+1} of ${quiz.length}`;byId('question').textContent=prompt;byId('quiz-reply').textContent='';byId('quiz-next').hidden=true;byId('answer-list').replaceChildren(...choices.map(choice=>{const button=document.createElement('button');button.className='answer-button';button.type='button';button.textContent=choice;button.setAttribute('aria-pressed','false');button.addEventListener('click',()=>{[...byId('answer-list').children].forEach(item=>item.setAttribute('aria-pressed',String(item===button)));byId('quiz-reply').textContent=response;byId('quiz-next').hidden=false;byId('quiz-next').innerHTML=questionIndex<quiz.length-1?'Next question <span class="button-arrow" aria-hidden="true">→</span>':'Start again <span class="button-arrow" aria-hidden="true">↻</span>'});return button}))}
-byId('quiz-next').addEventListener('click',()=>{questionIndex=(questionIndex+1)%quiz.length;showQuestion();const card=byId('quiz-card');card.animate([{transform:'rotateY(0)'},{transform:'rotateY(8deg)'},{transform:'rotateY(0)'}],{duration:420,easing:'ease-out'})});showQuestion();
+byId('quiz-next').addEventListener('click',()=>{questionIndex=(questionIndex+1)%quiz.length;showQuestion();const card=byId('quiz-card');if(!reducedMotion.matches)card.animate([{transform:'perspective(1000px) rotateY(0)'},{transform:'perspective(1000px) rotateY(10deg)'},{transform:'perspective(1000px) rotateY(0)'}],{duration:420,easing:'ease-out'})});showQuestion();
 </script>
 </body>
 </html>
