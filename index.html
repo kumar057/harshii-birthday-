@@ -796,6 +796,114 @@ html[data-birthday-theme="day"] .birthday-studio{background:#fbf0e3;border-color
 @media(max-width:820px){.studio-memory{grid-row:11;justify-self:center}.slide--cover .studio-entry{margin-left:0}.studio-wish{margin-top:15px}.birthday-studio{width:calc(100vw - 16px);max-height:calc(100vh - 22px);max-height:calc(100dvh - 22px);border-radius:16px}.birthday-studio .hd-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}.birthday-studio .hd-tabs button{min-height:44px;font-size:10.5px;padding:7px 3px}.birthday-studio .hd-header{padding:9px 12px}.birthday-studio .hd-preview-label{display:none}}
 @media(prefers-reduced-motion:reduce){.birthday-studio[open]{animation:none!important}}
 
+/* Cinematic edition: compact, on-demand scenes with no continuous render loop. */
+.premium-entry{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:45px;margin-top:10px;padding:9px 16px;border:1px solid #bf9978;border-radius:99px;background:#fff7ec;color:#70464f;font-size:.75rem;line-height:1.25;font-weight:800;cursor:pointer;transition:transform .18s,background .18s}
+.premium-entry:hover{background:#f6e4db;transform:translateY(-2px)}.premium-entry span{color:#a47743;font-size:1.05em}
+.memory-copy .premium-entry{margin-left:4px}.wish-paper .premium-entry{margin-inline:4px}
+/* A real opening arch, capped at a single 800ms animation. */
+.memory-door-shot{display:none;position:absolute;inset:0;overflow:hidden;place-items:center;isolation:isolate;background:radial-gradient(ellipse at 50% 42%,#6b3e54 0,#2b1b2d 46%,#150d20 82%)}
+.magazine-turn.is-turning.is-memory-door .chapter-portal{display:none}
+.magazine-turn.is-turning.is-memory-door .memory-door-shot{display:grid;animation:memory-door-shot .82s cubic-bezier(.25,.7,.2,1) both}
+.memory-door-shot .door-arch{position:relative;width:min(52vw,34vh,260px);aspect-ratio:.59;overflow:hidden;border-radius:48% 48% 3% 3% / 27% 27% 3% 3%;border:3px solid #e7bf8c;box-shadow:0 0 0 5px #3c2937,0 0 0 7px #cda77580,0 0 40px #fbc58f52;perspective:900px;background:#52333f}
+.door-world{position:absolute;inset:0;background:linear-gradient(0deg,#2f1b38ab,transparent 55%),url('assets/main.jpg') center 30%/cover;transform:scale(1.02)}
+.door-world::after{content:"";position:absolute;inset:0;border:1px solid #ffe1ab99;box-shadow:inset 0 0 24px #f9cfa154}
+.door-leaf{position:absolute;top:0;bottom:0;width:50.3%;background:linear-gradient(105deg,#2d172c,#6c3d53 47%,#352033);border:1px solid #e4b98685;backface-visibility:hidden;transform-style:preserve-3d}
+.door-leaf::before{content:"";position:absolute;inset:10% 11% 5%;border:1px solid #c7956b;border-radius:48% 48% 4% 4% / 17% 17% 4% 4%;box-shadow:inset 0 0 0 4px #e5b88822}
+.door-leaf::after{content:"";position:absolute;top:55%;width:6px;aspect-ratio:1;background:#ffe2b4;border-radius:50%;box-shadow:0 0 6px #ffd59f}
+.door-left{left:0;transform-origin:left center}.door-left::after{right:8%}.door-right{right:0;transform-origin:right center}.door-right::after{left:8%}
+.is-memory-door.is-turning .door-left{animation:door-left-open .82s cubic-bezier(.22,.72,.2,1) both}
+.is-memory-door.is-turning .door-right{animation:door-right-open .82s cubic-bezier(.22,.72,.2,1) both}
+.is-memory-door.is-turning .door-arch{animation:door-push .82s cubic-bezier(.22,.72,.2,1) both}
+@keyframes memory-door-shot{0%{opacity:0}18%,65%{opacity:1}100%{opacity:0}}
+@keyframes door-left-open{0%,13%{transform:rotateY(0)}75%,100%{transform:rotateY(-92deg)}}
+@keyframes door-right-open{0%,13%{transform:rotateY(0)}75%,100%{transform:rotateY(92deg)}}
+@keyframes door-push{0%{transform:scale(.85)}36%{transform:scale(1)}100%{transform:scale(1.18)}}
+/* Three premium activities share a native accessible dialog; photos are loaded on opening. */
+html.premium-open{overflow:hidden}html.premium-open #story *,html.premium-open #story *::before,html.premium-open #story *::after{animation-play-state:paused!important}
+.premium-dialog[hidden],.premium-panel[hidden],.premium-dialog:not([open]){display:none!important}
+.premium-dialog{position:fixed;inset:0;width:min(920px,calc(100% - 28px));max-width:100%;max-height:calc(100dvh - 28px);margin:auto;padding:0;border:1px solid #ad8a8c;border-radius:24px;color:#fff1e6;background:#1e1427;overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 75px #0c071b9c}
+.premium-dialog::backdrop{background:#140b21ce}
+.premium-dialog[open]{animation:premium-in .23s ease-out both}
+@keyframes premium-in{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.premium-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 22px;border-bottom:1px solid #cba7aa38;background:#23182c}
+.premium-brand{display:flex;align-items:center;gap:10px;color:#f0cda7;font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.premium-brand b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid #f0cda77c;font:600 1.4rem/1 'Cormorant Garamond',Georgia,serif;color:#f7dcb6;text-transform:none}
+.premium-close{display:grid;place-items:center;width:44px;height:44px;flex:none;padding:0;border:1px solid #d0aac866;border-radius:50%;background:transparent;color:#fff3e4;font-size:1.35rem;cursor:pointer}
+.premium-main{display:block;padding:clamp(16px,3vw,32px)}
+.premium-panel{min-width:0}
+.premium-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:clamp(18px,4vw,42px)}
+.premium-copy h2{margin:7px 0 14px;color:#fff1e6;font:600 clamp(2.4rem,5vw,4rem)/.99 'Cormorant Garamond',Georgia,serif;letter-spacing:-.03em}
+.premium-copy p{margin:0 0 16px;color:#dfcadc;font-size:.88rem;line-height:1.7}
+.premium-kicker{font-size:.67rem;letter-spacing:.17em;text-transform:uppercase;color:#f0bc86;font-weight:800}
+.premium-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.premium-btn{display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:44px;padding:9px 15px;border:1px solid #bda08c;border-radius:99px;background:#ecc89c;color:#2e1a2e;font-size:.76rem;font-weight:800;cursor:pointer;line-height:1.25}
+.premium-btn.secondary{color:#f6e4db;background:transparent;border-color:#987a88}.premium-btn:disabled{opacity:.45;cursor:default}
+.premium-btn:hover:not(:disabled){filter:brightness(1.08)}.premium-status{min-height:1.55em;margin-top:12px!important;font-size:.77rem!important;color:#f0cda7!important}
+.premium-frame{position:relative;min-width:0;overflow:hidden;border-radius:20px;border:1px solid #e2b99855;background:radial-gradient(ellipse at center,#66415b,#38243d 53%,#211629 88%);isolation:isolate}
+/* Petals are clipped user photos, assembled once; no WebGL/canvas or particle loop. */
+.rose-frame{aspect-ratio:1;perspective:850px}
+.rose-frame::before,.rose-frame::after{content:"";position:absolute;inset:9%;border:1px solid #f1c79a3f;border-radius:50%;pointer-events:none}.rose-frame::after{inset:13%;border-color:#eac4b01c}
+.rose-sculpture{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(5deg);transition:transform .55s ease}
+.rose-sculpture.is-turned{transform:rotateY(-28deg) rotateX(15deg)}
+.rose-petal{position:absolute;left:50%;top:50%;width:25%;height:34%;margin:0;overflow:hidden;transform:translate(-50%,-50%) translate(var(--scatter-x),var(--scatter-y)) rotate(var(--scatter-tilt));transform-origin:50% 50%;border:1px solid #ffe0c385;border-radius:10px;background:#6e344c;box-shadow:0 3px 10px #110a1b75;transition:transform .78s cubic-bezier(.18,.78,.22,1),border-radius .65s,opacity .55s;transition-delay:var(--petal-delay,0ms);backface-visibility:hidden}
+.rose-petal img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 33%;opacity:.94}
+.rose-petal::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,#e3b0b731 3%,#ad466327 55%,#541d3a60);pointer-events:none}
+.rose-petal.inner{width:20%;height:26%;opacity:0;z-index:2}
+.rose-petal.center{width:15%;height:20%;opacity:0;z-index:3}
+.rose-sculpture.is-bloomed .rose-petal{transform:translate(-50%,-50%) rotate(var(--angle)) translateY(var(--radius)) rotateX(var(--fold));border-radius:66% 32% 57% 37% / 60% 40% 58% 42%;opacity:1}
+.rose-sculpture.is-bloomed .rose-petal.center{transform:translate(-50%,-50%) rotate(-27deg);border-radius:55% 40% 64% 36%;box-shadow:0 0 0 2px #ffd0b47a,0 4px 12px #301128a8}
+/* Interactive stars: eight touch targets and static CSS lines, not a continuously redrawn canvas. */
+.star-frame{aspect-ratio:1.5;background:radial-gradient(ellipse at 52% 42%,#4b3962 0,#241b3c 52%,#161124 100%)}
+.star-frame::before{content:"";position:absolute;inset:0;opacity:.5;background-image:radial-gradient(circle,#f4ddbf 0 1px,transparent 1.7px),radial-gradient(circle,#ccbeda 0 .7px,transparent 1.4px);background-size:79px 63px,47px 89px;background-position:8px 14px,19px 27px;pointer-events:none}
+.star-line{position:absolute;height:1px;background:#edcda1;opacity:0;transform-origin:0 50%;pointer-events:none;transition:opacity .25s}
+.star-line.is-connected{opacity:1}
+.star-node{position:absolute;translate:-50% -50%;width:44px;height:44px;padding:0;display:grid;place-items:center;isolation:isolate;border:0;border-radius:50%;background:transparent;color:#cbb9d2;font-size:10px;font-weight:800;cursor:pointer}
+.star-node::before{content:"";position:absolute;z-index:-1;width:12px;height:12px;background:#dfc8e5;border-radius:50%;box-shadow:0 0 11px #d6a8eb80;transition:transform .22s,background .22s}
+.star-node[aria-pressed="true"]::before,.star-node.is-next::before{background:#fff0c8;box-shadow:0 0 12px #ffdda9b0;transform:scale(1.4)}
+.star-node.is-next{outline:1px dashed #ffe3b78b;outline-offset:-3px;color:#fff3d5}.star-node[aria-pressed="true"]{color:#3a2538}
+.star-node:not([aria-pressed="true"]):not(.is-next){color:#fae5f8;opacity:.67}
+.star-name{margin:0 0 12px;display:flex;gap:3px;flex-wrap:wrap;font:600 clamp(1.4rem,3.4vw,2.5rem)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.06em;color:#f7c696}
+.star-name span{opacity:.2}.star-name span.is-connected{opacity:1;text-shadow:0 0 8px #dba4c64d}
+.star-memory{display:flex;align-items:center;gap:11px;margin:0 0 13px;min-height:75px;padding:8px;border:1px solid #d8a9bf45;border-radius:12px;background:#fff1f70a}
+.star-memory img{width:52px;height:65px;object-fit:cover;border-radius:7px;flex:none}.star-memory strong{display:block;font:600 1.25rem/1.1 'Cormorant Garamond',Georgia,serif;color:#fff0e3}
+.star-memory p{margin:4px 0 0;font-size:.76rem;line-height:1.4}
+/* Finite, controllable credits. Each card is a single composited transition. */
+.credits-frame{aspect-ratio:4/5;max-height:440px;display:grid;place-items:center;background:#19101f}
+.credits-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 34%;opacity:.65}
+.credits-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#180d2d22 12%,#150e25d9 90%);pointer-events:none}
+.credits-overlay{position:relative;z-index:1;align-self:end;padding:25px 18px;text-align:center;width:100%}
+.credits-overlay small{display:block;color:#f3cda3;text-transform:uppercase;font-size:.67rem;letter-spacing:.2em;margin-bottom:9px}
+.credits-overlay h3{font:600 clamp(2rem,5vw,3.25rem)/1 'Cormorant Garamond',Georgia,serif;color:#fff4e8;margin:0 0 8px}
+.credits-overlay p{margin:0 auto;color:#f2e7f2;font-size:.8rem;line-height:1.4;max-width:34ch}
+.credits-frame.is-entering .credits-overlay{animation:credits-arrive .4s ease-out both}
+@keyframes credits-arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.credits-progress{display:flex;gap:6px;margin:14px 0}.credits-progress span{height:3px;flex:1;background:#7a626c;border-radius:3px}.credits-progress span.is-current{background:#f2cf9d}
+@media(max-width:700px){
+ .premium-dialog{width:calc(100% - 16px);max-height:calc(100dvh - 16px);border-radius:18px}
+ .premium-header{padding:10px 14px}.premium-main{padding:14px}
+ .premium-layout{grid-template-columns:1fr;gap:18px}.premium-frame{width:min(100%,370px);margin:auto}
+ .rose-frame{width:min(100%,340px)}.credits-frame{width:min(100%,300px);max-height:none;aspect-ratio:4/4.5}
+ .premium-copy h2{font-size:clamp(2.15rem,8vw,3rem)}.premium-copy p{font-size:.83rem;margin-bottom:12px}
+ .premium-actions{gap:6px}.premium-btn{padding-inline:11px}.premium-status{margin-bottom:0!important}
+ .memory-copy .premium-entry{margin-left:0;justify-self:center}
+}
+/* Scroll profile: native touch/mouse scrolling, inexpensive surface motion, no background video decoding on phones. */
+html{scroll-behavior:smooth;scroll-snap-type:none!important}
+html.js .story-slide:not(.motion-active) *,html.js .story-slide:not(.motion-active) *::before,html.js .story-slide:not(.motion-active) *::after{animation-play-state:paused!important}
+html.is-scrolling .story-slide :is(.slide-ambience,.landing-atmosphere,.journey-viewport,.journey-orbit,.universe-orbit,.universe-worlds,.gravity-floats,.gallery-reflections,.movie-orbit,.wish-ornament),html.is-scrolling .story-slide :is(.slide-ambience,.landing-atmosphere,.journey-viewport,.universe-worlds,.gravity-floats,.gallery-reflections) *{animation-play-state:paused!important}
+html.is-scrolling .journey-card,html.is-scrolling .journey-rotor{transition-duration:.08s!important}
+.silk-fallback{background-position:40% 35%;animation:silk-gentle-transform 12s ease-in-out infinite alternate}
+@keyframes silk-gentle-transform{from{transform:scale(1.15) rotate(-4deg)}to{transform:scale(1.2) rotate(3deg)}}
+html.low-power .silk-fallback,html.low-power .landing-halo,html.low-power .ambience-orb,html.low-power .movie-beam,html.low-power .gallery-reflections,html.low-power .universe-worlds span,html.low-power .gravity-floats i{animation:none!important}
+html.low-power .silk-canvas,html.low-power #landing-particles{display:none!important}
+html.low-power .journey-card:after{animation:none!important}
+@media(prefers-reduced-motion:reduce){.premium-dialog,.premium-dialog *,.memory-door-shot,.door-leaf,.door-arch{animation:none!important;transition:none!important}.premium-entry:hover{transform:none}}
+.premium-dialog [hidden]{display:none!important}
+@media(max-width:820px){.memory-copy .premium-entry{grid-row:12;justify-self:center;margin-left:0}}
+.rose-sculpture.is-bloomed .rose-petal{transform:translate(-50%,-50%) rotate(var(--angle)) translateY(var(--radius)) rotateX(var(--fold)) translateZ(7px)}
+.rose-sculpture.is-bloomed .rose-petal.inner{transform:translate(-50%,-50%) rotate(var(--angle)) translateY(var(--radius)) rotateX(var(--fold)) translateZ(24px)}
+.rose-sculpture.is-bloomed .rose-petal.center{transform:translate(-50%,-50%) rotate(-27deg) translateZ(40px)}
+
 </style>
 </head>
 <body>
@@ -865,7 +973,7 @@ html[data-birthday-theme="day"] .birthday-studio{background:#fbf0e3;border-color
         <button class="gallery-arrow" id="memory-next" type="button" aria-label="Next memory">→</button>
       </div>
       <div class="journey-dots" id="journey-dots" aria-label="Choose a memory"></div>
-      <p class="journey-hint" id="journey-hint">Swipe, or select a photo to explore.</p><button class="memory-explore" id="memory-explore" type="button" aria-haspopup="dialog"><span>Explore in full screen</span><span aria-hidden="true">↗</span></button><button type="button" class="studio-entry studio-memory" data-studio-tab="voice" aria-haspopup="dialog">Voice memories &amp; photo reveal <span aria-hidden="true">↗</span></button>
+      <p class="journey-hint" id="journey-hint">Swipe, or select a photo to explore.</p><button class="memory-explore" id="memory-explore" type="button" aria-haspopup="dialog"><span>Explore in full screen</span><span aria-hidden="true">↗</span></button><button type="button" class="studio-entry studio-memory" data-studio-tab="voice" aria-haspopup="dialog">Voice memories &amp; photo reveal <span aria-hidden="true">↗</span></button><button type="button" class="premium-entry" data-premium="rose" aria-haspopup="dialog">Bloom a photo rose <span aria-hidden="true">✧</span></button>
     </div>
   </div></section>
 
@@ -893,7 +1001,7 @@ html[data-birthday-theme="day"] .birthday-studio{background:#fbf0e3;border-color
     <div class="quiz-card reveal" id="quiz-card" data-tilt><p class="question-count" id="question-count" aria-live="polite"></p><h3 id="question"></h3><div class="answer-list" id="answer-list"></div><p class="quiz-reply" id="quiz-reply" aria-live="polite"></p><button class="button quiz-next" id="quiz-next" type="button" hidden>Next question <span class="button-arrow" aria-hidden="true">→</span></button></div>
   </div></section>
 
-  <section class="story-slide slide--wish" id="wish" aria-labelledby="wish-title"><div class="slide-ambience ambience--wish" aria-hidden="true"><span class="ambience-glow"></span><span class="ambience-orb ambience-orb--a"></span><span class="ambience-orb ambience-orb--b"></span><span class="ambience-spark ambience-spark--a"></span><span class="ambience-spark ambience-spark--b"></span></div><div class="slide-inner wish-inner"><div class="wish-paper reveal" data-tilt><div class="constellation-panel" id="constellation-panel"><span class="constellation-fallback" aria-hidden="true">HARSHINI</span><canvas id="constellation-canvas" role="img" aria-label="A star constellation spelling Harshini">HARSHINI</canvas></div><div class="wish-ornament reveal" aria-hidden="true"></div><p class="eyebrow reveal">05 / With all my love</p><h2 class="reveal motion-title" id="wish-title">May your next chapter shine</h2><p class="wish-letter reveal">Harshini, thank you for every laugh and all the honest advice. I hope this year brings you good health, success, and many reasons to smile. Your best friend is always on your side.</p><p class="wish-signature reveal">Always cheering for you</p><button type="button" class="studio-entry studio-wish" data-studio-tab="poster" aria-haspopup="dialog">Create a birthday keepsake <span aria-hidden="true">↗</span></button><a class="button button--light replay-button reveal" href="#welcome">Read the story again <span class="button-arrow" aria-hidden="true">↗</span></a></div><div class="finale-extras">
+  <section class="story-slide slide--wish" id="wish" aria-labelledby="wish-title"><div class="slide-ambience ambience--wish" aria-hidden="true"><span class="ambience-glow"></span><span class="ambience-orb ambience-orb--a"></span><span class="ambience-orb ambience-orb--b"></span><span class="ambience-spark ambience-spark--a"></span><span class="ambience-spark ambience-spark--b"></span></div><div class="slide-inner wish-inner"><div class="wish-paper reveal" data-tilt><div class="constellation-panel" id="constellation-panel"><span class="constellation-fallback" aria-hidden="true">HARSHINI</span><canvas id="constellation-canvas" role="img" aria-label="A star constellation spelling Harshini">HARSHINI</canvas></div><button type="button" class="premium-entry" data-premium="stars" aria-haspopup="dialog">Connect your stars <span aria-hidden="true">✦</span></button><div class="wish-ornament reveal" aria-hidden="true"></div><p class="eyebrow reveal">05 / With all my love</p><h2 class="reveal motion-title" id="wish-title">May your next chapter shine</h2><p class="wish-letter reveal">Harshini, thank you for every laugh and all the honest advice. I hope this year brings you good health, success, and many reasons to smile. Your best friend is always on your side.</p><p class="wish-signature reveal">Always cheering for you</p><button type="button" class="studio-entry studio-wish" data-studio-tab="poster" aria-haspopup="dialog">Create a birthday keepsake <span aria-hidden="true">↗</span></button><button type="button" class="premium-entry" data-premium="credits" aria-haspopup="dialog">Watch the final credits <span aria-hidden="true">▶</span></button><a class="button button--light replay-button reveal" href="#welcome">Read the story again <span class="button-arrow" aria-hidden="true">↗</span></a></div><div class="finale-extras">
     <section class="finale-card" aria-labelledby="secret-title"><h3 id="secret-title">A little secret</h3><p id="secret-status" aria-live="polite">Visit every chapter to unlock a personal surprise.</p><div class="secret-progress" aria-hidden="true"><span id="secret-progress"></span></div><button id="secret-toggle" class="secret-toggle" type="button" aria-expanded="false" aria-controls="secret-message" disabled>Unlock your surprise <span aria-hidden="true">✧</span></button><div id="secret-message" class="secret-message" hidden><p>Harshini, never forget how much you deserve to smile. Keep believing in yourself, keep chasing the things that make you happy, and always remember that your best friend is cheering for you. This little corner of the universe was made just for you.</p></div></section>
     <section class="finale-card wish-card" aria-labelledby="lantern-title"><h3 id="lantern-title">Send a wish to the stars</h3><div class="wish-sky" id="wish-sky" aria-hidden="true"></div><form id="lantern-form"><label for="wish-field">Your birthday wish</label><textarea class="wish-field" id="wish-field" rows="2" maxlength="160" placeholder="Make a wish..." required></textarea><button type="submit" class="wish-release">Release the lantern <span aria-hidden="true">↗</span></button></form><p id="wish-status" class="wish-status" aria-live="polite"></p><p class="wish-privacy">Just for you. Your wish stays on this page.</p></section>
    </div></div></section>
@@ -942,7 +1050,31 @@ html[data-birthday-theme="day"] .birthday-studio{background:#fbf0e3;border-color
   </div>
 </div></dialog>
 
-<div id="magazine-turn" class="magazine-turn" aria-hidden="true"><div class="magazine-leaf"></div><div class="chapter-portal"><div class="portal-tunnel"><span class="portal-ring" style="--ring-inset:4%;--ring-depth:0px"></span><span class="portal-ring" style="--ring-inset:13%;--ring-depth:-37px"></span><span class="portal-ring" style="--ring-inset:22%;--ring-depth:-74px"></span><span class="portal-ring" style="--ring-inset:31%;--ring-depth:-111px"></span><span class="portal-ring" style="--ring-inset:40%;--ring-depth:-148px"></span></div></div></div>
+<dialog class="premium-dialog" id="premium-dialog" aria-labelledby="premium-dialog-title">
+ <header class="premium-header"><div class="premium-brand"><b aria-hidden="true">H</b><span id="premium-dialog-title">Beyond Memories</span></div><button class="premium-close" type="button" id="premium-close" aria-label="Close cinematic experience">×</button></header>
+ <div class="premium-main">
+  <section class="premium-panel" data-premium-panel="rose" hidden aria-labelledby="rose-title">
+   <div class="premium-layout">
+    <div class="premium-frame rose-frame"><div id="rose-sculpture" class="rose-sculpture" role="img" aria-label="Harshini's photographs arranged as a rose"></div></div>
+    <div class="premium-copy"><span class="premium-kicker">A keepsake in bloom</span><h2 id="rose-title">A rose made of memories.</h2><p>Gather your favorite photographs into one little flower. Turn it to reveal the layered petals.</p><div class="premium-actions"><button type="button" class="premium-btn" id="rose-bloom" aria-pressed="false">Bloom the rose</button><button type="button" class="premium-btn secondary" id="rose-turn" aria-pressed="false" disabled>Turn the rose</button></div><p class="premium-status" id="rose-status" role="status">The memories are waiting to bloom.</p></div>
+   </div>
+  </section>
+  <section class="premium-panel" data-premium-panel="stars" hidden aria-labelledby="stars-title">
+   <div class="premium-layout">
+    <div class="premium-frame star-frame" id="star-frame" role="group" aria-label="Connect the eight numbered stars"></div>
+    <div class="premium-copy"><span class="premium-kicker">Written in the stars</span><h2 id="stars-title">Your own constellation.</h2><p>Follow the stars in order to connect your memories. The eighth star completes the heart and reveals your name.</p><div id="star-name" class="star-name" aria-hidden="true"></div><div class="star-memory" id="star-memory" hidden><img id="star-photo" alt="" decoding="async"><div><strong id="star-memory-title"></strong><p id="star-memory-text"></p></div></div><div class="premium-actions"><button class="premium-btn secondary" id="stars-reset" type="button">Start over</button></div><p class="premium-status" id="star-status" role="status">Choose star 1 to begin.</p></div>
+   </div>
+  </section>
+  <section class="premium-panel" data-premium-panel="credits" hidden aria-labelledby="credits-title">
+   <div class="premium-layout">
+    <div class="premium-frame credits-frame" id="credits-frame"><img id="credits-photo" alt="" decoding="async"><div class="credits-overlay"><small id="credits-kicker"></small><h3 id="credits-card-title"></h3><p id="credits-text"></p></div></div>
+    <div class="premium-copy"><span class="premium-kicker">The final scene</span><h2 id="credits-title">Until the next memory.</h2><p>A final little film in still frames, made with love for Harshini.</p><div class="credits-progress" id="credits-progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div><div class="premium-actions"><button type="button" class="premium-btn secondary" id="credits-prev" aria-label="Previous credit">←</button><button type="button" class="premium-btn" id="credits-play">Play credits</button><button type="button" class="premium-btn secondary" id="credits-next" aria-label="Next credit">→</button><button type="button" class="premium-btn secondary" id="credits-replay">Replay</button></div><p class="premium-status" id="credits-status" role="status"></p></div>
+   </div>
+  </section>
+ </div>
+</dialog>
+
+<div id="magazine-turn" class="magazine-turn" aria-hidden="true"><div class="magazine-leaf"></div><div class="memory-door-shot"><div class="door-arch"><div class="door-world"></div><div class="door-leaf door-left"></div><div class="door-leaf door-right"></div></div></div><div class="chapter-portal"><div class="portal-tunnel"><span class="portal-ring" style="--ring-inset:4%;--ring-depth:0px"></span><span class="portal-ring" style="--ring-inset:13%;--ring-depth:-37px"></span><span class="portal-ring" style="--ring-inset:22%;--ring-depth:-74px"></span><span class="portal-ring" style="--ring-inset:31%;--ring-depth:-111px"></span><span class="portal-ring" style="--ring-inset:40%;--ring-depth:-148px"></span></div></div></div>
 <div class="story-controls" aria-label="Slide controls"><button class="story-control" id="previous-slide" type="button" aria-label="Previous slide" disabled>↑</button><button class="story-control" id="next-slide" type="button" aria-label="Next slide">↓</button></div>
 <script>
 document.documentElement.classList.add('js');
@@ -950,7 +1082,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const perfDevice=typeof navigator!=='undefined'?navigator:{};
 const lowPower=matchMedia('(max-width:820px)').matches||(typeof perfDevice.hardwareConcurrency==='number'&&perfDevice.hardwareConcurrency<=4)||(typeof perfDevice.deviceMemory==='number'&&perfDevice.deviceMemory<=4)||Boolean(perfDevice.connection&&perfDevice.connection.saveData);
 if(lowPower)document.documentElement.classList.add('low-power');
-let scrolling=false,scrollEndTimer=0,studioOpen=false;
+let scrolling=false,scrollEndTimer=0,studioOpen=false,premiumOpen=false;
 let onPassportChange=()=>{};
 const scrollMotionListeners=[];
 function onScrollMotion(fn){scrollMotionListeners.push(fn)}
@@ -995,10 +1127,12 @@ function goToSlide(index){
  const jump=()=>{target.classList.add('is-visible');target.scrollIntoView({behavior:'auto',block:'start'});setActiveSlide(next);if(typeof history!=='undefined'&&target.id)history.replaceState(null,'','#'+target.id);if(focusChapter&&target.id){const heading=document.getElementById(target.id+'-title');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}}};
  if(next===activeSlide||reducedMotion.matches){jump();return}
  turnInProgress=true;document.documentElement.classList.add('magazine-turning');
+ const memoryDoor=activeSlide===0&&next===1;
+ magazineTurn.classList.toggle('is-memory-door',memoryDoor);
  if(next<activeSlide)magazineTurn.classList.add('turn-backward');else magazineTurn.classList.remove('turn-backward');
  magazineTurn.style.setProperty('--portal-hue',[283,267,315,223,46,298][next]);magazineTurn.classList.add('is-turning');
- window.setTimeout(jump,233);
- window.setTimeout(()=>{magazineTurn.classList.remove('is-turning','turn-backward');document.documentElement.classList.remove('magazine-turning');turnInProgress=false},540);
+ window.setTimeout(jump,memoryDoor?410:233);
+ window.setTimeout(()=>{magazineTurn.classList.remove('is-turning','turn-backward','is-memory-door');document.documentElement.classList.remove('magazine-turning');turnInProgress=false;syncGallery();syncClipPlayback()},memoryDoor?835:540);
 }
 document.addEventListener('click',event=>{
  if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
@@ -1158,7 +1292,7 @@ function syncGallery(){
   window.clearInterval(galleryTimer);
   galleryToggle.textContent=galleryPaused?'Play rotation':'Pause rotation';
   galleryToggle.setAttribute('aria-pressed',String(galleryPaused));memoryCaption.setAttribute('aria-live',galleryPaused?'polite':'off');
-  if(galleryVisible&&!galleryPaused&&!reducedMotion.matches&&!document.hidden&&!scrolling&&!studioOpen)galleryTimer=window.setInterval(()=>{rotationIndex++;renderMemory()},2000);
+  if(galleryVisible&&!galleryPaused&&!reducedMotion.matches&&!document.hidden&&!scrolling&&!studioOpen&&!premiumOpen&&!turnInProgress)galleryTimer=window.setInterval(()=>{rotationIndex++;renderMemory()},2000);
 }
 function moveMemory(direction,manual=false){rotationIndex+=direction;renderMemory();if(manual)syncGallery()}
 function selectMemory(index,manual=false){let diff=((index-memoryIndex+memories.length)%memories.length);if(diff>memories.length/2)diff-=memories.length;moveMemory(diff,manual)}
@@ -1240,7 +1374,7 @@ const clipVideos=[...document.querySelectorAll('.clip-card video')],startedClips
 const allBirthdayVideos=[featureFilm,...clipVideos].filter(Boolean);
 let automaticClip=null;
 function syncClipPlayback(){
- if(scrolling||document.hidden||reducedMotion.matches||theaterOpen||studioOpen)return;
+ if(scrolling||document.hidden||reducedMotion.matches||theaterOpen||studioOpen||premiumOpen||turnInProgress||lowPower||phoneClips.matches)return;
  const candidate=phoneClips.matches?clipVideos[clipIndex]:clipVideos.find(video=>visibleClips.has(video));
  if(!candidate||!visibleClips.has(candidate)||startedClips.has(candidate)||allBirthdayVideos.some(video=>!video.paused))return;
  if(!candidate.paused)return;
@@ -1282,7 +1416,7 @@ byId('quiz-next').addEventListener('click',()=>{questionIndex=(questionIndex+1)%
 // Render only while the landing chapter is in view, with a bounded pixel budget.
 function initSilk(){
  const canvas=document.getElementById('silk-canvas'),cover=document.getElementById('welcome');
- if(!canvas||typeof canvas.getContext!=='function')return;
+ if(lowPower||reducedMotion.matches||!canvas||typeof canvas.getContext!=='function')return;
  let gl;try{gl=canvas.getContext('webgl',{alpha:true,antialias:false,powerPreference:'low-power',preserveDrawingBuffer:false})}catch{return}
  if(!gl)return;
  const vertex='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
@@ -1325,7 +1459,7 @@ function initSilk(){
  function size(){const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight),scale=Math.min(1,maxPixels/Math.max(w,h));coverHeight=Math.max(1,cover.clientHeight);canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));gl.viewport(0,0,canvas.width,canvas.height);gl.uniform2f(res,canvas.width,canvas.height)}
 
  function draw(t){
-  frame=0;if(lost||scrolling||studioOpen||document.hidden||!visible)return;
+  frame=0;if(lost||scrolling||studioOpen||premiumOpen||document.hidden||!visible)return;
   if(t-lastDraw>=frameInterval-1){
    elapsed+=Number.isFinite(lastDraw)?Math.min(.06,(t-lastDraw)*.001):0;lastDraw=t;
    px+=(tx-px)*.11;py+=(ty-py)*.11;
@@ -1333,11 +1467,11 @@ function initSilk(){
    gl.uniform1f(scroll,Math.min(1,Math.max(0,(window.scrollY||0)/coverHeight)));
    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(!ready){canvas.setAttribute('data-ready','true');ready=true}
   }
-  if(!reducedMotion.matches)frame=requestAnimationFrame(draw);
+  /* One frame per pointer interaction or visibility change, never a perpetual loop. */
  }
- function sync(){if(frame){cancelAnimationFrame(frame);frame=0}if(visible&&!document.hidden&&!lost&&!scrolling&&!studioOpen){lastDraw=-Infinity;frame=requestAnimationFrame(draw)}}
+ function sync(){if(frame){cancelAnimationFrame(frame);frame=0}if(visible&&!document.hidden&&!lost&&!scrolling&&!studioOpen&&!premiumOpen){lastDraw=-Infinity;frame=requestAnimationFrame(draw)}}
  function resize(){if(lost)return;size();if(visible&&!frame)sync()}
- cover.addEventListener('pointermove',event=>{if(reducedMotion.matches||scrolling||document.hidden)return;const r=cover.getBoundingClientRect();tx=Math.min(1,Math.max(0,(event.clientX-r.left)/r.width));ty=1-Math.min(1,Math.max(0,(event.clientY-r.top)/r.height))},{passive:true});
+ cover.addEventListener('pointermove',event=>{if(reducedMotion.matches||scrolling||document.hidden)return;const r=cover.getBoundingClientRect();tx=Math.min(1,Math.max(0,(event.clientX-r.left)/r.width));ty=1-Math.min(1,Math.max(0,(event.clientY-r.top)/r.height));if(!frame&&visible&&!premiumOpen)frame=requestAnimationFrame(draw)},{passive:true});
  cover.addEventListener('pointerleave',()=>{tx=ty=.5});
  canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();lost=true;canvas.removeAttribute('data-ready');if(frame)cancelAnimationFrame(frame);frame=0});
  size();new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);sync()},{threshold:.01}).observe(cover);
@@ -1409,7 +1543,7 @@ function makeParticlePortrait(canvas,image,coverCrop){
   return points;
  }
  function play(){
-  if(reducedMotion.matches||document.hidden||scrolling||studioOpen)return false;
+  if(reducedMotion.matches||document.hidden||scrolling||studioOpen||premiumOpen)return false;
   stop();const token=sequence;
   const begin=()=>{
    if(token!==sequence||reducedMotion.matches||!image.naturalWidth||!image.naturalHeight)return;
@@ -1423,7 +1557,7 @@ function makeParticlePortrait(canvas,image,coverCrop){
    previous=current&&Math.abs(current.w-w)<8&&Math.abs(current.h-h)<8?current.points:null;current={w,h,points:next};
    let start=null,lastDraw=-Infinity;
    function draw(t){
-    frameId=0;if(token!==sequence||reducedMotion.matches||document.hidden||scrolling||studioOpen){stop();return}if(start===null)start=t;
+    frameId=0;if(token!==sequence||reducedMotion.matches||document.hidden||scrolling||studioOpen||premiumOpen){stop();return}if(start===null)start=t;
     if(t-lastDraw<30){frameId=requestAnimationFrame(draw);return}lastDraw=t;
     const progress=Math.min(1,(t-start)/(previous?820:950));ctx.clearRect(0,0,w,h);
     if(previous&&progress<.36){const out=progress/.36;ctx.globalAlpha=Math.max(0,1-out);for(const point of previous){ctx.fillStyle=point.c;ctx.fillRect(point.x+point.dx*out*.9,point.y+point.dy*out*.9,point.s,point.s)}}
@@ -1442,7 +1576,7 @@ function makeParticlePortrait(canvas,image,coverCrop){
 }
 (function attachParticlePortraits(){
  const landing=makeParticlePortrait(document.getElementById('landing-particles'),document.querySelector('.cover-photo'),true);
- if(landing){let played=false;new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){if(!played&&!scrolling){played=landing.play()}}else landing.stop()},{threshold:.3}).observe(document.getElementById('landing-visual'));document.addEventListener('visibilitychange',()=>{if(document.hidden)landing.stop()});onScrollMotion(()=>{if(scrolling)landing.stop()})}
+ if(landing&&!lowPower){let played=false;new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){if(!played&&!scrolling&&!premiumOpen){played=landing.play()}}else landing.stop()},{threshold:.3}).observe(document.getElementById('landing-visual'));document.addEventListener('visibilitychange',()=>{if(document.hidden)landing.stop()});onScrollMotion(()=>{if(scrolling||premiumOpen||studioOpen)landing.stop()})}
  const theaterEffect=makeParticlePortrait(document.getElementById('theater-particles'),theaterImage,false);
  if(theaterEffect){playTheaterParticles=theaterEffect.play;stopTheaterParticles=theaterEffect.stop;document.addEventListener('visibilitychange',()=>{if(document.hidden)theaterEffect.stop()})}
 })();
@@ -1630,6 +1764,98 @@ function makeParticlePortrait(canvas,image,coverCrop){
  });
  $('hd-restore-memory').addEventListener('change',()=>setPanelPhoto('restore',photos[Number($('hd-restore-memory').value)||0]));
  $('hd-range').addEventListener('input',event=>$('hd-restore').style.setProperty('--split',event.target.value+'%'));
+})();
+
+/* The cinematic edition runs animations solely on explicit interaction. */
+(function initCinematicEdition(){
+ const dialog=byId('premium-dialog'),panels=[...dialog.querySelectorAll('[data-premium-panel]')],close=byId('premium-close');
+ let opener=null,selected='',creditTimer=0,creditRunning=false,creditIndex=0,roseReady=false,starCount=0;
+ const photoList=[{src:'assets/hero.jpg',alt:'Portrait of Harshini',title:'Happy Birthday, Harshini',text:'A day made just for you.'},...memories];
+ const sculpture=byId('rose-sculpture'),bloom=byId('rose-bloom'),turnRose=byId('rose-turn');
+ const scatter=[[-108,-72,9],[0,-84,-6],[108,-72,8],[-108,18,-7],[0,1,6],[108,18,-8],[-67,85,-6],[67,85,9]];
+ function setupRose(){
+  if(roseReady)return;roseReady=true;
+  const makePetal=(photo,angle,radius,fold,index,kind='')=>{
+   const petal=document.createElement('figure'),img=document.createElement('img');
+   petal.className='rose-petal '+kind;petal.style.setProperty('--angle',angle+'deg');petal.style.setProperty('--radius',radius+'%');petal.style.setProperty('--fold',fold+'deg');
+   petal.style.setProperty('--petal-delay',(index%8)*24+'ms');
+   const [x,y,tilt]=scatter[index%8];petal.style.setProperty('--scatter-x',x+'%');petal.style.setProperty('--scatter-y',y+'%');petal.style.setProperty('--scatter-tilt',tilt+'deg');
+   img.src=photo.src;img.alt='';img.decoding='async';img.draggable=false;petal.append(img);sculpture.append(petal);
+  };
+  photoList.forEach((photo,i)=>makePetal(photo,i*45-7,-68,12+(i%2)*8,i));
+  [1,4,5,2,6].forEach((idx,i)=>makePetal(photoList[idx],i*72+15,-46,20,i+8,'inner'));
+  makePetal(photoList[0],0,0,0,13,'center');
+ }
+ function setBloom(value){
+  sculpture.classList.toggle('is-bloomed',value);bloom.setAttribute('aria-pressed',String(value));bloom.textContent=value?'Separate the petals':'Bloom the rose';turnRose.disabled=!value;
+  if(!value){sculpture.classList.remove('is-turned');turnRose.textContent='Turn the rose';turnRose.setAttribute('aria-pressed','false')}
+  byId('rose-status').textContent=value?'Eight memories, one beautiful rose.':'The photographs are ready to bloom.';
+ }
+ bloom.addEventListener('click',()=>setBloom(!sculpture.classList.contains('is-bloomed')));
+ turnRose.addEventListener('click',()=>{if(turnRose.disabled)return;const turned=!sculpture.classList.contains('is-turned');sculpture.classList.toggle('is-turned',turned);turnRose.setAttribute('aria-pressed',String(turned));turnRose.textContent=turned?'Face the rose':'Turn the rose'});
+ const coords=[[50,24],[27,13],[12,36],[29,65],[50,85],[71,65],[88,36],[73,13]];
+ const stageStars=byId('star-frame'),letterHolder=byId('star-name'),starButtons=[],starLines=[],letters=[];
+ coords.forEach(([x,y],i)=>{
+  const [nx,ny]=coords[(i+1)%coords.length],dx=(nx-x)*1.5,dy=ny-y;
+  const line=document.createElement('span');line.className='star-line';line.style.left=x+'%';line.style.top=y+'%';line.style.width=(Math.hypot(dx,dy)/1.5)+'%';line.style.transform='rotate('+Math.atan2(dy,dx)+'rad)';stageStars.append(line);starLines.push(line);
+ });
+ coords.forEach(([x,y],i)=>{
+  const button=document.createElement('button');button.className='star-node';button.type='button';button.style.left=x+'%';button.style.top=y+'%';button.textContent=String(i+1);button.setAttribute('aria-label','Star '+(i+1));button.setAttribute('aria-pressed','false');stageStars.append(button);starButtons.push(button);
+  button.addEventListener('click',()=>{if(i===starCount){const photo=photoList[i];starCount++;byId('star-memory').hidden=false;byId('star-photo').src=photo.src;byId('star-photo').alt=photo.alt;byId('star-memory-title').textContent=photo.title;byId('star-memory-text').textContent=photo.text;renderStars();byId('star-status').textContent=starCount===coords.length?'Harshini — your constellation is complete.':'Connected '+starCount+' of 8. Choose star '+(starCount+1)+'.'}else if(i>=starCount)byId('star-status').textContent='Choose star '+(starCount+1)+' next.'});
+  const letter=document.createElement('span');letter.textContent='HARSHINI'[i];letterHolder.append(letter);letters.push(letter);
+ });
+ function renderStars(){
+  starButtons.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i<starCount));b.classList.toggle('is-next',i===starCount);letters[i].classList.toggle('is-connected',i<starCount)});
+  starLines.forEach((line,i)=>line.classList.toggle('is-connected',i<starCount-1||starCount===coords.length));
+ }
+ function resetStars(){starCount=0;byId('star-memory').hidden=true;byId('star-photo').removeAttribute('src');renderStars();byId('star-status').textContent='Choose star 1 to begin.'}
+ byId('stars-reset').addEventListener('click',()=>{resetStars();starButtons[0].focus({preventScroll:true})});renderStars();
+ const creditCards=[
+  {photo:photoList[0],label:'Starring',title:'Harshini',text:'The reason for this little celebration.'},
+  {photo:photoList[3],label:'Featuring',title:'The people who feel like home',text:'Every smile is a memory worth keeping.'},
+  {photo:photoList[5],label:'Made with love',title:'From your best friend',text:'Always cheering for you, in every chapter.'},
+  {photo:photoList[7],label:'And the story continues',title:'Happy Birthday, Harshini',text:'May your next chapter shine even brighter.'}
+ ];
+ const creditFrame=byId('credits-frame'),creditPlay=byId('credits-play'),creditPrev=byId('credits-prev'),creditNext=byId('credits-next'),creditProgress=[...byId('credits-progress').children];
+ function stopCredits(){window.clearTimeout(creditTimer);creditTimer=0;creditRunning=false;creditPlay.textContent=creditIndex===creditCards.length-1?'Play again':'Play credits'}
+ function showCredit(i,animate=true){
+  creditIndex=Math.max(0,Math.min(creditCards.length-1,i));const c=creditCards[creditIndex],img=byId('credits-photo');img.src=c.photo.src;img.alt=c.photo.alt;
+  byId('credits-kicker').textContent=c.label;byId('credits-card-title').textContent=c.title;byId('credits-text').textContent=c.text;creditProgress.forEach((el,j)=>el.classList.toggle('is-current',j<=creditIndex));
+  creditPrev.disabled=creditIndex===0;creditNext.disabled=creditIndex===creditCards.length-1;if(!creditRunning)creditPlay.textContent=creditIndex===creditCards.length-1?'Play again':'Play credits';
+  byId('credits-status').textContent='Scene '+(creditIndex+1)+' of '+creditCards.length;
+  if(animate&&!reducedMotion.matches){creditFrame.classList.remove('is-entering');void creditFrame.offsetWidth;creditFrame.classList.add('is-entering')}
+ }
+ function scheduleCredits(){
+  window.clearTimeout(creditTimer);if(!creditRunning||document.hidden||!premiumOpen||selected!=='credits')return;
+  creditTimer=window.setTimeout(()=>{if(!creditRunning)return;if(creditIndex>=creditCards.length-1){stopCredits();byId('credits-status').textContent='The end — until the next memory.';return}showCredit(creditIndex+1);scheduleCredits()},3000);
+ }
+ function playCredits(){if(creditIndex===creditCards.length-1)showCredit(0);creditRunning=true;creditPlay.textContent='Pause';scheduleCredits()}
+ creditPlay.addEventListener('click',()=>{if(creditRunning)stopCredits();else playCredits()});
+ creditPrev.addEventListener('click',()=>{stopCredits();showCredit(creditIndex-1)});creditNext.addEventListener('click',()=>{stopCredits();showCredit(creditIndex+1)});
+ byId('credits-replay').addEventListener('click',()=>{stopCredits();showCredit(0);if(!reducedMotion.matches)playCredits()});
+ function openPremium(name,trigger){
+  if(premiumOpen||!panels.some(p=>p.dataset.premiumPanel===name))return;
+  if(theaterOpen)closeMemoryTheater();if(chapterMenuOpen)setChapterMenu(false);
+  opener=trigger;selected=name;premiumOpen=true;document.documentElement.classList.add('premium-open');
+  pauseAutomaticClip();allBirthdayVideos.forEach(video=>{if(!video.paused)video.pause()});syncGallery();scrollMotionListeners.forEach(fn=>fn());
+  panels.forEach(panel=>panel.hidden=panel.dataset.premiumPanel!==name);
+  if(name==='rose')setupRose();
+  if(name==='stars')resetStars();
+  if(name==='credits'){stopCredits();showCredit(0,false)}
+  if(typeof dialog.showModal==='function'){try{dialog.showModal()}catch{dialog.setAttribute('open','')}}else dialog.setAttribute('open','');
+  dialog.scrollTop=0;close.focus({preventScroll:true});
+  if(name==='credits'&&!reducedMotion.matches)playCredits();
+ }
+ function finishClose(){
+  if(!premiumOpen)return;premiumOpen=false;stopCredits();document.documentElement.classList.remove('premium-open');
+  syncGallery();scrollMotionListeners.forEach(fn=>fn());syncClipPlayback();if(opener)opener.focus({preventScroll:true});
+ }
+ function closePremium(){if(dialog.open&&typeof dialog.close==='function')dialog.close();else dialog.removeAttribute('open');finishClose()}
+ document.querySelectorAll('[data-premium]').forEach(button=>button.addEventListener('click',()=>openPremium(button.dataset.premium,button)));
+ close.addEventListener('click',closePremium);dialog.addEventListener('cancel',event=>{event.preventDefault();closePremium()});dialog.addEventListener('close',finishClose);
+ dialog.addEventListener('click',event=>{if(event.target===dialog)closePremium()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCredits()});
+ reducedMotion.addEventListener('change',()=>{if(reducedMotion.matches)stopCredits()});
 })();
 
 </script>
