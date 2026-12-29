@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#f5eff9">
 <title>Happy Birthday Harshii</title>
 <link rel="icon" type="image/png" sizes="128x128" href="assets/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
@@ -43,6 +44,37 @@ body{background:radial-gradient(circle at 15% 10%,#e8efff,transparent 40%),radia
 .card img{border-radius:14px}
 button{border-radius:40px;transition:transform .2s}button:hover{transform:translateY(-3px)}
 .box{box-shadow:0 20px 50px #1d4e8922;border-radius:22px}
+
+/* Responsive finishing touches and accessible playback controls. */
+body{background:radial-gradient(ellipse at 8% 4%,#e4ecff 0,transparent 34%),radial-gradient(ellipse at 93% 15%,#fbe3ee 0,transparent 34%),#fbfaff;color:#233047}
+section{padding:clamp(3.2rem,8vw,5.5rem) clamp(1rem,4vw,2.25rem)}
+.hero{min-height:100svh;padding:2.8rem 1.2rem 3.7rem;isolation:isolate}
+.hero:before{content:"";position:absolute;width:clamp(220px,70vw,550px);aspect-ratio:1;top:50%;left:50%;transform:translate(-50%,-46%);background:radial-gradient(circle,#cfdcff88 0,#f4d9ef44 48%,transparent 72%);z-index:-1}
+.hero p{color:#5b526c;font-weight:700}
+h1 small{letter-spacing:.22em}
+h1 b{display:block;margin-top:.3rem}
+h1 span{animation-duration:3.6s;filter:drop-shadow(0 4px 5px #5a43732a)}
+@keyframes letter{50%{transform:translateY(-8px) rotate(-2deg)}}
+.card{padding:8px;box-shadow:0 24px 70px #563c7a38,0 0 0 1px #fff9}
+button{min-height:44px;line-height:1.25;background:#fff;color:#254b80;border:1px solid #8f9ac1;transition:background .2s,color .2s,transform .2s}
+button:hover,.main,button[aria-pressed="true"]{background:#254b80;color:#fff;border-color:#254b80}
+.main{box-shadow:0 12px 25px #254b8030}
+.stage{height:clamp(280px,55vw,390px);overflow:hidden}
+.gallery-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:.65rem}
+.ring img{border:3px solid white;box-shadow:0 10px 30px #18234933;backface-visibility:hidden}
+.box{max-width:620px;margin:auto;padding:clamp(1.3rem,4vw,2.4rem);border:1px solid #e9e3f1}
+#count{font-size:.85rem;font-weight:700;color:#746780;margin-bottom:.65rem}
+#q{font-size:clamp(1.2rem,4vw,1.4rem);line-height:1.4}
+#reply{color:#254b80}
+.clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(9px,2vw,18px);align-items:start}
+.clip{min-width:0;border-radius:18px;overflow:hidden;background:#191a25;box-shadow:0 14px 36px #24335b26}
+.clips video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;border-radius:0;background:#191a25}
+.clip-label{padding:.6rem .8rem;color:#fff;font-size:.84rem;font-weight:700;text-align:left}
+.wish{margin-bottom:2rem}
+.wish p{max-width:680px;margin:auto;line-height:1.9;color:#4a405c}
+@media(max-width:600px){.hero{gap:1.25rem}.stage{height:320px}.ring{width:160px;height:224px}.clips{grid-template-columns:repeat(3, minmax(0, 1fr))}.clip-label{font-size:.72rem;padding:.4rem}.clips video{aspect-ratio:9/16}.hero h1 small{font-size:.95rem}}
+@media(max-width:480px){.clips{display:flex;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 .5rem 1.4rem;scroll-padding-inline:.5rem}.clip{flex:0 0 80%;scroll-snap-align:center}.clip-label{padding:.65rem .9rem;font-size:.85rem}.gallery-controls button{padding:.65rem 1rem}}
+@media(prefers-reduced-motion:reduce){button:hover{transform:none}.float,.hero h1 span{animation:none!important}.card{transform:none!important}}
 </style>
 </head>
 <body>
@@ -59,7 +91,7 @@ button{border-radius:40px;transition:transform .2s}button:hover{transform:transl
   <div class="stage"><div class="ring" id="ring">
     <img src="assets/main.jpg" alt="Red outfit"><img src="assets/diya1.jpg" alt="Lighting lamps"><img src="assets/family.jpg" alt="At a birthday party"><img src="assets/diya2.jpg" alt="Arranging a lamp"><img src="assets/hearts.jpg" alt="Selfie with hearts"><img src="assets/photo2.jpg" alt="Selfie"><img src="assets/cake.jpg" alt="Birthday cake">
   </div></div>
-  <button onclick="spin(1)">Previous</button> <button onclick="spin(-1)">Next</button>
+  <div class="gallery-controls"><button type="button" onclick="spin(1)">Previous</button><button type="button" id="galleryToggle" aria-pressed="false">Pause gallery</button><button type="button" onclick="spin(-1)">Next</button></div>
 </section>
 
 <section>
@@ -74,10 +106,14 @@ button{border-radius:40px;transition:transform .2s}button:hover{transform:transl
 
 <section>
   <h2>Little clips</h2>
-  <div class="clips"><video src="assets/clip1.mp4" autoplay muted loop playsinline></video><video src="assets/clip2.mp4" autoplay muted loop playsinline></video><video src="assets/clip3.mp4" autoplay muted loop playsinline></video></div>
+  <div class="clips" aria-label="Birthday video clips">
+    <div class="clip"><video src="assets/clip1.mp4" muted loop playsinline controls preload="metadata" aria-label="Memory clip 1"></video><p class="clip-label">Memory 1</p></div>
+    <div class="clip"><video src="assets/clip2.mp4" muted loop playsinline controls preload="metadata" aria-label="Memory clip 2"></video><p class="clip-label">Memory 2</p></div>
+    <div class="clip"><video src="assets/clip3.mp4" muted loop playsinline controls preload="metadata" aria-label="Memory clip 3"></video><p class="clip-label">Memory 3</p></div>
+  </div>
 </section>
 
-<section>
+<section class="wish">
   <h2>My wish for you</h2>
   <p>Harshii thank you for every laugh and all the honest advice. I hope this year brings you good health and success and many reasons to smile. Your best friend is always on your side.</p>
 </section>
@@ -88,9 +124,39 @@ pics.forEach((p,k)=>p.style.transform=`rotateY(${k*step}deg) translateZ(240px)`)
 let turn=0;
 function spin(d){turn+=d*step;ring.style.transform=`translateZ(-240px) rotateY(${turn}deg)`}
 spin(0);
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>spin(-1),3500);
+const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+const galleryToggle=document.getElementById('galleryToggle');
+let galleryTimer=null;
+function setGalleryRunning(running){
+  clearInterval(galleryTimer);
+  galleryTimer=running?setInterval(()=>{if(!document.hidden)spin(-1)},3500):null;
+  galleryToggle.textContent=running?'Pause gallery':'Play gallery';
+  galleryToggle.setAttribute('aria-pressed',String(!running));
+}
+setGalleryRunning(!reduced.matches);
+galleryToggle.addEventListener('click',()=>setGalleryRunning(galleryTimer===null));
+reduced.addEventListener('change',e=>setGalleryRunning(!e.matches));
+const videos=[...document.querySelectorAll('.clips video')];
+const started=new WeakSet();
+if('IntersectionObserver' in window && !reduced.matches){
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      const video=entry.target;
+      if(entry.isIntersecting && !started.has(video) && !reduced.matches){
+        started.add(video);video.play().catch(()=>{});
+      }
+      if(!entry.isIntersecting && !video.paused)video.pause();
+    }
+  },{threshold:.55});
+  videos.forEach(v=>observer.observe(v));
+}
+videos.forEach(video=>{
+  video.addEventListener('play',()=>{started.add(video);if(!video.muted)videos.forEach(other=>{if(other!==video)other.muted=true})});
+  video.addEventListener('volumechange',()=>{if(!video.muted && video.volume>0)videos.forEach(other=>{if(other!==video)other.muted=true})});
+});
+
 const card=document.getElementById('card');
-card.onpointermove=e=>{const r=card.getBoundingClientRect();card.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*24}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*24}deg)`};
+card.onpointermove=e=>{if(reduced.matches||e.pointerType==='touch')return;const r=card.getBoundingClientRect();card.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*24}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*24}deg)`};
 card.onpointerleave=()=>card.style.transform='';
 const quiz=[
  ["What should this year bring you first?",["Big success","More travel","Peace of mind"],"Noted. Cheering for that all year."],
@@ -99,7 +165,7 @@ const quiz=[
  ["When you feel low what should your best friend do?",["Just listen","Make me laugh","Bring food"],"Done. That's a promise."],
  ["Last one - who owes the birthday treat?",["Me as the birthday girl","My best friend","Let's split it"],"Great answer. We will discuss it over cake."]];
 let n=0;const $=id=>document.getElementById(id);
-function show(){const[q,o,a]=quiz[n];$('count').textContent=`Question ${n+1} of ${quiz.length}`;$('q').textContent=q;$('reply').textContent='';$('go').hidden=true;$('opts').replaceChildren(...o.map(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{$('reply').textContent=a;$('go').hidden=false;$('go').textContent=n<quiz.length-1?'Next question':'Start again'};return b}))}
+function show(){const[q,o,a]=quiz[n];$('count').textContent=`Question ${n+1} of ${quiz.length}`;$('q').textContent=q;$('reply').textContent='';$('go').hidden=true;$('opts').replaceChildren(...o.map(t=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed','false');b.onclick=()=>{[...$('opts').children].forEach(option=>option.setAttribute('aria-pressed',String(option===b)));$('reply').textContent=a;$('go').hidden=false;$('go').textContent=n<quiz.length-1?'Next question':'Start again'};return b}))}
 $('go').onclick=()=>{n=(n+1)%quiz.length;show();const b=$('box');b.classList.remove('turn');void b.offsetWidth;b.classList.add('turn')};
 show();
 </script>
