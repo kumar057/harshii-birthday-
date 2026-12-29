@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#faf7f3">
 <meta name="description" content="A little birthday story made with love for Harshini.">
-<title>Happy Birthday Harshini — A Little Story</title>
+<title>Happy Birthday Harshini — Beyond Memories</title>
 <link rel="icon" type="image/png" sizes="128x128" href="assets/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -459,6 +459,99 @@ html.magazine-turning{scroll-behavior:auto!important;scroll-snap-type:none!impor
  html.js .slide--cover.motion-active .cover-copy .birthday-heading,html.js .slide--cover.motion-active .cover-visual.reveal{animation:none!important;opacity:1;transform:none!important}
 }
 
+
+/* BEYOND MEMORIES — original spatial art direction, no extra media or runtime CDN. */
+.silk-canvas,.silk-fallback{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.silk-fallback{background:repeating-linear-gradient(126deg,#211a38 0%,#55395b 9%,#9b6c8a 11%,#372744 15%,#281f38 24%);background-size:230% 150%;opacity:.35;mask-image:radial-gradient(ellipse at 76% 47%,#000 10%,transparent 80%);animation:liquid-silk-fallback 13s ease-in-out infinite alternate}
+@keyframes liquid-silk-fallback{0%{background-position:0% 20%;transform:scale(1.15) rotate(-5deg)}100%{background-position:85% 70%;transform:scale(1.25) rotate(4deg)}}
+.silk-canvas{opacity:.78;mask-image:linear-gradient(90deg,#0008 0%,#000 60%)}
+.silk-canvas[data-ready="true"]+.silk-fallback{opacity:.09}
+html.js .story-slide:not(.motion-active) .silk-fallback{animation-play-state:paused}
+.gallery-modes{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:0 0 18px;padding:5px;width:fit-content;max-width:100%;border:1px solid #d8c7df;border-radius:18px;background:#fffaf7b8;box-shadow:0 7px 25px #32243d0b}
+.gallery-mode{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;min-height:38px;padding:0 12px;border:1px solid transparent;border-radius:13px;background:transparent;color:#6c587b;font-size:.69rem;font-weight:800;cursor:pointer;transition:color .22s,background .22s,box-shadow .22s}
+.gallery-mode:hover{background:#eee4f0;color:#402c53}
+.gallery-mode[aria-pressed="true"]{background:#3a294f;color:#fff5e7;box-shadow:0 4px 12px #31243c35;border-color:#725982}
+.mode-symbol{font-size:.94rem;line-height:1}
+.journey-stage{transition:background .5s,box-shadow .5s}
+.spatial-room{position:absolute;inset:0;overflow:hidden;perspective:620px;perspective-origin:50% 42%;pointer-events:none;isolation:isolate}
+.room-world{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(var(--room-y,0deg)) rotateX(var(--room-x,0deg));transition:transform .35s ease-out}
+.room-back{position:absolute;left:20%;right:20%;top:9%;bottom:29%;border:1px solid #e3c0a23b;background:radial-gradient(ellipse at 50% 8%,#dbb1d15b,transparent 55%),linear-gradient(135deg,#51405a,#21162f);box-shadow:inset 0 0 75px #110b22a0;border-radius:5px}
+.room-side{position:absolute;top:9%;bottom:29%;width:49%;background:repeating-linear-gradient(90deg,transparent 0 24%,#f4d0ba20 24.3% 24.6%,transparent 25%),linear-gradient(180deg,#78587657,#23192f80);border:1px solid #e8bd9c45;transform-style:preserve-3d}
+.room-side--left{right:80%;transform-origin:right center;transform:rotateY(52deg)}
+.room-side--right{left:80%;transform-origin:left center;transform:rotateY(-52deg)}
+.room-floor{position:absolute;width:160%;height:70%;left:-30%;top:65%;transform-origin:50% 0;transform:rotateX(67deg);background:repeating-linear-gradient(0deg,transparent 0 15%,#e4c59e25 15.3% 15.7%,transparent 16%),repeating-linear-gradient(90deg,transparent 0 11%,#e4c59e30 11.3% 11.7%,transparent 12%),linear-gradient(#90719247,#1a1426c7);box-shadow:inset 0 0 40px #201529}
+.room-ceiling{position:absolute;top:-12%;left:20%;right:20%;height:40%;transform-origin:bottom center;transform:rotateX(-63deg);border:1px solid #dfbba04a;background:repeating-linear-gradient(90deg,#f7d4ab08 0 20%,#ffdcac90 20.2% 20.6%,transparent 21%);box-shadow:0 10px 32px #e7a7bd22}
+.room-pedestal{position:absolute;left:50%;bottom:17%;width:68%;height:16%;transform:translateX(-50%) rotateX(65deg);border-radius:50%;border:1px solid #e2bda475;background:radial-gradient(ellipse,#e8bad037,#5d446b60 62%,#31233e);box-shadow:0 0 30px #cf9eaf66,0 18px 0 #191126}
+.journey-stage[data-gallery-mode="museum"] .universe-nebula{opacity:.3;animation:none}
+.journey-stage[data-gallery-mode="museum"] .journey-card{padding:7px;border-radius:9px;background:linear-gradient(135deg,#fbedda,#ae8669 70%,#f9dec0);border:1px solid #fff0c9;box-shadow:0 10px 34px #170b22b8,0 0 0 2px #3f2936}
+.journey-stage[data-gallery-mode="museum"] .journey-card img{border-radius:4px}
+.journey-viewport{z-index:2}
+.journey-counter{z-index:4}
+.journey-orbit,.universe-orbit{z-index:1}
+.gallery-reflections{position:absolute;inset:0;perspective:680px;perspective-origin:50% 43%;opacity:0;transition:opacity .5s;pointer-events:none;visibility:hidden;z-index:1;overflow:hidden}
+.gallery-reflections img{position:absolute;top:21%;width:31%;height:51%;object-fit:cover;padding:3px;background:linear-gradient(135deg,#bfa3e8,#402768);border:1px solid #d9c4ff;box-shadow:0 0 22px #d4b5ff4a;opacity:var(--echo-opacity);transform:translateZ(var(--echo-z)) rotateY(var(--echo-turn));transform-origin:center;border-radius:9px}
+.gallery-reflections img:nth-child(odd){left:var(--echo-left)}
+.gallery-reflections img:nth-child(even){right:var(--echo-left)}
+.journey-stage[data-gallery-mode="hologram"]{background:radial-gradient(ellipse at 50% 47%,#344e73 0,#252750 42%,#130f2b 86%);box-shadow:0 28px 80px #1f2c673b,inset 0 0 0 1px #8ed3ff78}
+.journey-stage[data-gallery-mode="hologram"] .spatial-room{opacity:.44}
+.journey-stage[data-gallery-mode="hologram"] .room-back{background:linear-gradient(160deg,#253059,#110f27);border-color:#91d6ff80}
+.journey-stage[data-gallery-mode="hologram"] .journey-card{border:1px solid #bbecff;background:linear-gradient(130deg,#bfeeff80,#8f78ce45);box-shadow:0 0 28px #88d8fe8a,0 12px 36px #060b2d80}
+.journey-stage[data-gallery-mode="hologram"] .journey-card:before{position:absolute;inset:6px;content:"";border:1px solid #c3f5ff60;border-radius:11px;background:repeating-linear-gradient(180deg,transparent 0 5px,#cbeeff17 5px 6px);z-index:1;pointer-events:none}
+.journey-stage[data-gallery-mode="hologram"] .journey-card:after{content:"";position:absolute;inset:-35% -65%;z-index:1;pointer-events:none;background:linear-gradient(122deg,transparent 31%,#bfecff12 42%,#f8eeff70 49%,#b9e8ff13 56%,transparent 66%);transform:translateX(-33%);animation:hologram-glint 3s ease-in-out infinite}
+@keyframes hologram-glint{0%{transform:translateX(-40%);opacity:0}32%{opacity:.85}74%,100%{transform:translateX(40%);opacity:0}}
+.journey-stage[data-gallery-mode="hologram"] .journey-orbit{border-color:#9cecff8c;box-shadow:0 0 45px #70d1ff80,inset 0 0 30px #85c6ff33}
+.journey-stage[data-gallery-mode="infinity"]{background:radial-gradient(ellipse,#3e315a,#1d1530 58%,#100c1d);box-shadow:0 28px 80px #2a1b513e,inset 0 0 0 1px #c7a7ff65}
+.journey-stage[data-gallery-mode="infinity"] .gallery-reflections{opacity:1;visibility:visible;animation:infinity-breathe 5s ease-in-out infinite}
+.journey-stage[data-gallery-mode="infinity"] .room-world{transform:rotateY(var(--room-y,0deg)) rotateX(var(--room-x,0deg)) translateZ(34px)}
+.journey-stage[data-gallery-mode="infinity"] .room-back{background:repeating-linear-gradient(90deg,#37304b80 0 9%,#ac8eea35 9% 9.4%,transparent 10%),linear-gradient(145deg,#281b44,#120b27);border-color:#c3a6ff60}
+.journey-stage[data-gallery-mode="infinity"] .journey-card{box-shadow:0 0 30px #bb9aff8c,0 20px 60px #0f051d9e;border-color:#e7d3ff;background:linear-gradient(140deg,#fff3fd,#ba9fdf)}
+@keyframes infinity-breathe{0%,100%{transform:scale(.97)}50%{transform:scale(1.07)}}
+html.js .story-slide:not(.motion-active) .gallery-reflections,html.js .story-slide:not(.motion-active) .journey-card:after{animation-play-state:paused}
+.memory-theater[data-gallery-mode="hologram"]{background:radial-gradient(ellipse at 50% 42%,#344d77,#1e1a42 55%,#111020)}
+.memory-theater[data-gallery-mode="hologram"] .theater-image-frame{box-shadow:inset 0 0 25px #7ecfff26;border:1px solid #70c8ff55;border-radius:18px}
+.memory-theater[data-gallery-mode="infinity"]{background:radial-gradient(ellipse,#4b356f,#231732 55%,#120c20)}
+.memory-theater[data-gallery-mode="infinity"] .theater-stage .gallery-reflections{opacity:.8;visibility:visible}
+.memory-theater .theater-stage .gallery-reflections img{top:20%;height:60%;width:23%}
+.theater-image-frame{z-index:2}
+/* A real circular portal conceals the chapter change at its midpoint. */
+.magazine-turn .magazine-leaf{opacity:0;animation:none!important}
+.chapter-portal{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse,hsl(var(--portal-hue,279) 50% 35%),#151020 56%,#0d0918 95%);clip-path:circle(0% at 50% 50%);opacity:0;overflow:hidden;transform-style:preserve-3d}
+.portal-tunnel{position:relative;display:grid;place-items:center;width:min(82vw,82vh);aspect-ratio:1;perspective:800px;transform-style:preserve-3d}
+.portal-ring{position:absolute;inset:var(--ring-inset);border-radius:50%;border:1px solid hsl(var(--portal-hue,279) 78% 85% / .74);box-shadow:0 0 23px hsl(var(--portal-hue,279) 78% 70% / .38),inset 0 0 24px hsl(var(--portal-hue,279) 75% 66% / .19);transform:translateZ(var(--ring-depth));background:conic-gradient(from 20deg,transparent 10%,#ffdba343 36%,transparent 54%,#fff1c359 73%,transparent 90%)}
+.portal-ring:after{content:"";position:absolute;inset:6px;border:1px dashed #ffe8c474;border-radius:50%}
+.magazine-turn.is-turning .chapter-portal{animation:portal-open .76s cubic-bezier(.45,.04,.24,1) both}
+.magazine-turn.is-turning .portal-tunnel{animation:portal-fly .76s cubic-bezier(.5,.02,.22,1) both}
+.magazine-turn.is-turning.turn-backward .portal-tunnel{animation-name:portal-fly-back}
+@keyframes portal-open{0%{clip-path:circle(0% at 50% 50%);opacity:0}42%,54%{clip-path:circle(105% at 50% 50%);opacity:1}100%{clip-path:circle(0% at 50% 50%);opacity:0}}
+@keyframes portal-fly{0%{transform:scale(.18) rotate(-35deg) rotateY(-20deg)}52%{transform:scale(1.2) rotate(12deg)}100%{transform:scale(3.6) rotate(45deg)}}
+@keyframes portal-fly-back{0%{transform:scale(.18) rotate(35deg) rotateY(20deg)}52%{transform:scale(1.2) rotate(-12deg)}100%{transform:scale(3.6) rotate(-45deg)}}
+/* Personalized constellation, compact enough to keep the wish readable on a phone. */
+.constellation-panel{position:relative;isolation:isolate;width:100%;max-width:620px;height:clamp(105px,16vw,155px);margin:0 auto 22px;overflow:hidden;border:1px solid #aa8fae8f;border-radius:17px;background:radial-gradient(ellipse at 50% 30%,#4e345b,#231a38 58%,#151121 100%);box-shadow:inset 0 0 45px #c5a8db18,0 10px 25px #22182c26}
+.constellation-panel canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.constellation-fallback{position:absolute;inset:0;display:grid;place-items:center;color:#ffe4bc;font:600 clamp(2rem,7vw,4rem)/1 "Cormorant Garamond",Georgia,serif;text-shadow:0 0 18px #fff3db80;letter-spacing:.17em}
+.constellation-panel[data-ready="true"] .constellation-fallback{display:none}
+@media(max-width:820px){
+ .gallery-grid{gap:0}
+ .gallery-modes{grid-row:3;justify-self:center;margin:0 auto 13px;flex-wrap:nowrap;padding:4px;gap:3px}
+ .gallery-mode{padding:0 9px;min-height:38px;font-size:.66rem}
+ .journey-stage{grid-row:4}
+ .memory-caption{grid-row:5}
+ .gallery-controls{grid-row:6}
+ .journey-dots{grid-row:7}
+ .journey-hint{grid-row:8}
+ .memory-explore{grid-row:9}
+ .constellation-panel{height:clamp(90px,28vw,132px);margin-bottom:15px}
+ .silk-canvas{mask-image:linear-gradient(180deg,#0006,#000)}
+ .room-floor{top:70%}.room-world{transform:none}
+ .gallery-reflections img{width:36%}
+}
+@media(max-width:360px){.gallery-mode{gap:4px;padding-inline:7px;font-size:.61rem}.constellation-panel{height:88px}}
+@media(prefers-reduced-motion:reduce){
+ .silk-fallback,.gallery-reflections,.journey-card:after{animation:none!important}
+ .room-world,.journey-stage,.gallery-reflections{transition:none!important}
+ .magazine-turn{display:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -480,7 +573,7 @@ html.magazine-turning{scroll-behavior:auto!important;scroll-snap-type:none!impor
 </nav>
 <main id="story">
   <section class="story-slide slide--cover" id="welcome" aria-labelledby="welcome-title">
-    <div class="landing-atmosphere" aria-hidden="true"><div class="cinema-sweep"></div><div class="cinema-grain"></div>
+    <div class="landing-atmosphere" aria-hidden="true"><canvas id="silk-canvas" class="silk-canvas"></canvas><div class="silk-fallback"></div><div class="cinema-sweep"></div><div class="cinema-grain"></div>
       <span class="landing-light landing-light--lavender"></span><span class="landing-light landing-light--rose"></span>
       <span class="landing-star landing-star--one"></span><span class="landing-star landing-star--two"></span><span class="landing-star landing-star--three"></span>
     </div>
@@ -498,9 +591,9 @@ html.magazine-turning{scroll-behavior:auto!important;scroll-snap-type:none!impor
   </div></section>
 
   <section class="story-slide slide--memories" id="memories" aria-labelledby="memories-title"><div class="slide-ambience ambience--memory" aria-hidden="true"><span class="ambience-glow"></span><span class="ambience-orb ambience-orb--a"></span><span class="ambience-orb ambience-orb--b"></span><span class="ambience-spark ambience-spark--a"></span><span class="ambience-spark ambience-spark--b"></span></div><div class="slide-inner gallery-grid">
-    <figure class="journey-stage reveal" id="journey-stage" aria-roledescription="carousel" aria-label="Rotating photo memories">
+    <figure class="journey-stage reveal" id="journey-stage" data-gallery-mode="museum" aria-roledescription="carousel" aria-label="Rotating photo memories">
       <div class="universe-stars" aria-hidden="true"></div><div class="universe-nebula" aria-hidden="true"></div><div class="journey-orbit" aria-hidden="true"></div><div class="universe-orbit" aria-hidden="true"></div>
-      <div class="journey-viewport">
+      <div class="spatial-room" aria-hidden="true"><div class="room-world"><div class="room-back"></div><div class="room-side room-side--left"></div><div class="room-side room-side--right"></div><div class="room-ceiling"></div><div class="room-floor"></div><div class="room-pedestal"></div></div></div><div class="gallery-reflections" id="gallery-reflections" aria-hidden="true"></div><div class="journey-viewport">
         <div class="journey-rotor" id="journey-rotor">
           <div class="journey-card journey-card--fallback"><img src="assets/main.jpg" alt="Harshini in a red outfit"></div>
         </div>
@@ -510,7 +603,11 @@ html.magazine-turning{scroll-behavior:auto!important;scroll-snap-type:none!impor
     <div class="memory-copy reveal">
       <p class="eyebrow">01 / The little moments</p>
       <h2 class="motion-title" id="memories-title">A journey through <em>our moments.</em></h2>
-      <div class="memory-caption" id="memory-caption" aria-live="off" aria-atomic="true">
+      <div class="gallery-modes" role="group" aria-label="Memory environment">
+        <button class="gallery-mode" type="button" id="mode-museum" aria-pressed="true"><span class="mode-symbol" aria-hidden="true">▥</span> Museum</button>
+        <button class="gallery-mode" type="button" id="mode-hologram" aria-pressed="false"><span class="mode-symbol" aria-hidden="true">◇</span> Hologram</button>
+        <button class="gallery-mode" type="button" id="mode-infinity" aria-pressed="false"><span class="mode-symbol" aria-hidden="true">∞</span> Infinity</button>
+      </div><div class="memory-caption" id="memory-caption" aria-live="off" aria-atomic="true">
         <p class="memory-kicker" id="memory-kicker">A little color</p>
         <h3 id="memory-title">Joy in every shade</h3>
         <p class="lead" id="memory-description">A favorite portrait, saved for a day worth celebrating.</p>
@@ -549,14 +646,14 @@ html.magazine-turning{scroll-behavior:auto!important;scroll-snap-type:none!impor
     <div class="quiz-card reveal" id="quiz-card" data-tilt><p class="question-count" id="question-count" aria-live="polite"></p><h3 id="question"></h3><div class="answer-list" id="answer-list"></div><p class="quiz-reply" id="quiz-reply" aria-live="polite"></p><button class="button quiz-next" id="quiz-next" type="button" hidden>Next question <span class="button-arrow" aria-hidden="true">→</span></button></div>
   </div></section>
 
-  <section class="story-slide slide--wish" id="wish" aria-labelledby="wish-title"><div class="slide-ambience ambience--wish" aria-hidden="true"><span class="ambience-glow"></span><span class="ambience-orb ambience-orb--a"></span><span class="ambience-orb ambience-orb--b"></span><span class="ambience-spark ambience-spark--a"></span><span class="ambience-spark ambience-spark--b"></span></div><div class="slide-inner wish-inner"><div class="wish-paper reveal" data-tilt><div class="wish-ornament reveal" aria-hidden="true"></div><p class="eyebrow reveal">05 / With all my love</p><h2 class="reveal motion-title" id="wish-title">May your next chapter shine</h2><p class="wish-letter reveal">Harshini, thank you for every laugh and all the honest advice. I hope this year brings you good health, success, and many reasons to smile. Your best friend is always on your side.</p><p class="wish-signature reveal">Always cheering for you</p><a class="button button--light replay-button reveal" href="#welcome">Read the story again <span class="button-arrow" aria-hidden="true">↗</span></a></div></div></section>
+  <section class="story-slide slide--wish" id="wish" aria-labelledby="wish-title"><div class="slide-ambience ambience--wish" aria-hidden="true"><span class="ambience-glow"></span><span class="ambience-orb ambience-orb--a"></span><span class="ambience-orb ambience-orb--b"></span><span class="ambience-spark ambience-spark--a"></span><span class="ambience-spark ambience-spark--b"></span></div><div class="slide-inner wish-inner"><div class="wish-paper reveal" data-tilt><div class="constellation-panel" id="constellation-panel"><span class="constellation-fallback" aria-hidden="true">HARSHINI</span><canvas id="constellation-canvas" role="img" aria-label="A star constellation spelling Harshini">HARSHINI</canvas></div><div class="wish-ornament reveal" aria-hidden="true"></div><p class="eyebrow reveal">05 / With all my love</p><h2 class="reveal motion-title" id="wish-title">May your next chapter shine</h2><p class="wish-letter reveal">Harshini, thank you for every laugh and all the honest advice. I hope this year brings you good health, success, and many reasons to smile. Your best friend is always on your side.</p><p class="wish-signature reveal">Always cheering for you</p><a class="button button--light replay-button reveal" href="#welcome">Read the story again <span class="button-arrow" aria-hidden="true">↗</span></a></div></div></section>
 </main>
 <dialog class="memory-theater" id="memory-theater" aria-labelledby="theater-title" aria-describedby="theater-description">
   <div class="theater-top"><span class="theater-number" id="theater-number">01 / 07</span><button class="theater-close" id="theater-close" aria-label="Close full-screen memory" type="button">×</button></div>
-  <div class="theater-stage" id="theater-stage"><div class="theater-orbit" aria-hidden="true"></div><div class="theater-image-frame"><img src="assets/main.jpg" alt="Harshini in a red outfit" id="theater-image"></div></div>
+  <div class="theater-stage" id="theater-stage"><div class="theater-orbit" aria-hidden="true"></div><div class="gallery-reflections" id="theater-reflections" aria-hidden="true"></div><div class="theater-image-frame"><img src="assets/main.jpg" alt="Harshini in a red outfit" id="theater-image"></div></div>
   <div class="theater-bottom"><div class="theater-caption"><p class="theater-kicker" id="theater-kicker">A little color</p><h2 id="theater-title">Joy in every shade</h2><p id="theater-description">A favorite portrait, saved for a day worth celebrating.</p></div><div class="theater-controls"><button type="button" id="theater-prev" aria-label="Previous full-screen memory">←</button><button type="button" id="theater-next" aria-label="Next full-screen memory">→</button></div></div>
 </dialog>
-<div id="magazine-turn" class="magazine-turn" aria-hidden="true"><div class="magazine-leaf"></div></div>
+<div id="magazine-turn" class="magazine-turn" aria-hidden="true"><div class="magazine-leaf"></div><div class="chapter-portal"><div class="portal-tunnel"><span class="portal-ring" style="--ring-inset:4%;--ring-depth:0px"></span><span class="portal-ring" style="--ring-inset:13%;--ring-depth:-37px"></span><span class="portal-ring" style="--ring-inset:22%;--ring-depth:-74px"></span><span class="portal-ring" style="--ring-inset:31%;--ring-depth:-111px"></span><span class="portal-ring" style="--ring-inset:40%;--ring-depth:-148px"></span></div></div></div>
 <div class="story-controls" aria-label="Slide controls"><button class="story-control" id="previous-slide" type="button" aria-label="Previous slide" disabled>↑</button><button class="story-control" id="next-slide" type="button" aria-label="Next slide">↓</button></div>
 <script>
 document.documentElement.classList.add('js');
@@ -585,7 +682,7 @@ function goToSlide(index){
  if(next===activeSlide||reducedMotion.matches){jump();return}
  turnInProgress=true;document.documentElement.classList.add('magazine-turning');
  if(next<activeSlide)magazineTurn.classList.add('turn-backward');else magazineTurn.classList.remove('turn-backward');
- magazineTurn.classList.add('is-turning');
+ magazineTurn.style.setProperty('--portal-hue',[283,267,315,223,46,298][next]);magazineTurn.classList.add('is-turning');
  window.setTimeout(jump,340);
  window.setTimeout(()=>{magazineTurn.classList.remove('is-turning','turn-backward');document.documentElement.classList.remove('magazine-turning');turnInProgress=false},780);
 }
@@ -634,6 +731,45 @@ dotsHolder.replaceChildren(...memoryDots);
 function updateRadius(){stage.style.setProperty('--radius',Math.max(90,Math.min(228,stage.clientWidth*.37))+'px')}
 updateRadius();
 if('ResizeObserver'in window)new ResizeObserver(updateRadius).observe(stage);else window.addEventListener('resize',updateRadius);
+
+// Spatial gallery: real perspective walls, optical reflections and user-selectable modes.
+const galleryModes=['museum','hologram','infinity'];
+let galleryMode='museum';
+const modeButtons=galleryModes.map(mode=>document.getElementById('mode-'+mode));
+const galleryReflections=document.getElementById('gallery-reflections'),theaterReflections=document.getElementById('theater-reflections');
+function makeReflections(holder){
+ return Array.from({length:6},(_,index)=>{
+  const image=document.createElement('img'),depth=Math.floor(index/2);
+  image.alt='';image.setAttribute('aria-hidden','true');image.decoding='async';image.draggable=false;
+  image.style.setProperty('--echo-opacity',String(.45-depth*.105));
+  image.style.setProperty('--echo-z',(-45-depth*153)+'px');
+  image.style.setProperty('--echo-turn',((index%2?1:-1)*(49-depth*7))+'deg');
+  image.style.setProperty('--echo-left',(3+depth*16)+'%');
+  holder.append(image);return image;
+ });
+}
+const reflections=makeReflections(galleryReflections),theaterEchoes=makeReflections(theaterReflections);
+function updateReflections(){
+ if(galleryMode!=='infinity')return;
+ const src=memories[memoryIndex].src;
+ [...reflections,...theaterEchoes].forEach(image=>{if(image.getAttribute('src')!==src)image.setAttribute('src',src)});
+}
+function setGalleryMode(mode){
+ if(!galleryModes.includes(mode))return;
+ galleryMode=mode;stage.setAttribute('data-gallery-mode',mode);
+ document.getElementById('memory-theater').setAttribute('data-gallery-mode',mode);
+ modeButtons.forEach((button,index)=>button.setAttribute('aria-pressed',String(galleryModes[index]===mode)));updateReflections();
+}
+modeButtons.forEach((button,index)=>button.addEventListener('click',()=>setGalleryMode(galleryModes[index])));
+setGalleryMode('museum');
+stage.addEventListener('pointermove',event=>{
+ if(reducedMotion.matches||event.pointerType==='touch')return;
+ const r=stage.getBoundingClientRect();
+ stage.style.setProperty('--room-y',((event.clientX-r.left)/Math.max(1,r.width)-.5)*7+'deg');
+ stage.style.setProperty('--room-x',(.5-(event.clientY-r.top)/Math.max(1,r.height))*5+'deg');
+});
+stage.addEventListener('pointerleave',()=>{stage.style.setProperty('--room-y','0deg');stage.style.setProperty('--room-x','0deg')});
+
 function renderMemory(animate=true){
   memoryIndex=((rotationIndex%memories.length)+memories.length)%memories.length;
   const memory=memories[memoryIndex];rotor.style.setProperty('--turn',-rotationIndex*memoryStep+'deg');
@@ -641,7 +777,7 @@ function renderMemory(animate=true){
   memoryCards.forEach((card,index)=>{let distance=Math.abs(index-memoryIndex);distance=Math.min(distance,memories.length-distance);card.tabIndex=distance===0?0:-1;card.style.pointerEvents=distance<=1?'auto':'none';if(distance>1)card.setAttribute('aria-hidden','true');else card.removeAttribute('aria-hidden');card.setAttribute('aria-current',String(index===memoryIndex))});
   memoryDots.forEach((dot,index)=>dot.setAttribute('aria-current',String(index===memoryIndex)));
   if(animate&&!reducedMotion.matches)memoryCaption.animate([{opacity:.3,transform:'perspective(800px) translate3d(0,8px,-12px) rotateX(5deg)'},{opacity:1,transform:'perspective(800px) translate3d(0,0,0) rotateX(0)'}],{duration:320,easing:'ease-out'});
-  if(theaterOpen)renderTheater(animate);
+  updateReflections();if(theaterOpen)renderTheater(animate);
 }
 function syncGallery(){
   window.clearInterval(galleryTimer);
@@ -739,8 +875,108 @@ const quiz=[
 let questionIndex=0;const byId=id=>document.getElementById(id);
 function showQuestion(){const[prompt,choices,response]=quiz[questionIndex];byId('question-count').textContent=`Question ${questionIndex+1} of ${quiz.length}`;byId('question').textContent=prompt;byId('quiz-reply').textContent='';byId('quiz-reply').classList.remove('answer-reveal');byId('quiz-next').hidden=true;byId('answer-list').replaceChildren(...choices.map(choice=>{const button=document.createElement('button');button.className='answer-button';button.type='button';button.textContent=choice;button.setAttribute('aria-pressed','false');button.addEventListener('click',()=>{[...byId('answer-list').children].forEach(item=>item.setAttribute('aria-pressed',String(item===button)));byId('quiz-reply').textContent=response;byId('quiz-reply').classList.remove('answer-reveal');void byId('quiz-reply').offsetWidth;byId('quiz-reply').classList.add('answer-reveal');byId('quiz-next').hidden=false;byId('quiz-next').innerHTML=questionIndex<quiz.length-1?'Next question <span class="button-arrow" aria-hidden="true">→</span>':'Start again <span class="button-arrow" aria-hidden="true">↻</span>'});return button}))}
 byId('quiz-next').addEventListener('click',()=>{questionIndex=(questionIndex+1)%quiz.length;showQuestion();const card=byId('quiz-card');if(!reducedMotion.matches)card.animate([{transform:'perspective(1100px) rotateY(0) translateZ(0)',opacity:.8},{transform:'perspective(1100px) rotateY(14deg) translateZ(12px)',opacity:.9},{transform:'perspective(1100px) rotateY(0) translateZ(0)',opacity:1}],{duration:500,easing:'ease-out'})});showQuestion();
+
+// Responsive procedural silk: an original moving height field lit as velvet/satin.
+// Render only while the landing chapter is in view, with a bounded pixel budget.
+(function initSilk(){
+ const canvas=document.getElementById('silk-canvas'),cover=document.getElementById('welcome');
+ if(!canvas||typeof canvas.getContext!=='function')return;
+ let gl;try{gl=canvas.getContext('webgl',{alpha:true,antialias:false,powerPreference:'low-power',preserveDrawingBuffer:false})}catch{return}
+ if(!gl)return;
+ const vertex='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+ const fragment=`
+ precision mediump float;
+ uniform vec2 resolution;uniform vec2 pointer;uniform float time;uniform float scroll;
+ float cloth(vec2 p){
+  p.x+=.17*sin(p.y*4.1+time*.27)+.10*sin(p.y*8.1-time*.4);
+  p.y+=.14*sin(p.x*2.8+time*.19);
+  float a=sin(11.0*p.x+3.3*sin(p.y*2.8)+time*.44+scroll*1.3);
+  float b=sin(19.0*p.x-4.2*p.y+2.0*sin(4.0*p.y-time*.24));
+  return .59*a+.23*b+.14*sin(29.0*p.x+2.0*p.y);
+ }
+ void main(){
+  vec2 uv=gl_FragCoord.xy/resolution;
+  vec2 p=(uv-.5)*vec2(resolution.x/resolution.y,1.);
+  p+=(pointer-.5)*.17;
+  p=mat2(.83,-.557,.557,.83)*p;
+  p.x+=.07*sin(uv.y*5.+time*.17);
+  float h=cloth(p), dx=(cloth(p+vec2(.003,0.))-h)/.003,dy=(cloth(p+vec2(0.,.003))-h)/.003;
+  vec3 n=normalize(vec3(-dx*.08,-dy*.08,1.));
+  vec3 light=normalize(vec3(-.65,.42,.75));
+  float diffuse=max(dot(n,light),0.);
+  float silk=pow(diffuse,6.)*.55+pow(max(0.,dot(n,normalize(vec3(.75,-.25,.7)))),17.)*.33;
+  vec3 color=mix(vec3(.085,.055,.155),vec3(.33,.19,.36),smoothstep(-.95,.95,h));
+  color+=vec3(.55,.34,.40)*(diffuse*.23+silk);
+  color+=vec3(.27,.17,.34)*pow(diffuse,3.)*.25;
+  float vignette=1.-smoothstep(.2,.91,length(uv-vec2(.65,.5)));
+  gl_FragColor=vec4(color*(.72+.34*vignette),.85);
+ }`;
+ function compile(kind,source){const sh=gl.createShader(kind);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){gl.deleteShader(sh);return null}return sh}
+ const vs=compile(gl.VERTEX_SHADER,vertex),fs=compile(gl.FRAGMENT_SHADER,fragment);
+ if(!vs||!fs)return;
+ const program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))return;
+ gl.useProgram(program);const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ const attribute=gl.getAttribLocation(program,'a');gl.enableVertexAttribArray(attribute);gl.vertexAttribPointer(attribute,2,gl.FLOAT,false,0,0);
+ const res=gl.getUniformLocation(program,'resolution'),ptr=gl.getUniformLocation(program,'pointer'),time=gl.getUniformLocation(program,'time'),scroll=gl.getUniformLocation(program,'scroll');
+ let visible=false,frame=0,px=.5,py=.5,tx=.5,ty=.5,started=0,lost=false;
+ function size(){const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight),scale=Math.min(1,720/Math.max(w,h));canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));gl.viewport(0,0,canvas.width,canvas.height)}
+ function draw(t){
+  frame=0;if(lost)return;if(!started)started=t;
+  px+=(tx-px)*.055;py+=(ty-py)*.055;
+  const elapsed=reducedMotion.matches?0:(t-started)*.001;
+  gl.uniform2f(res,canvas.width,canvas.height);gl.uniform2f(ptr,px,py);gl.uniform1f(time,elapsed);
+  gl.uniform1f(scroll,Math.min(1,Math.max(0,-cover.getBoundingClientRect().top/Math.max(1,cover.clientHeight))));
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);canvas.setAttribute('data-ready','true');
+  if(visible&&!document.hidden&&!reducedMotion.matches)frame=requestAnimationFrame(draw);
+ }
+ function sync(){if(frame){cancelAnimationFrame(frame);frame=0}if(visible&&!document.hidden&&!lost)frame=requestAnimationFrame(draw)}
+ function resize(){if(lost)return;size();if(visible&&!frame)sync()}
+ cover.addEventListener('pointermove',event=>{if(reducedMotion.matches)return;const r=cover.getBoundingClientRect();tx=Math.min(1,Math.max(0,(event.clientX-r.left)/r.width));ty=1-Math.min(1,Math.max(0,(event.clientY-r.top)/r.height))},{passive:true});
+ cover.addEventListener('pointerleave',()=>{tx=ty=.5});
+ canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();lost=true;canvas.removeAttribute('data-ready');if(frame)cancelAnimationFrame(frame);frame=0});
+ size();new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);sync()},{threshold:.01}).observe(cover);
+ window.addEventListener('resize',resize,{passive:true});document.addEventListener('visibilitychange',sync);reducedMotion.addEventListener('change',sync);
+})();
+// An accessible star map: each letter is drawn from original connected star paths.
+(function initConstellation(){
+ const canvas=document.getElementById('constellation-canvas'),panel=document.getElementById('constellation-panel');
+ if(!canvas||typeof canvas.getContext!=='function')return;
+ const ctx=canvas.getContext('2d');if(!ctx)return;
+ const letters={
+ H:[[[0,0],[0,.5],[0,1]],[[1,0],[1,.5],[1,1]],[[0,.5],[.5,.5],[1,.5]]],
+ A:[[[0,1],[.5,0],[1,1]],[[.23,.58],[.5,.58],[.77,.58]]],
+ R:[[[0,1],[0,.5],[0,0],[.72,0],[1,.22],[.72,.5],[0,.5]],[[.45,.5],[1,1]]],
+ S:[[[1,0],[.27,0],[0,.23],[.27,.48],[.75,.52],[1,.77],[.73,1],[0,1]]],
+ I:[[[0,0],[1,0]],[[.5,0],[.5,.5],[.5,1]],[[0,1],[1,1]]],
+ N:[[[0,1],[0,0],[.5,.5],[1,1],[1,0]]]
+ };
+ const word='HARSHINI',paths=[];[...word].forEach((letter,index)=>letters[letter].forEach(path=>paths.push(path.map(([x,y])=>[index*1.38+x,y]))));
+ let visible=false,frame=0,begin=null,w=0,h=0,dpr=1;
+ function resize(){const r=panel.getBoundingClientRect();w=Math.max(1,r.width);h=Math.max(1,r.height);dpr=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+ function draw(t){
+  frame=0;if(begin===null)begin=t;
+  const progress=reducedMotion.matches?1:Math.min(1,(t-begin)/1500);
+  ctx.clearRect(0,0,w,h);
+  for(let i=0;i<58;i++){const x=((i*71.37+11)%101)/101*w,y=((i*37.79+7)%103)/103*h;ctx.fillStyle='rgba(240,222,253,'+(.14+(i%6)*.075)+')';ctx.beginPath();ctx.arc(x,y,i%11===0?1.3:.6,0,Math.PI*2);ctx.fill()}
+  const span=7*1.38+1,unit=Math.min(w*.83/span,h*.46*1.25),left=(w-span*unit)/2,top=(h-unit*1.25)/2;
+  const point=([x,y])=>[left+x*unit,top+y*unit*1.25];
+  paths.forEach((path,index)=>{
+   const reveal=Math.max(0,Math.min(1,progress*1.8-index/paths.length*.8));if(reveal<=0)return;
+   ctx.beginPath();path.forEach((node,j)=>{const [x,y]=point(node);if(j===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});
+   ctx.strokeStyle='rgba(239,201,160,'+(reveal*.65)+')';ctx.lineWidth=Math.max(.65,unit*.027);ctx.stroke();
+   path.forEach(node=>{const[x,y]=point(node);ctx.shadowColor='#ffdeb1';ctx.shadowBlur=8;ctx.fillStyle='rgba(255,242,217,'+reveal+')';ctx.beginPath();ctx.arc(x,y,Math.max(1.1,unit*.052),0,Math.PI*2);ctx.fill();ctx.shadowBlur=0});
+  });
+  if(progress>0)panel.setAttribute('data-ready','true');
+  if(progress<1&&visible&&!document.hidden)frame=requestAnimationFrame(draw);
+ }
+ function restart(){if(frame){cancelAnimationFrame(frame);frame=0}if(visible&&!document.hidden){begin=null;frame=requestAnimationFrame(draw)}}
+ resize();new IntersectionObserver(entries=>{const next=entries.some(e=>e.isIntersecting);if(next!==visible){visible=next;restart()}},{threshold:.3}).observe(panel);
+ window.addEventListener('resize',()=>{resize();if(visible)restart()},{passive:true});document.addEventListener('visibilitychange',restart);reducedMotion.addEventListener('change',restart);
+})();
+
 </script>
 </body>
 </html>
+
 
 
