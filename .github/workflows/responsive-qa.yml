@@ -182,7 +182,7 @@ jobs:
           # Wait for the project’s Git integration to serve the expected edition.
           ready=0
           for attempt in $(seq 1 18); do
-            if curl -fsSL --compressed "$url" -o /tmp/birthday-production.html && grep -q 'content="quality-final-3"' /tmp/birthday-production.html; then ready=1; break; fi
+            if curl -fsSL --compressed "$url" -o /tmp/birthday-production.html && grep -q 'content="quality-final-4"' /tmp/birthday-production.html; then ready=1; break; fi
             sleep 5
           done
           if [ "$ready" != 1 ]; then echo 'Vercel production version not yet ready; local audit remains valid.'; exit 0; fi
