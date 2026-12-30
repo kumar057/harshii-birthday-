@@ -123,6 +123,7 @@ jobs:
               # axe-core audit of the landing page and representative interactive states.
               page.add_script_tag(path=os.path.join(os.environ['RUNNER_TEMP'],'birthday-audit','node_modules','axe-core','axe.min.js'))
               def audit(name):
+                  page.wait_for_timeout(150)
                   result=page.evaluate('''async () => await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})''')
                   issues=[{'id':v['id'],'impact':v['impact'],'nodes':[str(n['target']) for n in v['nodes']]} for v in result['violations']]
                   print(f'AXE {name}: {len(issues)} rules violated: {issues}',flush=True)
@@ -167,5 +168,10 @@ jobs:
           for k in ('accessibility','best-practices'):
               failed=[(a['id'],report['audits'][a['id']]['title']) for a in report['categories'][k]['auditRefs'] if report['audits'][a['id']].get('score')==0]
               print('LIGHTHOUSE '+d+' '+k+' failed audits: '+str(failed),flush=True)
+              for audit_id,_ in failed:
+                  nodes=report['audits'][audit_id].get('details',{}).get('items',[])
+                  print('AUDIT '+audit_id+': '+str([n.get('node',{}).get('selector') for n in nodes]),flush=True)
+          opportunities=[(a['id'],round(a.get('details',{}).get('overallSavingsMs',0))) for a in report['audits'].values() if a.get('details',{}).get('overallSavingsMs',0)>0]
+          print('LIGHTHOUSE '+d+' opportunities: '+str(sorted(opportunities,key=lambda x:-x[1])),flush=True)
           PY
           done

@@ -1,3 +1,7 @@
+/* Self-hosted Latin variable fonts; SIL OFL 1.1 notices in assets/fonts. */
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300 700;font-display:swap;src:url("fonts/cormorant.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:300 700;font-display:swap;src:url("fonts/cormorant-italic.woff2") format("woff2")}
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url("fonts/manrope.woff2") format("woff2")}
 :root{--ink:#282139;--muted:#726b7e;--cream:#faf7f3;--plum:#33283f;--gold:#c39968;--line:#dcd3df;--shadow:0 28px 70px #33283f1a;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-snap-type:y proximity}body{margin:0;min-width:320px;overflow-x:hidden;background:var(--cream);color:var(--ink);font:400 1rem/1.7 Manrope,sans-serif}img,video{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit}button:focus-visible,a:focus-visible{outline:3px solid #bd8759;outline-offset:4px}::selection{background:#d9c7df;color:var(--ink)}
 .sitebar{position:fixed;z-index:30;top:16px;left:clamp(12px,3vw,40px);right:clamp(12px,3vw,40px);display:grid;grid-template-columns:1fr minmax(130px,250px) 1fr;align-items:center;gap:20px;padding:10px 14px;border:1px solid #fff9;border-radius:20px;background:#fffaf2d9;box-shadow:0 12px 35px #2b233414;backdrop-filter:blur(16px)}.brand{display:inline-flex;align-items:center;gap:10px;width:max-content;font-size:.77rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.brand-mark{display:grid;width:34px;height:34px;place-items:center;border-radius:50%;background:var(--plum);color:#fff7ed;font:700 1.45rem/1 "Cormorant Garamond",serif;letter-spacing:0}.story-progress{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;color:var(--muted);font-size:.62rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase}.progress-track{height:3px;overflow:hidden;border-radius:8px;background:#ded7df}.progress-fill{display:block;width:16.66%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#b88962,#80668f);transition:width .65s var(--ease)}.slide-count{justify-self:end;color:var(--muted);font-size:.68rem;font-weight:800;letter-spacing:.16em}.slide-count strong{color:var(--ink)}
@@ -1027,3 +1031,17 @@ html.reduce-effects .journey-rotor{transition:none!important}
 
 html.js .slide--cover .cover-visual.reveal{opacity:1;transition:none}
 html.js .slide--cover.chapter-entered .cover-visual.reveal{animation:none!important;opacity:1!important}
+
+/* First paint is useful immediately; full 3D motion stays on the decorative layers. */
+html.js .slide--cover .cover-copy .reveal{opacity:1;transition:none}
+html.js .slide--cover.chapter-entered .cover-copy .birthday-heading{animation:none!important;opacity:1!important}
+html.low-power .floral-name.is-flowering .floral-letter{animation:mobile-letter-arrive .48s ease-out var(--flower-delay) both}
+@keyframes mobile-letter-arrive{from{opacity:1;transform:translate3d(0,4px,0)}to{opacity:1;transform:none}}
+.question-count{color:#704c39}
+.answer-button{color:#282139;background:#fff}
+.answer-button[aria-pressed="true"]{color:#fff;background:#33283f}
+html.reduce-effects dialog[open],html.reduce-effects .answer-button,html.reduce-effects .quiz-card{animation:none!important;opacity:1!important}
+#harshini-demo .hd-shell[data-theme="night"] .hd-header,#harshini-demo .hd-shell[data-theme="night"] .hd-tabs,#harshini-demo .hd-shell[data-theme="night"] .hd-panel-footer{background:#21182d;color:#fff4e8}
+#harshini-demo .hd-shell[data-theme="night"] :is(.hd-brand,.hd-preview-label,.hd-tabs button,.hd-panel-footer h3){color:#fff4e8}
+#harshini-demo .hd-shell[data-theme="night"] .hd-brand small{color:#ead7ed}
+#harshini-demo .hd-shell[data-theme="night"] .hd-panel-footer .hd-button:not(.hd-primary){color:#fff4e8;background:#3c2948}

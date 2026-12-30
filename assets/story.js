@@ -32,6 +32,11 @@ const slides=[...document.querySelectorAll('.story-slide')],slideDots=[...docume
 const currentSlide=document.getElementById('current-slide'),progressFill=document.getElementById('progress-fill');
 const previousSlideButton=document.getElementById('previous-slide'),nextSlideButton=document.getElementById('next-slide');
 const featureFilm=document.querySelector('.feature-film');
+// Keep below-fold video poster requests out of the initial loading path.
+const posterObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+ if(!entry.isIntersecting)return;const video=entry.target;video.poster=video.dataset.poster;posterObserver.unobserve(video);
+}),{rootMargin:'350px 0px'});
+document.querySelectorAll('video[data-poster]').forEach(video=>posterObserver.observe(video));
 const chapterMenu=document.getElementById('chapter-menu'),chapterMenuButton=document.getElementById('chapter-menu-button'),chapterLinks=[...document.querySelectorAll('.chapter-link')],magazineTurn=document.getElementById('magazine-turn');
 let chapterMenuOpen=false,turnInProgress=false;
 function setChapterMenu(open){chapterMenuOpen=open;chapterMenu.hidden=!open;chapterMenuButton.setAttribute('aria-expanded',String(open))}
@@ -114,7 +119,7 @@ let memoryIndex=0,rotationIndex=0,galleryTimer=0,galleryVisible=false,galleryPau
 const memoryCards=memories.map((memory,index)=>{
   const card=document.createElement('button'),image=document.createElement('img');
   card.type='button';card.className='journey-card';card.style.setProperty('--angle',index*memoryStep+'deg');card.style.setProperty('--gravity-delay',(-index*.48)+'s');
-  card.setAttribute('aria-label','View '+memory.title);image.loading='lazy';image.fetchPriority='low';image.src=memory.preview;image.alt=memory.alt;image.decoding='async';image.draggable=false;card.append(image);
+  card.setAttribute('aria-label','View '+memory.title);image.loading='lazy';image.fetchPriority='low';image.dataset.preview=memory.preview;image.alt=memory.alt;image.decoding='async';image.draggable=false;card.append(image);
   card.addEventListener('click',()=>{if(dragMoved)return;if(index===memoryIndex)openMemoryTheater();else selectMemory(index,true)});
   return card;
 });
@@ -138,10 +143,16 @@ const travelPanel=document.getElementById('travel-panel'),travelScroll=document.
 let travelFromScroll=false,travelQueued=false,preTravelPause=false,gravitySensorEnabled=false;
 const travelStops=memories.map((memory,index)=>{
  const button=document.createElement('button'),image=document.createElement('img'),label=document.createElement('span');
- button.type='button';button.className='travel-stop';button.setAttribute('aria-label','Travel to '+memory.title);image.loading='lazy';image.decoding='async';image.fetchPriority='low';image.src=memory.preview;image.alt='';label.textContent=String(index+1).padStart(2,'0')+' · '+memory.kicker;button.append(image,label);
+ button.type='button';button.className='travel-stop';button.setAttribute('aria-label','Travel to '+memory.title);image.loading='lazy';image.decoding='async';image.fetchPriority='low';image.dataset.preview=memory.preview;image.alt='';label.textContent=String(index+1).padStart(2,'0')+' · '+memory.kicker;button.append(image,label);
  button.addEventListener('click',()=>selectMemory(index,true));return button;
 });
 travelScroll.replaceChildren(...travelStops);
+const galleryPreviews=new IntersectionObserver(entries=>{
+ if(!entries.some(entry=>entry.isIntersecting))return;
+ document.querySelectorAll('#memories img[data-preview]').forEach(image=>{image.src=image.dataset.preview;image.removeAttribute('data-preview')});
+ galleryPreviews.disconnect();
+},{rootMargin:'350px 0px'});
+galleryPreviews.observe(document.getElementById('memories'));
 function syncTravel(){
  if(galleryMode!=='travel')return;
  travelStops.forEach((stop,index)=>stop.setAttribute('aria-current',String(index===memoryIndex)));
@@ -245,7 +256,13 @@ stage.addEventListener('pointerup',event=>{if(!dragging)return;dragging=false;co
 stage.addEventListener('pointercancel',()=>{dragging=false});
 new IntersectionObserver(entries=>{galleryVisible=entries.some(entry=>entry.isIntersecting);syncGallery()},{threshold:.35}).observe(stage);
 document.addEventListener('visibilitychange',syncGallery);onScrollMotion(syncGallery);
-function onMotionChange(){if(reducedMotion.matches)galleryPaused=true;galleryToggle.disabled=reducedMotion.matches;galleryToggle.title=reducedMotion.matches?'Automatic rotation is disabled by your reduced-motion preference':'';syncGallery()}
+let lastReduced=reducedMotion.matches,pauseBeforeReduce=false;
+function onMotionChange(){
+ if(reducedMotion.matches&&!lastReduced)pauseBeforeReduce=galleryPaused;
+ if(reducedMotion.matches)galleryPaused=true;else if(lastReduced)galleryPaused=pauseBeforeReduce;
+ lastReduced=reducedMotion.matches;
+ galleryToggle.disabled=reducedMotion.matches;galleryToggle.title=reducedMotion.matches?'Automatic rotation is disabled by your reduced-motion preference':'';syncGallery()
+}
 reducedMotion.addEventListener('change',onMotionChange);
 // Full-screen memory theater: synchronized with the same seven photos.
 const theater=document.getElementById('memory-theater'),theaterImage=document.getElementById('theater-image'),theaterTitle=document.getElementById('theater-title'),theaterDescription=document.getElementById('theater-description'),theaterKicker=document.getElementById('theater-kicker'),theaterNumber=document.getElementById('theater-number'),theaterClose=document.getElementById('theater-close'),theaterStage=document.getElementById('theater-stage');

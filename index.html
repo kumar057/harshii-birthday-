@@ -8,16 +8,16 @@
 <meta name="description" content="A little birthday story made with love for Harshini.">
 <title>Happy Birthday Harshini — Beyond Memories</title>
 <link rel="icon" type="image/png" sizes="128x128" href="assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/hero-480.webp" imagesrcset="assets/hero-480.webp 480w, assets/hero-720.webp 720w" imagesizes="(max-width: 820px) 270px, 410px" fetchpriority="high">
 <link rel="stylesheet" href="assets/story.css">
 <script defer src="assets/story.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#story">Skip to the birthday story</a>
 <header class="sitebar" aria-label="Birthday story navigation">
-  <a class="brand" href="#welcome" aria-label="Return to the opening slide"><span class="brand-mark" aria-hidden="true">h</span><span>Harshini</span></a>
+  <a class="brand" href="#welcome" aria-label="Harshini — return to the opening slide"><span class="brand-mark" aria-hidden="true">h</span><span>Harshini</span></a>
   <div class="story-progress" aria-label="Slide progress"><span class="progress-track"><span class="progress-fill" id="progress-fill"></span></span><span>Birthday story</span></div>
   <div class="magazine-nav"><p class="slide-count" aria-live="polite"><strong id="current-slide">01</strong> / <span id="total-slides">06</span></p><button type="button" id="chapter-menu-button" class="chapter-menu-button" aria-controls="chapter-menu" aria-expanded="false">Chapters <span aria-hidden="true">☰</span></button></div>
 </header>
@@ -79,7 +79,7 @@
       </div>
       <div class="gallery-controls">
         <button class="gallery-arrow" id="memory-previous" type="button" aria-label="Previous memory">←</button>
-        <button class="gallery-toggle" id="gallery-toggle" type="button" aria-pressed="false">Pause rotation</button>
+        <button class="gallery-toggle" id="gallery-toggle" type="button">Pause rotation</button>
         <button class="gallery-arrow" id="memory-next" type="button" aria-label="Next memory">→</button>
       </div>
       <div class="journey-dots" id="journey-dots" aria-label="Choose a memory"></div>
@@ -89,15 +89,15 @@
 
   <section class="story-slide slide--movie" id="film" aria-labelledby="film-title"><div class="slide-ambience ambience--film" aria-hidden="true"><span class="ambience-glow"></span><span class="ambience-orb ambience-orb--a"></span><span class="ambience-orb ambience-orb--b"></span><span class="ambience-spark ambience-spark--a"></span><span class="ambience-spark ambience-spark--b"></span></div><div class="slide-inner movie-grid">
     <div class="movie-copy reveal"><p class="eyebrow">02 / Made just for you</p><h2 class="motion-title" id="film-title">A little movie for you</h2><p class="lead">Four favorite portraits, a song you chose, and a birthday wish tucked into every frame.</p><p class="movie-note">Press play when you are ready</p><button type="button" class="studio-entry" data-studio-tab="film" aria-haspopup="dialog">Choose your story <span aria-hidden="true">↗</span></button></div>
-    <div class="movie-visual reveal"><div class="movie-orbit movie-orbit--outer" aria-hidden="true"></div><div class="movie-orbit movie-orbit--inner" aria-hidden="true"></div><div class="movie-beam" aria-hidden="true"></div><div class="movie-frame" data-tilt><video class="feature-film" controls playsinline preload="none" poster="assets/film-poster.webp" aria-label="A little birthday movie for Harshini"><source src="assets/harshii-mini-film.mp4" type="video/mp4">Your browser does not support video playback.</video></div></div>
+    <div class="movie-visual reveal"><div class="movie-orbit movie-orbit--outer" aria-hidden="true"></div><div class="movie-orbit movie-orbit--inner" aria-hidden="true"></div><div class="movie-beam" aria-hidden="true"></div><div class="movie-frame" data-tilt><video class="feature-film" controls playsinline preload="none" data-poster="assets/film-poster.webp" aria-label="A little birthday movie for Harshini"><source src="assets/harshii-mini-film.mp4" type="video/mp4">Your browser does not support video playback.</video></div></div>
   </div></section>
 
   <section class="story-slide slide--clips" id="clips" aria-labelledby="clips-title"><div class="slide-ambience ambience--reels" aria-hidden="true"><span class="ambience-glow"></span><span class="ambience-orb ambience-orb--a"></span><span class="ambience-orb ambience-orb--b"></span><span class="ambience-spark ambience-spark--a"></span><span class="ambience-spark ambience-spark--b"></span></div><div class="slide-inner">
     <div class="clip-heading reveal"><div><p class="eyebrow">03 / Your favorite kind of joy</p><h2 class="motion-title" id="clips-title">Little moments in motion</h2></div><p class="lead">A few more smiles to keep close.</p></div>
     <div class="clips-grid reveal" id="clips-grid" aria-label="Birthday video clips" tabindex="0">
-      <div class="clip-slot"><article class="clip-card" data-tilt><video src="assets/clip1.mp4" poster="assets/clip1-poster.jpg" muted loop playsinline controls preload="none" aria-label="Birthday video clip one"></video><p class="clip-caption">A little joy</p></article></div>
-      <div class="clip-slot"><article class="clip-card" data-tilt><video src="assets/clip2-compatible.mp4" poster="assets/clip2-poster.jpg" muted loop playsinline controls preload="none" aria-label="Birthday video clip two"></video><p class="clip-caption">A day to remember</p></article></div>
-      <div class="clip-slot"><article class="clip-card" data-tilt><video src="assets/clip3.mp4" poster="assets/clip3-poster.jpg" muted loop playsinline controls preload="none" aria-label="Birthday video clip three"></video><p class="clip-caption">Your birthday sparkle</p></article></div>
+      <div class="clip-slot"><article class="clip-card" data-tilt><video src="assets/clip1.mp4" data-poster="assets/clip1-poster.jpg" muted loop playsinline controls preload="none" aria-label="Birthday video clip one"></video><p class="clip-caption">A little joy</p></article></div>
+      <div class="clip-slot"><article class="clip-card" data-tilt><video src="assets/clip2-compatible.mp4" data-poster="assets/clip2-poster.jpg" muted loop playsinline controls preload="none" aria-label="Birthday video clip two"></video><p class="clip-caption">A day to remember</p></article></div>
+      <div class="clip-slot"><article class="clip-card" data-tilt><video src="assets/clip3.mp4" data-poster="assets/clip3-poster.jpg" muted loop playsinline controls preload="none" aria-label="Birthday video clip three"></video><p class="clip-caption">Your birthday sparkle</p></article></div>
     </div>
     <div class="clip-navigation" aria-label="Choose a video">
       <button class="gallery-arrow" id="clip-prev" type="button" aria-label="Previous video" disabled>←</button>
