@@ -1,4 +1,4 @@
-name: Responsive birthday website QA
+name: Birthday website quality QA
 on:
   workflow_dispatch:
   push:
@@ -15,11 +15,13 @@ concurrency:
 jobs:
   browser-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Install browser test dependency
         run: python -m pip install playwright==1.51.0
+      - name: Install accessibility audit dependency
+        run: npm install --prefix "$RUNNER_TEMP/birthday-audit" --no-package-lock --no-save --ignore-scripts axe-core@4.10.3
       - name: Test layouts, media and interactions
         shell: bash
         run: |
@@ -27,7 +29,7 @@ jobs:
           python - <<'PY'
           from playwright.sync_api import sync_playwright, expect
           from urllib.request import urlopen
-          import time
+          import time, os, re
           url = 'http://127.0.0.1:8765/'
           for _ in range(30):
               try:
@@ -43,6 +45,8 @@ jobs:
                                           is_mobile=phone, has_touch=phone,
                                           device_scale_factor=1, reduced_motion='reduce')
                   errors=[]
+                  failed=[]
+                  page.on('response',lambda r: failed.append(r.url) if r.status>=400 and r.url.startswith(url) else None)
                   page.on('pageerror', lambda exc: errors.append(str(exc)))
                   page.goto(url, wait_until='domcontentloaded')
                   expect(page.locator('#welcome-title')).to_be_visible()
@@ -50,6 +54,10 @@ jobs:
                   def no_overflow():
                       assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 2'), f'Horizontal overflow: {w}x{h}'
                   no_overflow()
+                  assert page.locator('.cover-photo').evaluate('i => i.naturalWidth > 0 || i.complete === false')
+                  assert page.locator('main').count()==1
+                  expect(page.locator('#motion-preference')).to_be_checked()
+                  assert page.locator('#motion-preference').is_disabled()
                   page.locator('[data-premium=crystal]').click()
                   expect(page.locator('#premium-dialog')).to_be_visible()
                   page.locator('#crystal-assemble').click()
@@ -83,7 +91,81 @@ jobs:
                       })""")
                       assert result['width']>0 and result['height']>0 and result['error']==0, result
                   assert not errors, errors
+                  assert not failed, failed
                   print(f'PASS {w}x{h}: no overflow, six chapters, crystal, album, reel navigation and three video decoders',flush=True)
                   page.close()
+              # Keyboard and motion-preference tests with normal motion enabled.
+              page=browser.new_page(viewport={'width':1366,'height':900},reduced_motion='no-preference')
+              page.goto(url,wait_until='domcontentloaded')
+              page.keyboard.press('Tab')
+              expect(page.locator('.skip-link')).to_be_focused()
+              page.keyboard.press('Enter')
+              expect(page.locator('#story')).to_be_focused()
+              page.locator('#chapter-menu-button').click()
+              page.locator('#motion-preference').check()
+              expect(page.locator('html')).to_have_class(re.compile('reduce-effects'))
+              page.reload(wait_until='domcontentloaded')
+              expect(page.locator('html')).to_have_class(re.compile('reduce-effects'))
+              page.locator('[data-studio-tab=film]').first.click()
+              expect(page.locator('#birthday-studio')).to_be_visible()
+              page.locator('#hd-tab-film').focus()
+              page.keyboard.press('End')
+              expect(page.locator('#hd-tab-theme')).to_be_focused()
+              expect(page.locator('#hd-panel-theme')).to_be_visible()
+              page.keyboard.press('Home')
+              expect(page.locator('#hd-tab-film')).to_be_focused()
+              expect(page.locator('#hd-panel-film')).to_be_visible()
+              assert page.locator('[role=tab][tabindex="0"]').count()==1
+              page.keyboard.press('Escape')
+              expect(page.locator('#birthday-studio')).not_to_be_visible()
+              expect(page.locator('[data-studio-tab=film]').first).to_be_focused()
+              print('PASS keyboard skip link, accessible tablist, focus restoration and persistent reduced-motion preference',flush=True)
+              # axe-core audit of the landing page and representative interactive states.
+              page.add_script_tag(path=os.path.join(os.environ['RUNNER_TEMP'],'birthday-audit','node_modules','axe-core','axe.min.js'))
+              def audit(name):
+                  result=page.evaluate('''async () => await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})''')
+                  issues=[{'id':v['id'],'impact':v['impact'],'nodes':[str(n['target']) for n in v['nodes']]} for v in result['violations']]
+                  print(f'AXE {name}: {len(issues)} rules violated: {issues}',flush=True)
+                  return issues
+              audit('landing')
+              page.locator('[data-studio-tab=film]').first.click()
+              audit('studio')
+              page.locator('#studio-close').click()
+              page.locator('[data-premium=crystal]').click()
+              audit('crystal')
+              page.locator('#premium-close').click()
+              page.locator('a[href="#memories"].button').click()
+              expect(page.locator('#current-slide')).to_have_text('02')
+              audit('memories')
               browser.close()
           PY
+
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install Lighthouse
+        run: npm install --prefix "$RUNNER_TEMP/lighthouse" --no-save --no-package-lock --ignore-scripts lighthouse@12.6.0
+      - name: Measure mobile and desktop quality
+        shell: bash
+        run: |
+          python -m http.server 8766 --bind 127.0.0.1 >/tmp/birthday-lighthouse.log 2>&1 &
+          for device in mobile desktop; do
+            extra=()
+            if [ "$device" = desktop ]; then extra+=(--preset=desktop); fi
+            node "$RUNNER_TEMP/lighthouse/node_modules/lighthouse/cli/index.js" http://127.0.0.1:8766/ --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices --output=json --output-path="/tmp/lh-$device.json" --quiet "${extra[@]}"
+            python - "$device" <<'PY'
+          import sys,json
+          d=sys.argv[1]
+          report=json.load(open('/tmp/lh-'+d+'.json'))
+          assert not report.get('runtimeError'),report.get('runtimeError')
+          print('LIGHTHOUSE '+d+': '+', '.join(f"{k}={round(v['score']*100)}" for k,v in report['categories'].items() if v['score'] is not None),flush=True)
+          for k in ('largest-contentful-paint','first-contentful-paint','total-blocking-time','cumulative-layout-shift','speed-index'):
+              a=report['audits'].get(k,{})
+              print(k+': '+str(a.get('displayValue','n/a')),flush=True)
+          for k in ('accessibility','best-practices'):
+              failed=[(a['id'],report['audits'][a['id']]['title']) for a in report['categories'][k]['auditRefs'] if report['audits'][a['id']].get('score')==0]
+              print('LIGHTHOUSE '+d+' '+k+' failed audits: '+str(failed),flush=True)
+          PY
+          done
