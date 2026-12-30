@@ -16,7 +16,8 @@ Open http://localhost:8000/. The current site is hosted on Vercel and GitHub Pag
 
 - `index.html`: semantic chapters, controls and dialogs.
 - `assets/story.css`: responsive layout, themes and 3D motion.
-- `assets/story.js`: gallery, navigation, video, studio and cinematic interactions.
+- `assets/story.js`: gallery, navigation, video and loading of interactive experiences.
+- `assets/studio.js` and `assets/cinema.js`: on-demand modules for the birthday studio and cinematic dialogs.
 - `assets/*.jpg` and original video files: original media preserved for keepsakes and full-screen views.
 - `assets/*-preview.webp`, `hero-*.webp` and `film-poster.webp`: lighter display assets. Update the corresponding preview when changing an original photograph.
 - `.github/workflows/responsive-qa.yml`: browser layout, interaction, keyboard, accessibility and performance checks.

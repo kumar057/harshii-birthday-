@@ -175,3 +175,33 @@ jobs:
           print('LIGHTHOUSE '+d+' opportunities: '+str(sorted(opportunities,key=lambda x:-x[1])),flush=True)
           PY
           done
+      - name: Measure the Vercel production website
+        shell: bash
+        run: |
+          url=https://harshii-birthday.vercel.app/
+          # Wait for the project’s Git integration to serve the expected edition.
+          ready=0
+          for attempt in $(seq 1 18); do
+            if curl -fsSL --compressed "$url" -o /tmp/birthday-production.html && grep -q 'content="quality-final-3"' /tmp/birthday-production.html; then ready=1; break; fi
+            sleep 5
+          done
+          if [ "$ready" != 1 ]; then echo 'Vercel production version not yet ready; local audit remains valid.'; exit 0; fi
+          curl -fsSL --compressed -D /tmp/story-headers -o /dev/null "${url}assets/story.css"
+          grep -iE '^(content-encoding|content-type|cache-control):' /tmp/story-headers || true
+          for device in mobile desktop; do
+            extra=()
+            if [ "$device" = desktop ]; then extra+=(--preset=desktop); fi
+            node "$RUNNER_TEMP/lighthouse/node_modules/lighthouse/cli/index.js" "$url" --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices --output=json --output-path="/tmp/lh-prod-$device.json" --quiet "${extra[@]}"
+            python - "$device" <<'PY'
+          import sys,json
+          d=sys.argv[1]
+          report=json.load(open('/tmp/lh-prod-'+d+'.json'))
+          assert not report.get('runtimeError'),report.get('runtimeError')
+          print('VERCEL LIGHTHOUSE '+d+': '+', '.join(f"{k}={round(v['score']*100)}" for k,v in report['categories'].items() if v['score'] is not None),flush=True)
+          for k in ('largest-contentful-paint','first-contentful-paint','total-blocking-time','cumulative-layout-shift','speed-index'):
+              print(k+': '+str(report['audits'][k].get('displayValue','n/a')),flush=True)
+          for k in ('accessibility','best-practices'):
+              failed=[(a['id'],report['audits'][a['id']]['title']) for a in report['categories'][k]['auditRefs'] if report['audits'][a['id']].get('score')==0]
+              print('VERCEL LIGHTHOUSE '+d+' '+k+' failed audits: '+str(failed),flush=True)
+          PY
+          done
