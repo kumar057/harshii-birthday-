@@ -1,0 +1,89 @@
+name: Responsive birthday website QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - assets/**
+      - .github/workflows/responsive-qa.yml
+permissions:
+  contents: read
+concurrency:
+  group: birthday-responsive-qa-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install browser test dependency
+        run: python -m pip install playwright==1.51.0
+      - name: Test layouts, media and interactions
+        shell: bash
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 > /tmp/birthday-server.log 2>&1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright, expect
+          from urllib.request import urlopen
+          import time
+          url = 'http://127.0.0.1:8765/'
+          for _ in range(30):
+              try:
+                  urlopen(url, timeout=1).close()
+                  break
+              except OSError:
+                  time.sleep(.2)
+          with sync_playwright() as p:
+              browser = p.chromium.launch(channel='chrome', headless=True)
+              for w,h in [(1440,900),(390,844),(320,700),(768,1024)]:
+                  phone = w <= 820
+                  page = browser.new_page(viewport={'width':w,'height':h},
+                                          is_mobile=phone, has_touch=phone,
+                                          device_scale_factor=1, reduced_motion='reduce')
+                  errors=[]
+                  page.on('pageerror', lambda exc: errors.append(str(exc)))
+                  page.goto(url, wait_until='domcontentloaded')
+                  expect(page.locator('#welcome-title')).to_be_visible()
+                  assert page.locator('.story-slide').count()==6
+                  def no_overflow():
+                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 2'), f'Horizontal overflow: {w}x{h}'
+                  no_overflow()
+                  page.locator('[data-premium=crystal]').click()
+                  expect(page.locator('#premium-dialog')).to_be_visible()
+                  page.locator('#crystal-assemble').click()
+                  expect(page.locator('#crystal-frame')).to_have_class(__import__('re').compile('is-assembled'))
+                  page.locator('#premium-close').click()
+                  page.locator('a[href="#memories"].button').click()
+                  expect(page.locator('#current-slide')).to_have_text('02')
+                  no_overflow()
+                  page.locator('[data-premium=album]').click()
+                  page.locator('#album-next').click()
+                  expect(page.locator('#album-count')).to_have_text('Spread 2 of 4')
+                  page.locator('#premium-close').click()
+                  page.locator('#clips').scroll_into_view_if_needed()
+                  page.locator('#clips').evaluate('(el) => el.scrollIntoView({block:"start",behavior:"instant"})')
+                  expect(page.locator('#current-slide')).to_have_text('04')
+                  no_overflow()
+                  if phone:
+                      expect(page.locator('#clip-next')).to_be_visible()
+                      page.locator('#clip-next').click()
+                      expect(page.locator('#clip-status')).to_have_text('2 / 3')
+                      expect(page.locator('#clip-prev')).to_be_enabled()
+                  assert page.locator('.clip-card video').count()==3
+                  for video in page.locator('.clip-card video').all():
+                      result=video.evaluate("""v => new Promise(resolve => {
+                        const verify=()=>resolve({width:v.videoWidth, height:v.videoHeight,error:v.error?.code || 0});
+                        if(v.readyState>=1) return verify();
+                        v.addEventListener('loadedmetadata',verify,{once:true});
+                        v.addEventListener('error',verify,{once:true});
+                        v.preload='metadata';v.load();
+                        setTimeout(verify,5000);
+                      })""")
+                      assert result['width']>0 and result['height']>0 and result['error']==0, result
+                  assert not errors, errors
+                  print(f'PASS {w}x{h}: no overflow, six chapters, crystal, album, reel navigation and three video decoders',flush=True)
+                  page.close()
+              browser.close()
+          PY
