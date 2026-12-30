@@ -39,7 +39,7 @@ jobs:
                   time.sleep(.2)
           with sync_playwright() as p:
               browser = p.chromium.launch(channel='chrome', headless=True)
-              for w,h in [(1440,900),(390,844),(320,700),(768,1024)]:
+              for w,h in [(1440,900),(1366,768),(390,844),(320,700),(768,1024)]:
                   phone = w <= 820
                   page = browser.new_page(viewport={'width':w,'height':h},
                                           is_mobile=phone, has_touch=phone,
@@ -54,7 +54,15 @@ jobs:
                   def no_overflow():
                       assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 2'), f'Horizontal overflow: {w}x{h}'
                   no_overflow()
-                  assert page.locator('.cover-photo').evaluate('i => i.naturalWidth > 0 || i.complete === false')
+                  portrait=page.locator('.cover-photo')
+                  portrait.evaluate('i => i.decode()')
+                  frame=page.locator('.cover-photo-wrap').bounding_box()
+                  image=portrait.bounding_box()
+                  assert abs(image['width']/image['height'] - .75) < .025, image
+                  assert frame['width'] <= (220 if phone else 320)+1, frame
+                  assert image['height'] <= (290 if phone else 430), image
+                  assert image['x'] >= 0 and image['x']+image['width'] <= w+1, image
+                  print(f"PORTRAIT {w}x{h}: {round(image['width'])}x{round(image['height'])}, bottom {round(image['y']+image['height'])}, cover height {round(page.locator('#welcome').bounding_box()['height'])}",flush=True)
                   assert page.locator('main').count()==1
                   expect(page.locator('#motion-preference')).to_be_checked()
                   assert page.locator('#motion-preference').is_disabled()
@@ -182,7 +190,7 @@ jobs:
           # Wait for the project’s Git integration to serve the expected edition.
           ready=0
           for attempt in $(seq 1 18); do
-            if curl -fsSL --compressed "$url" -o /tmp/birthday-production.html && grep -q 'content="quality-final-4"' /tmp/birthday-production.html; then ready=1; break; fi
+            if curl -fsSL --compressed "$url" -o /tmp/birthday-production.html && grep -q 'content="portrait-fit-1"' /tmp/birthday-production.html; then ready=1; break; fi
             sleep 5
           done
           if [ "$ready" != 1 ]; then echo 'Vercel production version not yet ready; local audit remains valid.'; exit 0; fi
